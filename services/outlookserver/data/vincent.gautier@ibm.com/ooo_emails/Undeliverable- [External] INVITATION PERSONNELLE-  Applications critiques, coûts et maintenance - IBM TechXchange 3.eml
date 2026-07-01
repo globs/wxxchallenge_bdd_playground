@@ -1,0 +1,2236 @@
+Received: from BY3PR15MB4866.namprd15.prod.outlook.com (2603:10b6:a03:3c1::22)
+ by SJ2PR15MB6443.namprd15.prod.outlook.com with HTTPS; Tue, 5 May 2026
+ 13:40:51 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail;
+ b=OFJ+vTfOCpRF4jxpftvdoQLTPH+WlF+mBkw2EclelBfN7HWlISG71f2x/XPHICU+Z8ai5gFv4xXMT40x8xXMveVN9Tc1+08uozmMLTzJvfTjWLhSkB89MqmLmEl41643oWxTomYafAXxBdD5AFkwQHFRaSDPcVIjO0gSW5wBS67plC4u2Slkel/rcoG3hOrIUhoePhtGRfuGSOiZ8pb4ZWH+n6Ps/tsXAaXGHFGrM+WwXHcIFU4m/u25eYZI63Li+s8dNzPMEu9SwxrF6x4yo/L8JEJLEVP9Wytnmtg4b9g3QvPkTEBPIBRwQP25sWsBmrf/UNR+jLLrOUnXi9Pd3Q==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h7Gyc0wTBikaRQ+ELeGka3xvhdZuIitH68H4gbUmwzM=;
+ b=m3qyfj1wUvj3kW7vksPwz2qgVX3B2otjVrqHuQMKMwaEbY+DexBY4XkjQMXBieTx4dt9gw5W81KldsvT1u/GgZ5CKofvjmN+LckGum4WigoqLfxN8ZQkVwuKsQd2YyZNBW9oNIBqJ9/XCyoks3blszF+bZylwypoWRDrJ9n5eF/bGqX5iapWmvLhJF9TszaxJNzzt7G89lvW324CFMvWWSm/x7Nqtd3ggS0dQ3ShFszeIkhngUgherJ2blx1YI+oG7sod5vcEaPgjgUioQb2Y+GoEQGaLbW1BThpniZduDP9v4FEkMthIJhUD0vDkNmoBbyPUWr+bfUlfI7ZaVRMdQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=none (sender ip is
+ 205.220.172.48) smtp.rcpttodomain=fr.ibm.com
+ smtp.helo=mx0b-001b2d05.pphosted.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=accenture.com; dkim=fail (body hash did not
+ verify) header.d=accenture.com; arc=fail (47)
+Received: from SA9P223CA0005.NAMP223.PROD.OUTLOOK.COM (2603:10b6:806:26::10)
+ by BY3PR15MB4866.namprd15.prod.outlook.com (2603:10b6:a03:3c1::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.25; Tue, 5 May
+ 2026 13:40:47 +0000
+Received: from SA2PEPF00003F66.namprd04.prod.outlook.com
+ (2603:10b6:806:26:cafe::47) by SA9P223CA0005.outlook.office365.com
+ (2603:10b6:806:26::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.9870.25 via Frontend Transport; Tue,
+ 5 May 2026 13:40:47 +0000
+Authentication-Results: spf=none (sender IP is 205.220.172.48)
+ smtp.helo=mx0b-001b2d05.pphosted.com; dkim=fail (body hash did not verify)
+ header.d=accenture.com;dmarc=fail action=oreject
+ header.from=accenture.com;compauth=none reason=451
+Received-SPF: None (protection.outlook.com: mx0b-001b2d05.pphosted.com does
+ not designate permitted sender hosts)
+Received: from mx0b-001b2d05.pphosted.com (205.220.172.48) by
+ SA2PEPF00003F66.mail.protection.outlook.com (10.167.248.41) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.9891.9
+ via Frontend Transport; Tue, 5 May 2026 13:40:46 +0000
+Received: from pps.filterd (m0373560.ppops.net [127.0.0.1])
+	by mx0b-001b2d05.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 645CYIst4126853
+	for <y.essalih@fr.ibm.com>; Tue, 5 May 2026 13:40:46 GMT
+Authentication-Results-Original: ppops.net;	spf=pass
+ smtp.mailfrom=postmaster@sn4pr2101cu001.outbound.protection.outlook.com;
+	dkim=pass header.d=accenture.com header.s=selector2
+Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazhn15012047.outbound.protection.outlook.com [52.102.140.47])
+	by mx0b-001b2d05.pphosted.com (PPS) with ESMTPS id 4dyepx70u2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <y.essalih@fr.ibm.com>; Tue, 05 May 2026 13:40:45 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TIiHAu2ks+Q0M8s9Rwb1gz8GrwcncgykuMbxUAD5ibqTINQxRLf+kIVIITwtSzwcLxavm8hpiJygXZxoAm+EPoD+YEaCO82yvVXTW/bLqKqSCDE6d2O2vmzSJohmvIkP7dHyJbC+/ucIb/+DUlU2Bdh59Hox3RgWzKG7AMRvLIMwEp1SLoVIeDuEIk7Z9NyuqZBXZDebN61068KAVcl8xJTmWEm2ZV0DJbtLmt/h999wA7GFoGGIVopRkYTlzA8kNhw/3ATMhzfT0S5lDzhoffQGyh2slv1YaL1D2DJwPKvmyto2jBlikvq1B2PHVF9vDc0Tkvrs1gXCQYy3uI3fSw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=b1kOH94hIjC2NmKEpGo5gd7gCWU3baqKjm0C4icHwX4=;
+ b=WPU7xChOmAYdk35nUBgYxb7yvqryaWCHf9Sa8lIVGN4M1veByQmeygMkGaGIjSL3bHk3R8Kjjtg0yK0KoTwUDh7lpa2uWvLmW/BDdVbgrXcYhyAIYOkv2hjIHgeLbSRSriMYRGJQ1i+0sWhkjxK5/wZqcIu7ronhZpP/pneZNTC6t6EbDuIk914qn1AbQAZNifa3LLmopgyyo+cPc5pXPcQReNO0vT52OIr72OOtUiHUAb1SfkG8NHZ8+Ko7lv4J01dCVBW9JPQJe4xEPQuzMjeJT+UGZdkxcuqGAyNZPjJxwPwHA87y1TZuO4LaRdPuav5p41Ewjt2nX7MAOs/arg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=accenture.com; dkim=pass header.d=accenture.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=accenture.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=b1kOH94hIjC2NmKEpGo5gd7gCWU3baqKjm0C4icHwX4=;
+ b=A2sbFw+pTXENgUGRBg8HrJ7zz313dVfVUWr4hehnWNNsCxCiNV9inDNn7Xl+wxHvNxssvkIanpggk/02ZA0tLcAK39d0M4tGuDd/VjIGXoIDnteOj3XVuaQptYnND781cjrgjGJnVLdF/yUIBT5MR2FEGHd2drUdMYEa6o/OoX/NDZTdOS+fC5cDG4x3Cy+imXHwRMXs/Y38kGrwwS6ukmRxdGwm4e8H2O8rR5Q8+Jwqm73LidMWjUVxelO7C10qCy+tM9dYy9qd8z65BHQ66k5qjpEsCvYJApSYsdApm8CBFSf1+202rDbuj0xxpZnRmZOU6HoxoQkfKAHyLoi73g==
+From: <postmaster@accenture.com>
+To: <y.essalih@fr.ibm.com>
+Date: Tue, 5 May 2026 13:40:44 +0000
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="3e2a1031-7ca5-4992-aa2e-fb56a6cf1961"
+X-MS-Exchange-Message-Is-Ndr:
+Content-Language: en-US
+Message-ID: <e99fd540-84e1-4345-8000-d685425c9d40@EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM>
+In-Reply-To: <69f9f34d25779_1626b07381721@melody-worker-email-render.mail>
+References: <69f9f34d25779_1626b07381721@melody-worker-email-render.mail>
+Thread-Topic: =?iso-8859-1?Q?INVITATION_PERSONNELLE:__Applications_critiques,_co=FBts_e?=
+ =?iso-8859-1?Q?t_maintenance_-_IBM_TechXchange?=
+Thread-Index: AQHc3JS9/vK/VCPi90qHA10Q10SEpbX/cGJM
+Subject: =?iso-8859-1?Q?Undeliverable:_[External]_INVITATION_PERSONNELLE:__Applica?=
+ =?iso-8859-1?Q?tions_critiques,_co=FBts_et_maintenance_-_IBM_TechXchange?=
+Auto-Submitted: auto-replied
+X-MS-TrafficTypeDiagnostic: EA2P114MB2196:EE_|SA2PEPF00003F66:EE_|BY3PR15MB4866:EE_|SJ2PR15MB6443:EE_
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|50650200027|366016|6049299003|7149299003|3109299003|1930700014|376014|1800799024|69100299015|8096899003|4076899003|32400700002|22082099003|18002099003|13003099007|4013099003|4053099003|56012099003;
+X-Microsoft-Antispam-Message-Info-Original: TvubDC9QPtiUMz6EVNHVz7RaAMGIIhE9driXY+kzt/U2A06azRe+qx3l559GfcJTbqQ+MU1KrlPlMFXuxL0UE6xfdzrn578oryov3iD9tHCGXdYxwVFAt3uouu4vkSmAQBoKvehnFdCMXymLjUg5x13qE3cCc2lwHAFcxbZ8b993G3x55HLKsKzK6PixGR9CXswPznpnlGV29+PMhhhg6nxOG25G13T7EW1dZOF1SdVPCxRhR2U0MlDDFLe0bqbDlaB6H6uwlcvnfXtTYT7fFy6Ru9LZdUYfJEahItJVqBhZy2wYUoh1vN1eDZAV0rtTBk6CqA7XZ/mT+Kk6XErc1Fdwz2HXsg4wgY/uadUOIEpfnRr4TsCxEQMtVvvQfH1EUc/iYhhH9A7uH5B1CbTP+G6GjLv0Qb88mO2LC2lwrsn0Ge2J4Q9F8s1KK1suARL6+YMULbfdUwB+Kw1GVBnGsgz85iPXujTl4BwCMHyQjpw/zgV7v30A+Tjx8RoYJQNF40vdpCd/6tFZj4cCjUJwCKBIezXuAd+qMLIfV4kj8hx7ruJgXWFqjH6i8e/1ifkiNZ6e2oGVLmh0gv4brUOY3QZTyx0MaSR0AcS8TDYJirl5Y0IrRz68arOj490qoLBPkuJTpWfT5npiApGFWbeunjHa0tnVQVtLbPN4gA3DMyQNj/pshnVLvkPovDaLeMhijOOiKsnBEI0GqjFqm7+9kkqkMzIN+FxIRHYtpnO4/cZh21k+Cg/CG4tPSGpB1CNis8Y31QjqE6W+llW2VjIT2OE9aL9Pp/M8e052oDcLty5ZjGPm1iqwdKATdsfhtdUo
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(366016)(6049299003)(7149299003)(3109299003)(1930700014)(376014)(1800799024)(69100299015)(8096899003)(4076899003)(32400700002)(22082099003)(18002099003)(13003099007)(4013099003)(4053099003)(56012099003);DIR:OUT;SFP:1501;
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EA2P114MB2196
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNTA1MDEzMCBTYWx0ZWRfX7c/4hghFwWs1
+ /CfeoUMYHtvjp7ndBA5NK9w3BeDlRWcIZ1KgGvP//zdcZcPYoPegOKEaJJvZNwP2S/4W18bVDnF
+ WCaJtXoRHxpVgkd93p20n4WK7FOEcuZJ6Qx7SbIzOkRZM8N2wzzynX/4+2elCmymQM9bgttw5jW
+ cusWH68TC+zn0Qf/Cuye6WfvtaL/wT6SIUFT8ip5vv25vBdbPYm9Uc7PPpAbfsVSIGY44PdWPiB
+ Rjk3pmKwTa8mWIRFYOYzziWjiABn4kMFWI8kKUzl4WDmk6ugl8aZxOQXLlvmtG7efiMYmSQ+zNQ
+ /B4SON3jbYJI5SPnUKorsshVcfwlXYpELWYM2VbYLzQfeFDUcIMT9FrcoNdjs41NTleW5W1AvF2
+ 0oMthDU0H3SvtdwWMIevcymTeiPnQim30hWdrskOtK/027wCe/hQEzBqCo+aOadcOhD+C9EPLM2
+ X4CXqQQBilA+IZGTPv/p5f9ew8+h39aFEnYsTaQJP6LtUI4Yccrp9aDHBnKlsfZnm15eFD7y212
+ RKE7UReQ==
+X-Proofpoint-GUID: ya57s5zjA80szmsFB7uR6_Q4uEIKLUeS
+X-Proofpoint-ORIG-GUID: ya57s5zjA80szmsFB7uR6_Q4uEIKLUeS
+X-CLX-Response: 1TFkXBxsaGhkRCllEF2FhXh5ZHUdZeER+EQpYWBdjaHNIe056XnsTfhEKeE4
+ Xb3scSXNuUF5NHVoRCnlMF2ZjfUNEXX54QH57EQpDSBcHGxkbEQpDWRcHGxkTEQpDSRcaBBoaGh
+ EKWU0XZ2ZyEQpZSRcRClleF2xseREKSUYXQ0hHdRl1QkVZXk9OEQpJRxd4T00RCkNOF1NLHx1ZH
+ 1BAaxIaWVBHWWxoHV94HHV7Hl9vY2Fmf095EQpYXBcfBBoEHhgaBRsaBBsaGgQbGR4EGR8QGx4a
+ HxoRCl5ZF0JmH0wfEQpNXBcaEQpMRhdBa2tse2sRCkJPF29zWUNTH31yRWBhEQpDWhcfGAQbGhg
+ EGx4aBB4dEQpCXhcbEQpCXBcbEQpeThcbEQpCSxdvexxJc25QXk0dWhEKQkkXb3scSXNuUF5NHV
+ oRCkJFF2dLEx5ETFx6fE9lEQpCThdvexxJc25QXk0dWhEKQkwXY2hzSHtOel57E34RCkJsF298W
+ GlpTV9fWX1TEQpCQBdiQ0BYQHB9Y116SBEKQlgXY0leU357SXJ7GlkRCnlDF2RbQkhyXhxNX3xu
+ EQpZSxcTGRIaEQptfhcaEQpYTRdLESA=
+X-Authority-Analysis: v=2.4 cv=H6TrBeYi c=1 sm=1 tr=0 ts=69f9f35e cx=c_pps
+ a=bisCjE+0fr3GRJQhgeVMkQ==:117 a=zecddpzjU/72TKr9T84HHc9wrg4=:19
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=NGcC8JguVDcA:10 a=Mrz3sjv-sVQA:10
+ a=DACilOi-BpwA:10 a=Kan8h273Bse8B8Jy5C1n:22 a=Tf50yhtgai_kYZK-W9C0:22
+ a=nnTIqdY9GKxoA8DJkPw0:22 a=yt6vgg7RAAAA:8 a=hnuN_NPfAAAA:8 a=VnNF1IyMAAAA:8
+ a=UqCG9HQmAAAA:8 a=vDHFdOd7AAAA:8 a=IVvqCPU2AAAA:8 a=yMhMjlubAAAA:8
+ a=J4f9vy2JAAAA:8 a=Xs_tcpLRIzLUPSB0ngMA:9 a=wPNLvfGTeEIA:10
+ a=dyH5eSnO-gtGgyNpGUoA:9 a=Bxputipq4txIKky7:21 a=_W_S_7VecoQA:10
+ a=AyNZDNh1j57X8XvmudkA:9 a=f7g3CFGLjmAxJFOoyGbZT193Uiw=:19
+ a=t2hiDVMpYkTkYp1D0UIA:9 a=pILNOxqGKmIA:10 a=_U-18H-97RhpNHil_JwA:9
+ a=Phb80tNw__qjrpva:21 cc=bnc
+X-CLX-Shades: MLX
+X-Proofpoint-Banner-Trigger: inbound
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=inbound_notspam policy=inbound score=0
+ clxscore=-1003 priorityscore=1501 phishscore=0 lowpriorityscore=0 bulkscore=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc=bounce route=inbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2604200000
+ definitions=main-2605050130 domainage_hfrom=9380
+Return-Path: <>
+X-MS-Exchange-Organization-ExpirationStartTime: 05 May 2026 13:40:47.1238
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 5e097103-8a11-40c7-c0b4-08deaaabe9c3
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: fcf67057-50c9-4ad4-98f3-ffca64add9e9:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: SA2PEPF00003F66.namprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-Organization-AuthSource: SA2PEPF00003F66.namprd04.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: 5e097103-8a11-40c7-c0b4-08deaaabe9c3
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:1;ARA:13230040|704160311799003|69100299015|82310400026|1930700014|13012899012|13102899012|12022799006|2092899012|3109299003|6049299003|5009299003|5062899012|7049299003|5073199012|3092899012|7149299003|3072899012|4092899012|12012899012|13003099007|4053099003|4013099003|8096899003|4076899003|16102099003|19002099003|22082099003|56012099003;
+X-Forefront-Antispam-Report: CIP:205.220.172.48;CTRY:US;LANG:en;SCL:-1;SRV:;IPV:NLI;SFV:NSPM;H:mx0b-001b2d05.pphosted.com;PTR:mx0b-001b2d05.pphosted.com;CAT:NONE;SFS:(13230040)(704160311799003)(69100299015)(82310400026)(1930700014)(13012899012)(13102899012)(12022799006)(2092899012)(3109299003)(6049299003)(5009299003)(5062899012)(7049299003)(5073199012)(3092899012)(7149299003)(3072899012)(4092899012)(12012899012)(13003099007)(4053099003)(4013099003)(8096899003)(4076899003)(16102099003)(19002099003)(22082099003)(56012099003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 May 2026 13:40:46.9720
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5e097103-8a11-40c7-c0b4-08deaaabe9c3
+X-MS-Exchange-CrossTenant-Id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
+X-MS-Exchange-CrossTenant-AuthSource: SA2PEPF00003F66.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY3PR15MB4866
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.4836513
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.9870.020
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944490095)(944506478)(944626604)(4710137)(4711095)(4717077)(4999163)(920097)(930201)(20251009189)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?c0xOcUY2SVd2ZHpvQ24vWUJqMkpndG5lRnhqVDd5SkV4Vk5IVTVvUkdmVDE3?=
+ =?utf-8?B?cEtUcEtIR1hZMnIwTHAzQlc5bmtUT2UvYllhWUhLQWwvdmNUd1VWWVllN2dq?=
+ =?utf-8?B?QWozVVBKQno2T2tqNS81ZHhaRWhqUlFLZDFlYW40aHVyd0JBQXNGRG1uL1pO?=
+ =?utf-8?B?ZnB3UkdyRnJqL2RhQmlJU1ZzVHF1bkRJNHJ1Z0RLZEpqSW5TLytnRzh5cERR?=
+ =?utf-8?B?K0xQMThZQncxcndqQ1hROFl5eWVEQ3piVWZpaExCaHcwU2VSVTJSMDdvQ0l2?=
+ =?utf-8?B?U0VMZ3NWaHpyWGJYaDNXRm9HTGhyaG8wb012SVpCZjNBczR5WGdwaEljd2FQ?=
+ =?utf-8?B?Q295akdKSkRvOFFJcG1oQkpCOXkvOGtJdDl3Nlp6TjYyMjFXdVEzbGY2cklh?=
+ =?utf-8?B?djk1aHJ2dkQ1M0xPaG4renZBRXdFT05udDVieWtWNURIMS95SFNwbXBWZ01o?=
+ =?utf-8?B?YnZDVTgyTVJhZUQ0Vm5xQXVyQ3RCbGhBb3FEUWovTktZOUMxUkw3SW9LZ2V4?=
+ =?utf-8?B?d0tYamUwYVRqSCtNZWljUFVDVWkzdVhhdmN1UVNwd00rOHNzL3BjeXVVVkUv?=
+ =?utf-8?B?N2Frc0VNZGNhTCtnRXJ1MTZZa083UXhYZTJGLzd4SVh5V2hxVXBSUEdpcG9G?=
+ =?utf-8?B?aC95M3ZnRmxIUFNiT0JGd0M0N1hiRFNRbm1mdG93cXBxTUVOWWJIeVRzclJS?=
+ =?utf-8?B?M29jMVF2b2xrN0cyejRtSDd0VkV5cVMvNS9ZVUZyRVdtRnMxN0dqQUtuVUIw?=
+ =?utf-8?B?SVMyOWVNaGN0dFEwdVBjMWxKais2dTVMMVg1eXkzaU1FcGpWVDNwMlZ0OXps?=
+ =?utf-8?B?RFlHRXcvUzFyMXEwbTRrNnZBdDg4VlFuNjVTenJEVnJRTzJtdmlNMjlaVHhs?=
+ =?utf-8?B?cGJ2QnZaOXBYVUhsMEp1dkZjWkdlZmNnRUI4Q2U2dFFhSUtVOFJvdDJvemhF?=
+ =?utf-8?B?OFI4QjJ4WXdsNFRkaUxvb0FrTE51RmJObnlobnVUQUlqczFLaDM0SmM0SFc3?=
+ =?utf-8?B?R0ZYSHZENlNjMVRuc0taQzBFamRadkgrekU5Zjc3WjIwNnZnS201Ukh2anZB?=
+ =?utf-8?B?eEZUZnFpa0syQVRUaWUxbUh5RGVRdk5ISVU3MkVEb3ljMWhObG5ucEtTR0VE?=
+ =?utf-8?B?c0ZyVWtNK3FvYUsyZTJNZU1PMjEzSDRMNFoxTEdMZnAvUDBrMWJMMFp5VHFy?=
+ =?utf-8?B?NG42akwvY1FCNmVkZ0RkSkNydWxpUnlmRys2UDJjNEVUZkRYeHZicWdhY3Jt?=
+ =?utf-8?B?VENGVjJIcURUVDkwa3d2Z0E3N0M2YWFOZzczbHpVVzBzRkZnQklScU5ENjRH?=
+ =?utf-8?B?YmVWZlJOeFRNK3YyM1Q2M25EdndwTUlYZDNXNmJUVzd3aTRvUENJWURZeDRN?=
+ =?utf-8?B?aHJzYUg0NnBlbEtRUHRmSW9pZU4vK3psV01kME5MUytOdkhnTFYvaWZYVUlp?=
+ =?utf-8?B?TFFvWjNORmJsd1BZVWE5U3NxeE9tYmw5NTBnb0kxWHF0aDdVb0VLS1JGNlo2?=
+ =?utf-8?B?d0V3ZHRHUVJDazFJamNvaHdmZFh5WkFGUjlxUjVkWC9wY1RnRTdCT3VWTFV2?=
+ =?utf-8?B?TkFmcUdJZWxjcUxDK25EVHdhNHNIc3VyK3Z3b1haalgvWVN0VEFIcUQzNGlo?=
+ =?utf-8?B?bXZWRDFHbHR0RHZmNEZCZmdYdkd3UXZxSG5ybCtDNXlCbDUwRW1heWNMNG4r?=
+ =?utf-8?B?NUE5UlBwNTRNL1IvUTNjSFhWdFR0NjJlZE9sNDlPWTBkMExrc0l4ekYxUEY1?=
+ =?utf-8?B?VkxWU1VjNmtTeHM2c2RFY2UzUVlIR0ROYk5OUnM1NDYyRFh5ay95Z2lRYjNV?=
+ =?utf-8?B?RlJtQW1xNFhiUXBKaEZMa3VnK01JM3ZvRUcxMzVCU2l5MnpXMWcvR05PQ0N0?=
+ =?utf-8?B?RU5yOC9NWHdJNTI2YkJhWkpLQU5XS00ybmxXZ0dDNFMzQjNwamFnL0JtS1BJ?=
+ =?utf-8?B?ZUVBckRlbndadXFtV1hWZElySmk5NFUrUCsvcnlmZ1FSNE5lQnJubFh0dWJ3?=
+ =?utf-8?B?N3Uzbm5NOGViV05HVjBUbnN0b3lDZHhlMHQya2Z6RU9WWlIrOHdIb0ZWV0Vr?=
+ =?utf-8?B?K0xrSGRucGhXWUNBK0l1aERhVE5qSTlEdGg4Wm80T1VqbTYvYmM0WFFYbzNN?=
+ =?utf-8?B?RUdIRUlHdC92NlExdEVORDVUbkt2SkRjYnRKWjFjZm5Yd2FLeDFNMWZabHFz?=
+ =?utf-8?B?L1dEdHJTaFdUTXV3UnlLOG85U0RyZ1d2ZVY2RXdRcUhqZGNaYjFmVThYYmw4?=
+ =?utf-8?B?YWRsb3RJOFl3dllrNDVJZ1h2OGxkRFRJMDRPaWM3bVNITGU1dlByN2Y0QUVy?=
+ =?utf-8?B?V2NqUXlGM01waTJRcmxIM3cvMDN1Q3pkSUNxV29FKzIwMkNzNUxLdzZkNlZp?=
+ =?utf-8?B?dStpTlcxNWlWUXl1R0ViTk41UDN4bmxSWE1Yb0lnYUl1WGpwMVo3YXB4VG9Q?=
+ =?utf-8?B?OGZ2YU9sREgxelc4eDY1aEVKZ3FzVGNwbUllQmliOHdReVREMFI2QXhvZ0Ri?=
+ =?utf-8?B?a0ZLdWN1cVRMZ3JRYXRXcjBBZmhvUCtSdS9scDQxUENXVDIwV3BDU2R5WVhY?=
+ =?utf-8?B?Rm90YlRlQlZEK1dneU5Vdi90dmtXWkh2OFR4Q05UelN5TnMrNHVTcnRjY3Qw?=
+ =?utf-8?B?c01SQmp5ZUtydWl1V1JKUWQydW5mc211L2FpYksvSmMyWVpCZTkzbTZUbHhl?=
+ =?utf-8?B?blNLRTlIdVhrKzNPU1ZYQjlnQTZWUVYzNkFrSGlZN1pHeCtVNDFoZ0ttS2g3?=
+ =?utf-8?B?aGVqRW1YdU5wem5ybnNhdzRKeDVxMWplN0liaTVhL2MyVWl0dlBuR1Z5OVhi?=
+ =?utf-8?B?SXFENmN3UXBVaEluQUVvNGVKbDJQQmpyNG50enpKelNOdUhWODlwbGtOQk5q?=
+ =?utf-8?B?SzUvMFJJNDkxZTVXU1lrdk90NmRDdmFqNWtEOGRXdmdtOWZoTVNRUW1nODlw?=
+ =?utf-8?B?dDVqV3QrRlFSWVJGWGhKQ0FmTmlBYlpsZjBWbW5pY2FCSEY3Z0w3eFlXVHVm?=
+ =?utf-8?B?YjJJNmRWTmlDQnZidEM0RGNmTXhmempuOVRNZHpNdHFVRTE1cEc3eHJLRTRs?=
+ =?utf-8?B?VGhPdU0vZ0tNT3Vmc0J6NE1GZUhEbElTMXg2R2lzdExMOHVVWlFvbnVoU3B5?=
+ =?utf-8?B?ZDlDVDJiMEQ5WXZqU0xaM0FvSEVRZmVxRlR5dDhmeitXRjhFWExIYlF5dU4r?=
+ =?utf-8?B?R1lNcWFsMFR6TXlNSUNFcXFkNTZYU2lRTm5vYlFiS2lMQVdaSkFvWk1GOWJz?=
+ =?utf-8?B?dlpKMHk0OGt4UjJvV0NFaTc2dytiVHdOb1IvYzJKdDRJaGZscnBFeE9LNHRx?=
+ =?utf-8?B?QWhFcTFEN2EwVWFCSTBFUUdzNWMvaFdsRjJQc2VLalZSenNqM3U3K1Z2UDVP?=
+ =?utf-8?B?OHJjSUdRMzNnSzhxWERPdTNNNzNIeEdnV1NBdWExTGk4YTF3VUgwdjljZzZ2?=
+ =?utf-8?B?UFZ4VDBvTDdNUUMyRitobStuUUZHNk9McVNpT1E0SVRCeFI0dVFWMDZXWkZD?=
+ =?utf-8?B?OUltaWN5L2ljUGY5cTB0M21yZHpnRy9KbHM1RWdpeXJYU1NPdVg5TkJHMnRQ?=
+ =?utf-8?B?a2JrNDZwUEdQelo2YlppNUZUbnU1Z01pWllhcXEvNnJsN3I2L2RMU1lCSk5Y?=
+ =?utf-8?B?VDBhWTNYaXQyYk1LYktsaWgxeDJROHJVVlUvR0hNZzI0TjVraHZ6NG5HMkVl?=
+ =?utf-8?B?Y094T2thTEF1c21pYkdSMnFqbzlsQmZNUnk3STJ0RDQyQWprblp5c0NwdFl5?=
+ =?utf-8?B?THFPcFBwZDdkZHNyaUxvZmdLRlg0TlRzS0ZqTmdNbW82Z2JYaUkwUzZzN0lJ?=
+ =?utf-8?B?NDRGSm1EaFB0QkV5STY1NXBPcHpmZHpVcmpocXprbmpvdDVwNzlzcXAxa0ZZ?=
+ =?utf-8?B?ajJPamxXSklBY2hOTW1VdzQwYnUrRnYrUDZGMTJESHBZOFhZcTREaml2UUJK?=
+ =?utf-8?B?dExuWjhxNE04V0s4U24ydzBKc0YwcGlDTEdYWTZrV0IzVkNOeE9tSk9XeTlj?=
+ =?utf-8?B?NlZFblBUZ08vNUhNblN0Q2dKeEZrTCtJQ2NsUFlRbjhwM0hNUnRmWVVBTlJC?=
+ =?utf-8?B?YzZsV21kd0lBYVpiOUtZbmtXMktvS0gyZzJPZU9rQ0thMTE5Y2NiRlBneUox?=
+ =?utf-8?B?akNVZ3ArY2ZSV2FFS1p3PT0=?=
+MIME-Version: 1.0
+
+--3e2a1031-7ca5-4992-aa2e-fb56a6cf1961
+Content-Type: multipart/alternative; differences=Content-Type;
+	boundary="09740afc-747e-4ba7-8fd4-d0f7e6df0475"
+
+--09740afc-747e-4ba7-8fd4-d0f7e6df0475
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+[https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__products.office.com=
+_en-2Dus_CMSImages_Office365Logo-5FOrange.png-3Fversion-3Db8d100a9-2D0a8b-2=
+D8e6a-2D88e1-2Def488fee0470&d=3DDwIFAw&c=3DBSDicqBQBDjDI9RkVyTcHQ&r=3DjHjmu=
+jzKiUPq1m3HR7HCqc2Si0VP1bISKgfEEOPyIFM&m=3Dfj_RNVDDhmKBvw-t2F60m38K-1dWXUCJ=
+hPkMgNSLLqQI-FB8SKR9UtIgS5CV541B&s=3Dee4ml4sbQe6t1-FmniRog5-6IB6OImFoizRmL3=
+O4Tg8&e=3D ]
+Your message to the Microsoft 365 group vasudha@accenture.com couldn't be d=
+elivered.
+The group vasudha isn't set up to receive messages from y.essalih@fr.ibm.co=
+m.
+y.essalih@fr.ibm.com    Office 365      vasudha
+Sender          Action Required
+Sender not allowed
+
+How to Fix It
+Try one or more of the following:
+
+  *   If you're a member of the group, you might be registered with an emai=
+l address other than y.essalih@fr.ibm.com. Resend your message using the em=
+ail address where you received a welcome message from the group.
+  *   Ask the group owner to add y.essalih@fr.ibm.com as a group member. If=
+ you don't know who the group owner is, contact the organization's customer=
+ service department for assistance.
+  *   Ask the group owner to allow people outside their organization to sen=
+d email to the group.
+
+________________________________
+
+More Info for Email Admins
+Status code: 550 5.7.193
+
+The Microsoft 365 group, vasudha@accenture.com, is configured to reject mes=
+sages sent to it from outside its organization -- unless the sender is a gu=
+est group member. y.essalih@fr.ibm.com isn't part of the organization, and =
+it isn't a guest group member.
+
+If you're the group's email admin or owner, check if the sender is a member=
+ of the group, but is registered under a different email address. Alternati=
+vely, the group owner, or email admin, can add y.essalih@fr.ibm.com as a gu=
+est member of the group.
+
+Original Message Details
+Created Date:   5/5/2026 1:40:30 PM
+Sender Address: y.essalih@fr.ibm.com
+Recipient Address:      vasudha@accenture.com
+Subject:        [External] INVITATION PERSONNELLE: Applications critiques, =
+co=FBts et maintenance - IBM TechXchange
+
+Error Details
+Error:  550 5.7.193 UnifiedGroupAgent; Delivery failed because the sender i=
+sn't a group member or external senders aren't permitted to send to this gr=
+oup.
+Message rejected by:    EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM
+
+Notification Details
+Sent by:        EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM
+
+Message Hops
+HOP     TIME (UTC)      FROM    TO      WITH    RELAY TIME
+1       5/5/2026
+1:40:30 PM      SJ2PR15MB6443.namprd15.prod.outlook.com SJ2PR15MB6443.nampr=
+d15.prod.outlook.com mapi    *
+2       5/5/2026
+1:40:30 PM      SJ2PR15MB6443.namprd15.prod.outlook.com BL1PPF1B1647C58.nam=
+prd15.prod.outlook.com       Microsoft SMTP Server (version=3DTLS1_2, ciphe=
+r=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384)    *
+3       5/5/2026
+1:40:38 PM      dm5pr21cu001.outbound.protection.outlook.com    mx0a-001b2d=
+01.pphosted.com      ESMTPS  8 sec
+4       5/5/2026
+1:40:39 PM      pps.filterd     mx0a-001b2d01.pphosted.com      ESMTP   1 s=
+ec
+5       5/5/2026
+1:40:39 PM      mx0a-001b2d01.pphosted.com      mx0b-001dcc01.pphosted.com =
+     ESMTPS  *
+6       5/5/2026
+1:40:40 PM      pps.filterd     mx0b-001dcc01.pphosted.com      ESMTP   1 s=
+ec
+7       5/5/2026
+1:40:40 PM      mx0b-001dcc01.pphosted.com      BL02EPF0001A0FD.mail.protec=
+tion.outlook.com     Microsoft SMTP Server (version=3DTLS1_3, cipher=3DTLS_=
+AES_256_GCM_SHA384)   *
+8       5/5/2026
+1:40:42 PM      BL02EPF0001A0FD.namprd03.prod.outlook.com       MN0PR02CA00=
+23.outlook.office365.com     Microsoft SMTP Server (version=3DTLS1_3, ciphe=
+r=3DTLS_AES_256_GCM_SHA384)   2 sec
+9       5/5/2026
+1:40:43 PM      MN0PR02CA0023.namprd02.prod.outlook.com EA2P114MB2196.NAMP1=
+14.PROD.OUTLOOK.COM  Microsoft SMTP Server (version=3DTLS1_2, cipher=3DTLS_=
+ECDHE_RSA_WITH_AES_256_GCM_SHA384)    1 sec
+
+Original Message Headers
+
+ARC-Seal: i=3D2; a=3Drsa-sha256; s=3Darcselector10001; d=3Dmicrosoft.com; c=
+v=3Dfail;
+ b=3DmTQ+1h6MUidAIU7lFolijhvT48reFk4kM1QDsAnx+qw6baY1IRKomX/cGBdkGmmK9xCeAg=
+GHOT2r5rQVyOIVhPHwKg3Kg1gLgEXS9TiGIIl0ThnU99naHlG7FSTp5uKJOObsqhaSnfGcGyExB=
+HbZ7M3mXlrmwqaRie8ytJhYHnGq8M5mHBMY02B1kLqTQ/FL8Tre4WxA1r0eVEQHjWDvKGC0YpTB=
+652u8rzkhsWdIGRJtCovgsAGftV/KrAeSQUnmTRB5fz9s0X6jBiQXQpc9cuHb7f6o4ykFWv2YAo=
+AtBIfBk75Tuf2d3020qz1Dsk9Sddyf4S9DoTDPMiVc/cJLQ=3D=3D
+ARC-Message-Signature: i=3D2; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DCWOQaIJWstFCOTKWc8zzxpSFkv8rb6Hlc6R3fu9a/LA=3D;
+ b=3DfisJvQ4asn8pS7/xmDqlBue6tUyZ70zXomY8ovUKRxo+KUIec9tb8M4VlA/Zfg3676/aG6=
+pjCalOHJ3OeFT70kv1jQSpGQFib5OAZl0sfCtVvPsJyZrVjquy/TYkGTMMMDvwxrGCgbvfpIJG7=
+NP+oKoTk0tMxjxW6ZvvNjFJs+3levLLvlIVidVbv8buplkrhGY6j3u1bYgqBHvKlkPQuAPrIj/T=
+LRoev7x0nu8oeQdL5yM4PU0IM2HSoqFbUisQ2V2PHbK4tsZYwQ0ax0d9RI9i+C2eHrJjX7MU9Q/=
+RZsYdmqMoR/wp2Gp9yL5Iw2Uy9vs8avhjlSRFIujivBv2Nw=3D=3D
+ARC-Authentication-Results: i=3D2; mx.microsoft.com 1; spf=3Dsoftfail (send=
+er ip
+ is 52.101.62.13) smtp.rcpttodomain=3Daccenture.com smtp.mailfrom=3Dfr.ibm.=
+com;
+ dmarc=3Dfail (p=3Dreject sp=3Dnone pct=3D100) action=3Dnone header.from=3D=
+fr.ibm.com;
+ dkim=3Dfail (signature did not verify) header.d=3Dibm.com; arc=3Dfail (47)
+Received: from MN0PR02CA0023.namprd02.prod.outlook.com (2603:10b6:208:530::=
+18)
+ by EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM (2603:10b6:303:296::17) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.27; Tue, 5 M=
+ay
+ 2026 13:40:43 +0000
+Received: from BL02EPF0001A0FD.namprd03.prod.outlook.com
+ (2603:10b6:208:530:cafe::14) by MN0PR02CA0023.outlook.office365.com
+ (2603:10b6:208:530::18) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.20.9870.27 via Frontend Transport; =
+Tue,
+ 5 May 2026 13:40:42 +0000
+Authentication-Results: spf=3Dsoftfail (sender IP is 52.101.62.13)
+ smtp.mailfrom=3Dfr.ibm.com; dkim=3Dfail (signature did not verify)
+ header.d=3Dibm.com;dmarc=3Dfail action=3Dnone header.from=3Dfr.ibm.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ fr.ibm.com discourages use of 52.101.62.13 as permitted sender)
+Received: from mx0b-001dcc01.pphosted.com (148.163.159.10) by
+ BL02EPF0001A0FD.mail.protection.outlook.com (10.167.242.104) with Microsoft
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.20.9=
+891.9
+ via Frontend Transport; Tue, 5 May 2026 13:40:40 +0000
+Received: from pps.filterd (m0127370.ppops.net [127.0.0.1])
+        by mx0b-001dcc01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6=
+45D72g3962317
+        for <vasudha@accenture.com>; Tue, 5 May 2026 08:40:40 -0500
+Authentication-Results-Original: ppops.net;     spf=3Dpass
+ smtp.mailfrom=3Dy.essalih@fr.ibm.com;    dkim=3Dpass header.s=3Dpp1 header=
+.d=3Dibm.com;
+        dmarc=3Dpass header.from=3Dfr.ibm.com
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.=
+163.156.1])
+        by mx0b-001dcc01.pphosted.com (PPS) with ESMTPS id 4dyh5d1j5s-1
+        (version=3DTLSv1.3 cipher=3DTLS_AES_256_GCM_SHA384 bits=3D256 verif=
+y=3DOK)
+        for <vasudha@accenture.com>; Tue, 05 May 2026 08:40:39 -0500 (CDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+        by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6=
+45D7QpK2292989
+        for <vasudha@accenture.com>; Tue, 5 May 2026 13:40:39 GMT
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dibm.com; h=
+=3D
+        content-type:date:from:message-id:mime-version:subject:to; s=3D
+        pp1; bh=3DBIbFltV+70HWRQCWTLNRNEs0LWYPpbjDjWWXk1rPllI=3D; b=3DmOGON=
+ty9
+        u7vP1pg5POIV9ZmmLHcGUUie3hmcexJMZiaUBauDAotXpehfZcEcbA232q8hvJ1U
+        1TD5bDV/oceQAYgYvuM0t/MyLyaW9k36MCJYzd9oo2TGEcFi30G6T/ROi2oEmyPS
+        yZnwIX4sZ0O7nXotXs10W1TT3nFy3WUxE2nLy6VdB11gIMFSwyqj3/owJdjbjUYu
+        VJyaeCDTF5ovi3yuYxuRYbTJmLBAdY52SCUgu3FECc2pn/bq0OkUlAm4n8JUELox
+        GAINvzeHGYnNUFXeWo0VMqqmHFMo8xynlYBqnX9EmY64OwCF5stQXn0L5XKpYfMZ
+        Q75VWFd5Nho2Hg=3D=3D
+Received: from dm5pr21cu001.outbound.protection.outlook.com (mail-centralus=
+azon11011013.outbound.protection.outlook.com [52.101.62.13])
+        by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4dw9v7bxcr-1
+        (version=3DTLSv1.3 cipher=3DTLS_AES_256_GCM_SHA384 bits=3D256 verif=
+y=3DNOT)
+        for <vasudha@accenture.com>; Tue, 05 May 2026 13:40:38 +0000 (GMT)
+ARC-Seal: i=3D1; a=3Drsa-sha256; s=3Darcselector10001; d=3Dmicrosoft.com; c=
+v=3Dnone;
+ b=3DiCOXUhZ2Z2gTIALAeXXk6COYxCvUW0tp1bzywL6aqT+ynA1H7/r0K86MYINI2oQU7trLLK=
+GXWKzX0ki+FhovqeGpN+m69vRMPh9MyktaQPwfldyeURD435LJV9wnewYmsqt9nBKeSlT5zUWgt=
+MpbpNI15XO8tYHf1IR6y/eQPTKNLmG2k/vBYgfbOXfnmaB/R+gY2dZ3aMn7G77vvINyiJCzDrFI=
+cs1sLbiz1IqK3j4GlC6QHfhyaaFmZTEGuyt8OQtQWwMp/wZHzlEb81EickEz8TAxtpKTRTFHP6+=
+Ngl9EZG7/YZUFpmFYEf42uSWk3fCxZChPA6P6+RZFwPzDuA=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DSAIuovkHv3TfB3gCWvfSwIzJ5CxsS7rhM/yIeDzhlHw=3D;
+ b=3DUKFzqBSqCUseeBGgcvhxccbKF1I4CgojvotcZ0UaEE7yVsl3wtmRL+dIIzy+vZT0vYZc7C=
+Pkh94MG8zBwJ9ziuRLSgNDLMpQ0DzBCkoBX3vSkwY+oJ7nEDktaRqvU51gxKd0k33g1hNBNqkkv=
+Iqvif8wAfo8FIm8UivRemgwogmkrB7qcrwA66v7T+bRvhE9W18/hdTROHFtG3uCyigff/Pqa1RK=
+3lUNscz0gRswjRPg0eFf5/jY2D1L4vkbFC9oDhj6xWfoSPnUxSh2NcM915mT9sUoFVy2N69vwlI=
+Bg5KVcX8I39Jh3WJ5VeqEmj4vnPRYfI9iTCasGHeMjIhthw=3D=3D
+ARC-Authentication-Results: i=3D1; mx.microsoft.com 1; spf=3Dpass
+ smtp.mailfrom=3Dfr.ibm.com; dmarc=3Dpass action=3Dnone header.from=3Dfr.ib=
+m.com;
+ dkim=3Dpass header.d=3Dfr.ibm.com; arc=3Dnone
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com (2603:10b6:a03:57a::=
+12)
+ by BL1PPF1B1647C58.namprd15.prod.outlook.com (2603:10b6:20f:fc04::e0c) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.27; Tue, 5 M=
+ay
+ 2026 13:40:30 +0000
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20]) by SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20%3]) with mapi id 15.20.9870.023; Tue, 5 May 20=
+26
+ 13:40:30 +0000
+From: Yassine Essalih <y.essalih@fr.ibm.com>
+To: Vasudha Chandrasekhar <vasudha@accenture.com>
+Thread-Topic: =3D?Windows-1252?Q?INVITATION_PERSONNELLE:__Applications_crit=
+iques,_co=3DFBts?=3D
+ =3D?Windows-1252?Q?_et_maintenance_-_IBM_TechXchange?=3D
+Thread-Index: AQHc3JS9/vK/VCPi90qHA10Q10SEpQ=3D=3D
+Date: Tue, 5 May 2026 13:40:30 +0000
+Message-ID: <69f9f34d25779_1626b07381721@melody-worker-email-render.mail>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic:
+        SJ2PR15MB6443:EE_|BL1PPF1B1647C58:EE_|BL02EPF0001A0FD:EE_|EA2P114MB=
+2196:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3c05a357-7356-4a81-b97b-08deaaabe6=
+11
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|366016|1800799024|190927=
+99006|69100299015|376014|38070700021|13003099007|8096899003|18002099003|560=
+12099003;
+X-Microsoft-Antispam-Message-Info-Original: P9bPrTKf+mdfKK2CLBkw7Hm+o21EB3Y=
+06wGhR6w0F4EU3uGNXzVhQ327DYMk40da/QdJjA+lV5UQdwNTfA+APgy5aeX2Hymm9xr8yCF0Bg=
+3zTX7ZIv8EnVtGQY2WpZ5lkxtILvRjiKtuS/p0auVaJdu8GamiT/GAljjD0O067/SO+mCURg3Gd=
+PwKGgeFxjGrtG88XV+mH1bPAWZM45a2ACAsT+SS2a4JMXI2tBuWMby9VpOq90yXoIFWFj2ne5Rc=
+Zk29LWprMbnud+oS3OWyFd016MvcSiHUeCeq7f6xXbDvHTySeEo1J0MGfFetYTWuuQzHpK1PeWI=
+PQAkSApyRm7e4OCBBGaFzfIkFWh/xU0qaOhV8wkbz+FjdhwZAOAIilbD+tCHsxnHYC9OSRmN6v3=
+JQzV3vOF+ODAGUoLu1KHOkG9xi7czWNvDCrenr/qIqtD2MBl44PK/y8yoTVMwfUTES82qAp7yok=
+NX+t8xXhQEq437t4jYQHkHtFMhcojlWtdmmwdyC5xdSioGZ9Sczqn4e4UOk5K7keEk7wecPlGHO=
+h8C537/VUkf/GIIuxdKnceKR8UbteLzbUPtQEGSALJOsd0fMt4jWDLgcHzjDEhR38IArFa2uPPl=
+GoIOlvIDOZrpTVfI+RQylz4p0sq5Df7MLXvhxF/KXTSKt/sh+bqS66UF9DDMXLBZBzvjnwDxkgZ=
+56R1K/rROhTzce3YaLjA=3D=3D
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:fr;SC=
+L:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR15MB6443.namprd15.prod.outlook.com;PTR:;CA=
+T:NONE;SFS:(13230040)(366016)(1800799024)(19092799006)(69100299015)(376014)=
+(38070700021)(13003099007)(8096899003)(18002099003)(56012099003);DIR:OUT;SF=
+P:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =3D?Windows-1252?Q?GRzTQmJZyIRpLL+KhF=
+398a/Jus3RQ0/GOSgeHEanehAnwh3ZZLNJ/ASa?=3D
+ =3D?Windows-1252?Q?PmNLt/hH+jUJYmjgI4W4+QHR1voFaJQhRs+XT7vSsi8ZMXraBJczgUh=
+O?=3D
+ =3D?Windows-1252?Q?lYIDCZKCfcFLiL6ZoOyjFRGG7hZqOSx0tMM+k3OWW8eoqeuh2QawJ0U=
+8?=3D
+ =3D?Windows-1252?Q?r0uFGwb7w/A/9reomFnTM237NCEX46YkquTyKIJ9u2XaiemNrnhYOP/=
+t?=3D
+ =3D?Windows-1252?Q?fZ8on188SKxNrtoVBITLLXb3pR+6eiYE2MNOsFX1b6p12Wmq8h8cMlk=
+G?=3D
+ =3D?Windows-1252?Q?Vc47hiBucchjyv9Ex86lzZ71XeFpia1FagHeRY249e7n+9rkMURZjDJ=
+Y?=3D
+ =3D?Windows-1252?Q?cK3PfHfdi8YuW5xCdtVS1Lt1iqAwOm6eE0UugqRUWCTW1PGVLYWUfVN=
+5?=3D
+ =3D?Windows-1252?Q?Md+0bZTI0sLMzf6qWKQ1Mcr8I6ypUhWjzfUE+9wqZd1VYf8S2fXcv6N=
+p?=3D
+ =3D?Windows-1252?Q?GW69sdmhVZvnQ8nbqoYfPN5CypZYLwMeaOgRhaIBlFxl9MiZTXOCu0A=
+p?=3D
+ =3D?Windows-1252?Q?xCRVYXpYed5qQDHZJ+QNQ+j+IMr0ieufpbZnTlBhZhMez5oSnu4Ms3P=
+z?=3D
+ =3D?Windows-1252?Q?oFWGLIq/2VYh7+wzjWDgxDl0RDDx7VStJnz0JCDKZJOTnEcRi9iNIzG=
+l?=3D
+ =3D?Windows-1252?Q?o0/LteZlJrLwD4grB9ADXEist8UbGk2eFFGz4dqshfROpxK3Jxe/T93=
+k?=3D
+ =3D?Windows-1252?Q?tZgIBfae8M5eXTeFE3hIDpFNChQc4+UtN7OIG7QPwTSqV40Jflatt/T=
+w?=3D
+ =3D?Windows-1252?Q?/l5mbOBwrXhPZU+ulB01j2oJVgSfaAoWYp9cRDZ5naNrH4Da0t6Amsg=
+t?=3D
+ =3D?Windows-1252?Q?sQnhtzbE/bZkAUq+B/h+DHve3UZfxJNcpitv7VoA1dF7wWIaC72vxp8=
+2?=3D
+ =3D?Windows-1252?Q?/NMweP2MskRUb6VazN55gJ6cZz1Y0k0e8jjkwvg5tIKv/SikX8onatK=
+c?=3D
+ =3D?Windows-1252?Q?hrXl22CwajsAcPtI+UU1XsYZuwYJGYNqU49DmWRS6jGYpJAqD3a092V=
+N?=3D
+ =3D?Windows-1252?Q?iVqfimoe5X7Xl0ln4TzHGSr6K1YD+wMZlh3pbzBqgQYxOU4snRhqaNl=
+r?=3D
+ =3D?Windows-1252?Q?JvUXLBMqqYikzSIQmUeJ61fbOu5nOu/uXGDatOz51PW2+3Ican8SlsJ=
+0?=3D
+ =3D?Windows-1252?Q?WJUGCihzciDsPj/apEsfTnJlLgYsR+sDRgi6mfhtzP7zwnkw5nQZAEe=
+q?=3D
+ =3D?Windows-1252?Q?ol0K1N4K0Zbda/qzJ95+Ls+oEjY6Z7BDpTQyAyqprmGpHip0BLLBEEZ=
+V?=3D
+ =3D?Windows-1252?Q?Iqoc9cekPjD4AY1cNuYbDnVTSorMA6nod8W+J3pknSxX1+42LCIvYRO=
+E?=3D
+ =3D?Windows-1252?Q?IBQbaIDP83VRj6wwp5+FBCKvalMwCU22AMRBT2T6u7Ly98Jegm14CqC=
+2?=3D
+ =3D?Windows-1252?Q?es1PZKzHIzoheRT0sKYhqkPxgXC3WcHgFFiOZCkJdROFQ9F8bRMKoO4=
+6?=3D
+ =3D?Windows-1252?Q?CLyXcXgpVgSLgHHO5K6EpC7g7DDNyLoR3Ngg8TDrW8RWKKrZp/565TY=
+n?=3D
+ =3D?Windows-1252?Q?PNcNc/jRhUdntmIOIT8ofeTQxqqUo+otegOrOb2bvziNPVv4y3ChQ8q=
+6?=3D
+ =3D?Windows-1252?Q?JTC4oGO7nK9oZ97dFBhQX06JfYs8lNdguHGiB5oKB5N3e/QxQIUVQUT=
+H?=3D
+ =3D?Windows-1252?Q?W1nmmxV9qePjA20+2jvooNPnKulIO8rJy320/+ahD9lQWpzLUkDMO2A=
+V?=3D
+ =3D?Windows-1252?Q?gCz+oM534szSMzISVN8/RTGqNKYXtFW9xWo9cYRvrizneke1GgT+Nv5=
+f?=3D
+ =3D?Windows-1252?Q?2uIkVR7Us1b+xN3QY10nK5u3uxXoEoTm5JcmA2E6IuEyPYSDlXVF/or=
+B?=3D
+ =3D?Windows-1252?Q?0qVzoWJR5ni4vbREvfzGvkIKjah+7zj66By6JBaJMNsNLK0H?=3D
+Content-Type: multipart/alternative;
+        boundary=3D"_000_69f9f34d257791626b07381721melodyworkeremailrenderm=
+ail_"
+X-Exchange-RoutingPolicyChecked: FbwCmkFJ6MtJEtkKziJcROg5lhgmf1bWzn/ascGuOm=
+TGp4zpv71prcU39doFqhDTdgt/eHWRjSkCpCvfDk6DYtObIgZUWXbUuCC3agoGuhyrNTkDZGQjz=
+fkrgkC/G3Ja5tScq3PVHiaJjmqS2WFbvF8zbK4y12JtfK7ggbF4wz0+MYAjGoxGBSkWJuqtm6dT=
+LdZ5Do7VTUaBoNymoZ2CbExUdZXf5lEiubPLq1EmIIjsB5NSDXlzcfNwSWtZsv5ec3FRGwMkxP1=
+0xEf2NPbsDuFCzGX0cY4KnJUf4fZ4DPsiJiP844BOQRPkUHtlvjH5Z6YWjf1E0mtO8GFRhlhHYQ=
+=3D=3D
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PPF1B1647C58
+X-Proofpoint-Virus-Version: vendor=3Dbaseguard
+ engine=3DICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=3D2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=3Doutbound_notspam policy=3Doutbound score=
+=3D0
+ priorityscore=3D1501 phishscore=3D0 lowpriorityscore=3D0 clxscore=3D1011 a=
+dultscore=3D0
+ suspectscore=3D0 malwarescore=3D0 bulkscore=3D0 impostorscore=3D0 spamscor=
+e=3D0
+ classifier=3Dtypeunknown authscore=3D0 authtc=3D authcc=3D route=3Doutboun=
+d adjust=3D0
+ reason=3Dmlx scancount=3D1 engine=3D8.22.0-2604200000 definitions=3Dmain-2=
+605050130
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNTA1MDEzMCBTYWx0ZWRfX/Dbl28LyHMI+
+ 6E6VssrEqoBf7MaYRZ+Jem0J+hT9i8LJ3zho351m6+TyMIblUfAQBRs7akru5Yr7Q9g8DVfPjgu
+ xpu1oxSdGjFHgrslfCTX4ib/uXtk4swX6nI9mSBTwU4qmh1Bk9gyMnxpQP9cQ9yysHfnMDfVBlR
+ iUgiid31uOG7RPOQF3tAR0TwqGJs58IkM7Ew5SBfsHcDEqiAK/AD/5RSPXpWqpedDIj3leSy+zV
+ 5mgv29BpVqh1Bc6eIKwtcoIArc/PSkN253CXdDlDbeCeM3yctbbbhwRvN/7tF8v8LQBSyIC1PjN
+ vapSfaTLb9OJOfaa4sP84kA7gguOIa/iMPTcLMycjpVSsinSfrNZP77w5bNejQJcoEWJ700SERJ
+ NIdbqYKYYkclhX8QXXdfE8es/Y6Z6iuBi5mK592X9zLn/+oo4382MgIEb0LCGsT4ed/AyjsNCQ8
+ lEdrn6E3Gtr6FJ1AYr+Z7PdsgO5f0n0qZtN/dalng8pXMaQcbv4ovvYb7/E1q
+X-Proofpoint-ORIG-GUID: LvLq7wHwaNNEDyQ7i4GJYiit-nKRCBTh
+X-Authority-Analysis: v=3D2.4 cv=3DXvbK/1F9 c=3D1 sm=3D1 tr=3D0 ts=3D69f9f3=
+58 cx=3Dc_pps
+ a=3DhMrUjew79KTtFAAnWHvqQw=3D=3D:117 a=3Dz/mQ4Ysz8XfWz/Q5cLBRGdckG28=3D:19
+ a=3DlCpzRmAYbLLaTzLvsPZ7Mbvzbb8=3D:19 a=3DxqWC_Br6kY4A:10 a=3DNGcC8JguVDcA=
+:10
+ a=3DOkBJ0657V7UA:10 a=3DshsXICtYeJcA:10 a=3DKan8h273Bse8B8Jy5C1n:22
+ a=3Dzc60zKrWm6TrUviB0JSo:22 a=3DeqytbzSHPeKLigDbyjwk:22 a=3DVnNF1IyMAAAA:8
+ a=3Dt2hiDVMpYkTkYp1D0UIA:9 a=3DpILNOxqGKmIA:10 a=3DOyqYKwGo_jIWRt8xacQA:9
+ a=3Dl3XcbdVhNpjkjTAV:21 a=3D_W_S_7VecoQA:10 a=3Dw1xyCbxofw3iGBxhcq3J:22
+X-Proofpoint-GUID: LvLq7wHwaNNEDyQ7i4GJYiit-nKRCBTh
+X-CLX-Response: 1TFkXGxsaGREKTHoXGhEKWUQXY1xrWgVyWXl/YWgRClhYF2NJXlN+e0lyexp
+ ZEQp4ThdhcEwaa0gcUkNcfREKeUwXbXBvH3hSbHljRVIRCkNIFwcTHxEKQ1kXBx4fHBEKQ0kXGg
+ QaGhoRCllNF25PRkNcT1gRCl9ZFxgcHREKX00XZ2ZyEQpZSRcacRoQGncGGxwecR4ZEBp3BhgaB
+ hoRClleF2xseREKSUYXS0lJT0ReX1hPQ0RJdUJFWV5PThEKSUcXeE9NEQpDThdmXGZbHV1iXUtk
+ ZG9uU3sdQx5tYHNDQ14HRGF4aWh+QhEKWFwXHwQaBB4YGgUbGgQbGhoEGxkeBBkfEBseGh8aEQp
+ eWRdCZh9MUBEKTVwXGR8ZEQpMWhdpaE1pEQpNThdoEQpMRhdvb2tra2toEQpCTxdgQB5bAWtQcm
+ dYGxEKQ1oXHxgEGxobBBwYBBsZEQpCXhcbEQpZRRcZEQpFSRcbEQpFZhcbEQpCXBcbEQpCSxdrW
+ RhLUF9aH1htUhEKQkkXYXBMGmtIHFJDXH0RCkJFF2RFT3tfaHxtU0lTEQpCThdhcEwaa0gcUkNc
+ fREKQkwXY0leU357SXJ7GlkRCkJsF2xkW0kFe0ljGnJ6EQpCQBdhTQFYSWlgTWVGRxEKQlgXY2h
+ zSHtOel57E34RClpYFxkRCnlDF2NuGhJEG1piQEsSEQpZSxcbHhwfHREKcGgXYBp8QEBOR0YFfV
+ gQGRoRCnBoF2ZhExgBel9mT2AcEB4SEQpwaBdjS39TGmJZR3hkfhAZGhEKcGgXZnxOXh1EfHMbY
+ XMQGRoRCnBoF2ZLQn5jZm9sHHB+EBkaEQpwaBdoHF5STF1YHURhbxAZGhEKcGgXZFlBQnB4WhwB
+ ExkQGRoRCnBoF2QZYB55XkYbWXxOEBkaEQpwfRdpeHgTeGscZ0ASWBAZGhEKcH0XbRJpHR1EY3x
+ ScnkQGRoRCnB9F2h9aXJ5Zmt8YBxrEBkaEQpwfRdkQW1oTkxDfFppfxAZGhEKcH0XbWt+WEN5X3
+ 1SGBIQGRoRCnB/F2tbE3NZfh5iW1hBEBITEQpwXxdia15FUExYa2tkXRASExEKcF8XY0tZZ3paH
+ FtnExsQEhwRCnBsF2huWm16G1xNaEdwEBkaEQpwTBdjckxGSxN6UxhrXRAZGhEKbX4XGhEKWE0X
+ SxEg
+X-CLX-Shades: Deliver
+MIME-Version: 1.0
+Subject: =3D?UTF-8?Q?[External]_INVITATION_PERSONNELLE:__Applications_criti=
+que?=3D
+ =3D?UTF-8?Q?s,_co=3DC3=3DBBts_et_maintenance_-_IBM_TechXchange?=3D
+X-ISXT: 1
+X-ISXT2: 1
+X-Proofpoint-Virus-Version: vendor=3Dbaseguard
+ engine=3DICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=3D2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-ACNDMARC: Pass
+X-ACCDMARCPASS: 1
+X-Proofpoint-Spam-Details: rule=3Dnotspam policy=3Ddefault score=3D0 priori=
+tyscore=3D0
+ impostorscore=3D0 malwarescore=3D0 adultscore=3D0 clxscore=3D1103 bulkscor=
+e=3D0
+ suspectscore=3D0 lowpriorityscore=3D0 phishscore=3D0 spamscore=3D0
+ classifier=3Dclx:Deliver authscore=3D0 authtc=3D authcc=3D route=3Dinbound=
+ adjust=3D0
+ reason=3Dmlx scancount=3D1 engine=3D8.22.0-2604200000 definitions=3Dmain-2=
+605050130
+ domainage_hfrom=3D14657
+Return-Path: y.essalih@fr.ibm.com
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: e0793d39-0939-496d-b129-198edd916feb:0
+X-MS-Exchange-SkipListedInternetSender: ip=3D[52.101.62.13];domain=3Ddm5pr2=
+1cu001.outbound.protection.outlook.com
+X-MS-Exchange-ExternalOriginalInternetSender: ip=3D[52.101.62.13];domain=3D=
+dm5pr21cu001.outbound.protection.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: BL02EPF0001A0FD.namprd0=
+3.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+        5a5a3b23-801e-4510-618f-08deaaabdfff
+
+
+--09740afc-747e-4ba7-8fd4-d0f7e6df0475
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<!-- BaNnErBlUrFlE-BoDy-start --><!-- Preheader Text : BEGIN --><meta http-=
+equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-1"><div sty=
+le=3D"display:none !important;display:none;visibility:hidden;mso-hide:all;f=
+ont-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0;overflo=
+w:hidden;">
+Your message to the Microsoft 365 group vasudha@&#8202;accenture.&#8202;com=
+ couldn't be delivered. The group vasudha isn't set up to receive messages =
+from y.&#8202;essalih@&#8202;fr.&#8202;ibm.&#8202;com. y.&#8202;essalih@&#8=
+202;fr.&#8202;ibm.&#8202;com Office 365 vasudha Sender Action Required Send=
+er not allowed</div>
+<!-- Preheader Text : END -->
+
+<!-- Email Banner : BEGIN -->
+<div style=3D"display:none !important;display:none;visibility:hidden;mso-hi=
+de:all;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0=
+;overflow:hidden;">ZjQcmQRYFpfptBannerStart</div>
+
+<!--[if ((ie)|(mso))]>
+  <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"100%" st=
+yle=3D"padding: 0px 0px 10px 0px; direction: ltr" lang=3D"en"><tr><td>
+    <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"paddin=
+g: 0px 8px 6px 8px; width: 100%; border-radius:4px; border-top:4px solid #9=
+0a4ae;background-color:#d0d8dc;"><tr><td valign=3D"top">
+      <table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" style=3D"padding: 0px 8px 4px 8px; font-size: 12px; line-height: 16px">
+	<tr><td style=3D"color:#000000; font-family: 'Arial', sans-serif; font-wei=
+ght:bold; font-size:14px; line-height: 20px; direction: ltr">
+	  This Message Is From an External Sender
+	</td></tr>
+	<tr><td style=3D"color:#000000; font-weight:normal; font-family: 'Arial', =
+sans-serif; font-size:12px; direction: ltr">
+          This message came from outside your organization.
+	</td></tr>
+
+      </table>
+      <![if ie]><br clear=3D"all"><![endif]>
+      <table align=3D"right" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" style=3D"padding: 0px 0px 4px 0px; font-size: 14px; line-height: 36px"><=
+tr>
+	<td style=3D"direction: ltr">&nbsp;&nbsp;<a target=3D"_blank" href=3D"http=
+s://us-phishalarm-ewt.proofpoint.com/EWT/v1/AdhS1Rd-!-FFR03cYmI_bdfbYjm4gsm=
+Ec4nu-oHweIVPvLQzMlkSv0QIApIThiBm7IaWJ6WW0b1PRuTtHbk-cynMLeJcI4aseE4bd28lwg=
+CdcPgF6lEOT7BxjfAsZ3Db8u5vcV1ccYNK3nO31$" style=3D"mso-padding-alt: 7px; pa=
+dding: 7px; border-radius: 2px; border: 1px solid #666666; "><strong style=
+=3D"font-weight: normal; color: #000000; text-decoration: none; font-family=
+: 'Arial', sans-serif; font-size: 14px;">&nbsp;&nbsp;Report&nbsp;Suspicious=
+&nbsp;&nbsp;</strong></a>&nbsp;&nbsp;&zwnj; </td>
+      </tr></table>
+    </td></tr></table>
+  </td></tr></table>
+<![endif]-->
+
+<![if !((ie)|(mso))]>
+  <div dir=3D"ltr" lang=3D"en" id=3D"pfptBanner5k9p4i4" style=3D"all: rever=
+t !important; display:block !important; text-align: left !important; margin=
+: 0 0 10px 0 !important; padding:7px 16px 8px 16px !important; border-radiu=
+s: 4px !important; min-width: 200px !important; background-color: #d0d8dc !=
+important; background-color: #d0d8dc; border-top: 4px solid #90a4ae !import=
+ant; border-top: 4px solid #90a4ae;">
+    <div id=3D"pfptBanner5k9p4i4" style=3D"all: unset !important; float:lef=
+t !important; display:block !important; margin: 1px 0 1px 0 !important; max=
+-width: 600px !important;">
+      <div id=3D"pfptBanner5k9p4i4" style=3D"all: unset !important; display=
+:block !important; visibility: visible !important; background-color: #d0d8d=
+c !important; color:#000000 !important; color:#000000; font-family: 'Arial'=
+, sans-serif !important; font-family: 'Arial', sans-serif; font-weight:bold=
+ !important; font-weight:bold; font-size:14px !important; line-height:1.29 =
+!important; line-height:1.29">
+	This Message Is From an External Sender
+      </div>
+      <div id=3D"pfptBanner5k9p4i4" style=3D"all: unset !important; display=
+:block !important; visibility: visible !important; background-color: #d0d8d=
+c !important; color:#000000 !important; color:#000000; font-weight:normal; =
+font-family: 'Arial', sans-serif !important; font-family: 'Arial', sans-ser=
+if; font-size:12px !important; line-height:1.5 !important; line-height:1.5;=
+ margin-top:2px !important;">
+This message came from outside your organization.
+      </div>
+
+    </div>
+    <div id=3D"pfptBanner5k9p4i4" style=3D"all: unset !important; float: ri=
+ght !important; display: block !important; display: block; margin-left: 16p=
+x !important; margin-top: 1px !important; text-align: right !important; wid=
+th: fit-content !important; font-size: 12px !important">
+<a id=3D"pfptBanner5k9p4i4" href=3D"https://us-phishalarm-ewt.proofpoint.co=
+m/EWT/v1/AdhS1Rd-!-FFR03cYmI_bdfbYjm4gsmEc4nu-oHweIVPvLQzMlkSv0QIApIThiBm7I=
+aWJ6WW0b1PRuTtHbk-cynMLeJcI4aseE4bd28lwgCdcPgF6lEOT7BxjfAsZ3Db8u5vcV1ccYNK3=
+nO31$" style=3D"all: unset !important; display: inline-block !important; te=
+xt-decoration: none">
+    <div class=3D"pfptPrimaryButton5k9p4i4" style=3D"display: inline-block =
+!important; display: inline-block; visibility: visible !important; opacity:=
+ 1 !important; color: #000000 !important; color: #000000; font-family: 'Ari=
+al', sans-serif !important; font-family: 'Arial', sans-serif; font-size: 14=
+px !important;  font-weight: normal !important; text-decoration: none !impo=
+rtant; border-radius: 2px !important; margin-top: 3px !important; margin-bo=
+ttom: 3px !important; margin-left: 16px !important; padding: 7.5px 16px !im=
+portant; white-space: nowrap !important; width: fit-content !important;
+	border: 1px solid #666666">
+	Report&nbsp;Suspicious
+    </div>
+</a>
+    </div>
+    <div style=3D"clear: both !important; display: block !important; visibi=
+lity: hidden !important; line-height: 0 !important; font-size: 0.01px !impo=
+rtant; height: 0px">&nbsp;</div>
+  </div>
+<![endif]>
+
+<div style=3D"display:none !important;display:none;visibility:hidden;mso-hi=
+de:all;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0=
+;overflow:hidden;">ZjQcmQRYFpfptBannerEnd</div>
+<!-- Email Banner : END -->
+
+<!-- BaNnErBlUrFlE-BoDy-end -->
+<html>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <head><!-- BaNnErBlUrFlE-HeAdEr-start -->
+<style>
+  #pfptBanner5k9p4i4 { all: revert !important; display: block !important;
+    visibility: visible !important; opacity: 1 !important;
+    background-color: #d0d8dc !important;
+    max-width: none !important; max-height: none !important }
+  .pfptPrimaryButton5k9p4i4:hover, .pfptPrimaryButton5k9p4i4:focus {
+    background-color: #b4c1c7 !important; }
+  .pfptPrimaryButton5k9p4i4:active {
+    background-color: #90a4ae !important; }
+  html:root, html:root>body { all: revert !important; display: block !impor=
+tant;
+    visibility: visible !important; opacity: 1 !important; }
+</style>
+
+<!-- BaNnErBlUrFlE-HeAdEr-end -->
+
+    <title>
+          DSN
+        </title>
+  </head>
+  <body style=3D"        background-color: white;      ">
+    <table style=3D"        background-color: white;         max-width: 548=
+px;         color: black;         border-spacing: 0px 0px;         padding-=
+top: 0px;         padding-bottom: 0px;        border-collapse: collapse;   =
+   " width=3D"548" cellspacing=3D"0" cellpadding=3D"0">
+      <tbody>
+        <tr>
+          <td style=3D"        text-align: left;        padding-bottom: 20p=
+x;      ">
+            <img height=3D"28" width=3D"126" style=3D"        max-width: 10=
+0%;      " src=3D"https://products.office.com/en-us/CMSImages/Office365Logo=
+_Orange.png?version=3Db8d100a9-0a8b-8e6a-88e1-ef488fee0470">
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        font-size: 16px;         padding-bottom: 10px;         -ms=
+-text-size-adjust: 100%;        text-align: left;      ">Your message to th=
+e Microsoft 365 group <span style=3D"        color: #0072c6;      ">vasudha=
+@accenture.com</span> couldn't be delivered.<br></td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;         font-size: 24px;         padding-top: 0px;         paddin=
+g-bottom: 20px;         text-align: center;         -ms-text-size-adjust: 1=
+00%;      ">The group <span style=3D"        color: #0072c6;      ">vasudha=
+</span> isn't set up to receive messages from <span style=3D"        color:=
+ #0072c6;      ">y.essalih@fr.ibm.com</span>.<br></td>
+        </tr>
+        <tr>
+          <td style=3D"        padding-bottom: 15px;         padding-left: =
+0px;         padding-right: 0px;         border-spacing: 0px 0px;      ">
+            <table style=3D"        max-width: 548px;         font-weight: =
+600;        border-spacing: 0px 0px;         padding-top: 0px;         padd=
+ing-bottom: 0px;        border-collapse: collapse;      ">
+              <tbody>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 15px;        font-weight: 600;        t=
+ext-align: left;        width: 181px;        -ms-text-size-adjust: 100%;   =
+     vertical-align: bottom;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">y.essalih@fr.ibm.com</s=
+pan>
+                    </font>
+                  </td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 15px;        font-weight: 600;        t=
+ext-align: center;        width: 186px;        -ms-text-size-adjust: 100%; =
+       vertical-align: bottom;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">Office 365</span>
+                    </font>
+                  </td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;         -ms-text-size-adjust: 100%;         font-size: 15=
+px;         font-weight: 600;        text-align: right;         width: 181p=
+x;         vertical-align: bottom;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">vasudha</span>
+                    </font>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;        text-align: left;        padding-top: 0px=
+;        padding-bottom: 0px;        vertical-align: middle;        width: =
+181px;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">Sender</span>
+                    </font>
+                  </td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;        text-align: center;        padding-top: 0=
+px;        padding-bottom: 0px;        vertical-align: middle;        width=
+: 186px;      ">
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;        text-align: right;        padding-top: 0p=
+x;        padding-bottom: 0px;        vertical-align: middle;        width:=
+ 181px;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"        color: #c00000;      ">
+                        <b>Action Required</b>
+                      </span>
+                    </font>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan=3D"3" style=3D"        padding-top:0;        =
+padding-bottom:0;        padding-left:0;        padding-right:0      ">
+                    <table cellspacing=3D"0" cellpadding=3D"0" style=3D"   =
+     border-spacing: 0px 0px;        padding-top: 0px;        padding-botto=
+m: 0px;        padding-left: 0px;        padding-right: 0px;        border-=
+collapse: collapse;      ">
+                      <tbody>
+                        <tr height=3D"10">
+                          <td width=3D"180" height=3D"10" bgcolor=3D"#ccccc=
+c" style=3D"        width: 180px;        line-height: 10px;        height: =
+10px;        font-size: 6px;        padding-top: 0;        padding-bottom: =
+0;        padding-left: 0;        padding-right: 0;      "><!--[if gte mso =
+15]>&nbsp;<![endif]--></td>
+                          <td width=3D"4" height=3D"10" bgcolor=3D"#ffffff"=
+ style=3D"        width: 4px;        line-height: 10px;        height: 10px=
+;        font-size: 6px;        padding-top: 0;        padding-bottom: 0;  =
+      padding-left: 0;        padding-right: 0;      "><!--[if gte mso 15]>=
+&nbsp;<![endif]--></td>
+                          <td width=3D"180" height=3D"10" bgcolor=3D"#ccccc=
+c" style=3D"        width: 180px;        line-height: 10px;        height: =
+10px;        font-size: 6px;        padding-top: 0;        padding-bottom: =
+0;        padding-left: 0;        padding-right: 0;      "><!--[if gte mso =
+15]>&nbsp;<![endif]--></td>
+                          <td width=3D"4" height=3D"10" bgcolor=3D"#ffffff"=
+ style=3D"        width: 4px;        line-height: 10px;        height: 10px=
+;        font-size: 6px;        padding-top: 0;        padding-bottom: 0;  =
+      padding-left: 0;        padding-right: 0;      "><!--[if gte mso 15]>=
+&nbsp;<![endif]--></td>
+                          <td width=3D"180" height=3D"10" bgcolor=3D"#c0000=
+0" style=3D"        width: 180px;        line-height: 10px;        height: =
+10px;        font-size: 6px;        padding-top: 0;        padding-bottom: =
+0;        padding-left: 0;        padding-right: 0;      "><!--[if gte mso =
+15]>&nbsp;<![endif]--></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        text-align: left;        width: 181px;        line-height: 20px;  =
+      font-weight: 400;        padding-top: 0px;        padding-left: 0px; =
+       padding-right: 0px;        padding-bottom: 0px;      ">
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        text-align: center;        width: 186px;        line-height: 20px;=
+        font-weight: 400;        padding-top: 0px;        padding-left: 0px=
+;        padding-right: 0px;        padding-bottom: 0px;      ">
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        text-align: right;        width: 181px;        line-height: 20px; =
+       font-weight: 400;        padding-top: 0px;        padding-left: 0px;=
+        padding-right: 0px;        padding-bottom: 0px;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"        color: #c00000;      ">Sender =
+not allowed</span>
+                    </font>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        width: 100%;        padding-top: 0px;       =
+ padding-right: 10px;        padding-left: 10px;      ">
+            <br>
+            <table style=3D"        width: 100%;        padding-right: 0px;=
+        padding-left: 0px;        padding-top: 0px;        padding-bottom: =
+0px;        background-color: #f2f5fa;        margin-left: 0px;      ">
+              <tbody>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 21px=
+;        font-weight: 500;        background-color: #f2f5fa;        padding=
+-top: 0px;        padding-bottom: 0px;        padding-left: 10px;        pa=
+dding-right: 10px;      ">How to Fix It</td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 16px=
+;        font-weight: 400;        padding-top: 0px;        padding-bottom: =
+6px;        padding-left: 10px;        padding-right: 10px;        backgrou=
+nd-color: #f2f5fa;      ">Try one or more of the following:</td>
+                </tr>
+                <tr>
+                  <td style=3D"         padding-top: 0px;         padding-b=
+ottom: 0px;         padding-left: 0px;         padding-right: 0px;        b=
+order-spacing: 0px 0px;      ">
+                    <ul style=3D"        font-family: 'Segoe UI', Frutiger,=
+ Arial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 16=
+px;        font-weight: 400;        margin-left: 40px;        margin-bottom=
+: 5px;        background-color: #f2f5fa;        padding-top: 0px;        pa=
+dding-bottom: 0px;        padding-left: 6px;        padding-right: 6px;    =
+  ">
+                      <li>If you're a member of the group, you might be reg=
+istered with an email address other than y.essalih@fr.ibm.com. Resend your =
+message using the email address where you received a welcome message from t=
+he group.</li>
+                      <li>Ask the group owner to add y.essalih@fr.ibm.com a=
+s a group member. If you don't know who the group owner is, contact the org=
+anization's customer service department for assistance.</li>
+                      <li>Ask the group owner to allow people outside their=
+ organization to send email to the group.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 14px;       =
+ font-weight: 400;        padding-top: 10px;        padding-bottom: 0px;   =
+     padding-bottom: 4px;      ">
+            <br>
+            <em>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        -ms-text-size-adjust: 100%;        font-size=
+: 0px;        line-height: 0px;        padding-top: 0px;        padding-bot=
+tom: 0px;      ">
+            <hr>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 21px;       =
+ font-weight: 500;      ">
+            <br>More Info for Email Admins</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 14px;      "=
+>
+            <em>Status code: 550 5.7.193</em>
+            <br>
+            <br>The Microsoft 365 group, vasudha@accenture.com, is configur=
+ed to reject messages sent to it from outside its organization -- unless th=
+e sender is a guest group member. y.essalih@fr.ibm.com isn't part of the or=
+ganization, and it isn't a guest group member.<br><br>If you're the group's=
+ email admin or owner, check if the sender is a member of the group, but is=
+ registered under a different email address. Alternatively, the group owner=
+, or email admin, can add y.essalih@fr.ibm.com as a guest member of the gro=
+up.<br><br></td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 17px;       =
+ font-weight: 500;      ">Original Message Details</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-size: 14px;        line-height: 20px;  =
+      font-family: 'Segoe UI', Frutiger, Arial, sans-serif;        -ms-text=
+-size-adjust: 100%;        font-weight: 500;      ">
+            <table style=3D"        width: 100%;        border-collapse: co=
+llapse;        margin-left: 10px;      ">
+              <tbody>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Created Date:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">5/5/2026 1:40:30 PM</td>
+                </tr>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Sender Address:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">y.essalih@fr.ibm.com</td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 14px;        -ms-text-size-adjust: 100%=
+;        white-space: nowrap;        font-weight: 500;        width: 140px;=
+      ">Recipient Address:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">vasudha@accenture.com</td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 14px;        -ms-text-size-adjust: 100%=
+;        white-space: nowrap;        font-weight: 500;        width: 140px;=
+      ">Subject:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">[External] INVITATION PERSONNELLE:  Appli=
+cations critiques, co=FBts et maintenance - IBM TechXchange</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 17px;       =
+ font-weight: 500;      ">
+            <br>Error Details</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-size: 14px;        line-height: 20px;  =
+      font-family: 'Segoe UI', Frutiger, Arial, sans-serif;        -ms-text=
+-size-adjust: 100%;        font-weight: 500;      ">
+            <table style=3D"        width: 100%;        border-collapse: co=
+llapse;        margin-left: 10px;      ">
+              <tbody>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Error:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">
+                    <em>550 5.7.193 UnifiedGroupAgent; Delivery failed beca=
+use the sender isn't a group member or external senders aren't permitted to=
+ send to this group.</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 14px;        -ms-text-size-adjust: 100%=
+;        white-space: nowrap;        font-weight: 500;        width: 140px;=
+      ">Message rejected by:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM</t=
+d>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 17px;       =
+ font-weight: 500;      ">
+            <br>Notification Details</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-size: 14px;        line-height: 20px;  =
+      font-family: 'Segoe UI', Frutiger, Arial, sans-serif;        -ms-text=
+-size-adjust: 100%;        font-weight: 500;      ">
+            <table style=3D"        width: 100%;        border-collapse: co=
+llapse;        margin-left: 10px;      ">
+              <tbody>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Sent by:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">
+                    <em>EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <table style=3D"width: 880px;" cellspacing=3D"0">
+      <tr>
+        <td colspan=3D"6" style=3D"        padding-top: 4px;        border-=
+bottom: 1px solid #999999;        padding-bottom: 4px;        line-height: =
+120%;        font-size: 17px;        font-family: 'Segoe UI', Frutiger, Ari=
+al, sans-serif;        -ms-text-size-adjust: 100%;        font-weight: 500;=
+      ">Message Hops</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">HO=
+P</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;        wi=
+dth: 80px;      ">TIME (UTC)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">FR=
+OM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">TO=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">WI=
+TH</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">RE=
+LAY TIME</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">1</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:30=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">SJ2PR15MB6443.namprd15.prod.outlook.com=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">SJ2PR15MB6443.namprd15.prod.outlook.com=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mapi</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">*</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">2</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:30=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">SJ2PR15MB6443.namprd15.prod.outlook.com=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">BL1PPF1B1647C58.namprd15.prod.outlook.c=
+om</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_2=
+, cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">*</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">3</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:38=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">dm5pr21cu001.outbound.protection.outloo=
+k.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mx0a-001b2d01.pphosted.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">ESMTPS</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">8&nbsp;sec</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">4</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:39=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">pps.filterd</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mx0a-001b2d01.pphosted.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">ESMTP</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">1&nbsp;sec</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">5</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:39=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mx0a-001b2d01.pphosted.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mx0b-001dcc01.pphosted.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">ESMTPS</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">*</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">6</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:40=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">pps.filterd</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mx0b-001dcc01.pphosted.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">ESMTP</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">1&nbsp;sec</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">7</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:40=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">mx0b-001dcc01.pphosted.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">BL02EPF0001A0FD.mail.protection.outlook=
+.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_3=
+, cipher=3DTLS_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">*</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">8</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:42=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">BL02EPF0001A0FD.namprd03.prod.outlook.c=
+om</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">MN0PR02CA0023.outlook.office365.com</td=
+>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_3=
+, cipher=3DTLS_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">2&nbsp;sec</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">9</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">5/5/2026<br>1:40:43=
+ PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">MN0PR02CA0023.namprd02.prod.outlook.com=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM<=
+/td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_2=
+, cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">1&nbsp;sec</td>
+      </tr>
+    </table>
+    <p style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sans-seri=
+f;        -ms-text-size-adjust: 100%;        font-size: 17px;        font-w=
+eight: 500;        padding-top: 4px;        padding-bottom: 0;        margi=
+n-top: 19px;        margin-bottom: 5px;      ">Original Message Headers</p>
+    <pre style=3D"        color: gray;        white-space: pre;        padd=
+ing-top: 0;        margin-top: 5px;      ">ARC-Seal: i=3D2; a=3Drsa-sha256;=
+ s=3Darcselector10001; d=3Dmicrosoft.com; cv=3Dfail;
+ b=3DmTQ+1h6MUidAIU7lFolijhvT48reFk4kM1QDsAnx+qw6baY1IRKomX/cGBdkGmmK9xCeAg=
+GHOT2r5rQVyOIVhPHwKg3Kg1gLgEXS9TiGIIl0ThnU99naHlG7FSTp5uKJOObsqhaSnfGcGyExB=
+HbZ7M3mXlrmwqaRie8ytJhYHnGq8M5mHBMY02B1kLqTQ/FL8Tre4WxA1r0eVEQHjWDvKGC0YpTB=
+652u8rzkhsWdIGRJtCovgsAGftV/KrAeSQUnmTRB5fz9s0X6jBiQXQpc9cuHb7f6o4ykFWv2YAo=
+AtBIfBk75Tuf2d3020qz1Dsk9Sddyf4S9DoTDPMiVc/cJLQ=3D=3D
+ARC-Message-Signature: i=3D2; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DCWOQaIJWstFCOTKWc8zzxpSFkv8rb6Hlc6R3fu9a/LA=3D;
+ b=3DfisJvQ4asn8pS7/xmDqlBue6tUyZ70zXomY8ovUKRxo+KUIec9tb8M4VlA/Zfg3676/aG6=
+pjCalOHJ3OeFT70kv1jQSpGQFib5OAZl0sfCtVvPsJyZrVjquy/TYkGTMMMDvwxrGCgbvfpIJG7=
+NP+oKoTk0tMxjxW6ZvvNjFJs+3levLLvlIVidVbv8buplkrhGY6j3u1bYgqBHvKlkPQuAPrIj/T=
+LRoev7x0nu8oeQdL5yM4PU0IM2HSoqFbUisQ2V2PHbK4tsZYwQ0ax0d9RI9i+C2eHrJjX7MU9Q/=
+RZsYdmqMoR/wp2Gp9yL5Iw2Uy9vs8avhjlSRFIujivBv2Nw=3D=3D
+ARC-Authentication-Results: i=3D2; mx.microsoft.com 1; spf=3Dsoftfail (send=
+er ip
+ is 52.101.62.13) smtp.rcpttodomain=3Daccenture.com smtp.mailfrom=3Dfr.ibm.=
+com;
+ dmarc=3Dfail (p=3Dreject sp=3Dnone pct=3D100) action=3Dnone header.from=3D=
+fr.ibm.com;
+ dkim=3Dfail (signature did not verify) header.d=3Dibm.com; arc=3Dfail (47)
+Received: from MN0PR02CA0023.namprd02.prod.outlook.com (2603:10b6:208:530::=
+18)
+ by EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM (2603:10b6:303:296::17) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.27; Tue, 5 M=
+ay
+ 2026 13:40:43 +0000
+Received: from BL02EPF0001A0FD.namprd03.prod.outlook.com
+ (2603:10b6:208:530:cafe::14) by MN0PR02CA0023.outlook.office365.com
+ (2603:10b6:208:530::18) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.20.9870.27 via Frontend Transport; =
+Tue,
+ 5 May 2026 13:40:42 +0000
+Authentication-Results: spf=3Dsoftfail (sender IP is 52.101.62.13)
+ smtp.mailfrom=3Dfr.ibm.com; dkim=3Dfail (signature did not verify)
+ header.d=3Dibm.com;dmarc=3Dfail action=3Dnone header.from=3Dfr.ibm.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ fr.ibm.com discourages use of 52.101.62.13 as permitted sender)
+Received: from mx0b-001dcc01.pphosted.com (148.163.159.10) by
+ BL02EPF0001A0FD.mail.protection.outlook.com (10.167.242.104) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.20.9=
+891.9
+ via Frontend Transport; Tue, 5 May 2026 13:40:40 +0000
+Received: from pps.filterd (m0127370.ppops.net [127.0.0.1])
+	by mx0b-001dcc01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 645D72g3=
+962317
+	for &lt;vasudha@accenture.com&gt;; Tue, 5 May 2026 08:40:40 -0500
+Authentication-Results-Original: ppops.net;	spf=3Dpass
+ smtp.mailfrom=3Dy.essalih@fr.ibm.com;	dkim=3Dpass header.s=3Dpp1 header.d=
+=3Dibm.com;
+	dmarc=3Dpass header.from=3Dfr.ibm.com
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.=
+163.156.1])
+	by mx0b-001dcc01.pphosted.com (PPS) with ESMTPS id 4dyh5d1j5s-1
+	(version=3DTLSv1.3 cipher=3DTLS_AES_256_GCM_SHA384 bits=3D256 verify=3DOK)
+	for &lt;vasudha@accenture.com&gt;; Tue, 05 May 2026 08:40:39 -0500 (CDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 645D7QpK=
+2292989
+	for &lt;vasudha@accenture.com&gt;; Tue, 5 May 2026 13:40:39 GMT
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dibm.com; h=
+=3D
+	content-type:date:from:message-id:mime-version:subject:to; s=3D
+	pp1; bh=3DBIbFltV+70HWRQCWTLNRNEs0LWYPpbjDjWWXk1rPllI=3D; b=3DmOGONty9
+	u7vP1pg5POIV9ZmmLHcGUUie3hmcexJMZiaUBauDAotXpehfZcEcbA232q8hvJ1U
+	1TD5bDV/oceQAYgYvuM0t/MyLyaW9k36MCJYzd9oo2TGEcFi30G6T/ROi2oEmyPS
+	yZnwIX4sZ0O7nXotXs10W1TT3nFy3WUxE2nLy6VdB11gIMFSwyqj3/owJdjbjUYu
+	VJyaeCDTF5ovi3yuYxuRYbTJmLBAdY52SCUgu3FECc2pn/bq0OkUlAm4n8JUELox
+	GAINvzeHGYnNUFXeWo0VMqqmHFMo8xynlYBqnX9EmY64OwCF5stQXn0L5XKpYfMZ
+	Q75VWFd5Nho2Hg=3D=3D
+Received: from dm5pr21cu001.outbound.protection.outlook.com (mail-centralus=
+azon11011013.outbound.protection.outlook.com [52.101.62.13])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4dw9v7bxcr-1
+	(version=3DTLSv1.3 cipher=3DTLS_AES_256_GCM_SHA384 bits=3D256 verify=3DNOT=
+)
+	for &lt;vasudha@accenture.com&gt;; Tue, 05 May 2026 13:40:38 +0000 (GMT)
+ARC-Seal: i=3D1; a=3Drsa-sha256; s=3Darcselector10001; d=3Dmicrosoft.com; c=
+v=3Dnone;
+ b=3DiCOXUhZ2Z2gTIALAeXXk6COYxCvUW0tp1bzywL6aqT+ynA1H7/r0K86MYINI2oQU7trLLK=
+GXWKzX0ki+FhovqeGpN+m69vRMPh9MyktaQPwfldyeURD435LJV9wnewYmsqt9nBKeSlT5zUWgt=
+MpbpNI15XO8tYHf1IR6y/eQPTKNLmG2k/vBYgfbOXfnmaB/R+gY2dZ3aMn7G77vvINyiJCzDrFI=
+cs1sLbiz1IqK3j4GlC6QHfhyaaFmZTEGuyt8OQtQWwMp/wZHzlEb81EickEz8TAxtpKTRTFHP6+=
+Ngl9EZG7/YZUFpmFYEf42uSWk3fCxZChPA6P6+RZFwPzDuA=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DSAIuovkHv3TfB3gCWvfSwIzJ5CxsS7rhM/yIeDzhlHw=3D;
+ b=3DUKFzqBSqCUseeBGgcvhxccbKF1I4CgojvotcZ0UaEE7yVsl3wtmRL+dIIzy+vZT0vYZc7C=
+Pkh94MG8zBwJ9ziuRLSgNDLMpQ0DzBCkoBX3vSkwY+oJ7nEDktaRqvU51gxKd0k33g1hNBNqkkv=
+Iqvif8wAfo8FIm8UivRemgwogmkrB7qcrwA66v7T+bRvhE9W18/hdTROHFtG3uCyigff/Pqa1RK=
+3lUNscz0gRswjRPg0eFf5/jY2D1L4vkbFC9oDhj6xWfoSPnUxSh2NcM915mT9sUoFVy2N69vwlI=
+Bg5KVcX8I39Jh3WJ5VeqEmj4vnPRYfI9iTCasGHeMjIhthw=3D=3D
+ARC-Authentication-Results: i=3D1; mx.microsoft.com 1; spf=3Dpass
+ smtp.mailfrom=3Dfr.ibm.com; dmarc=3Dpass action=3Dnone header.from=3Dfr.ib=
+m.com;
+ dkim=3Dpass header.d=3Dfr.ibm.com; arc=3Dnone
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com (2603:10b6:a03:57a::=
+12)
+ by BL1PPF1B1647C58.namprd15.prod.outlook.com (2603:10b6:20f:fc04::e0c) wit=
+h
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.27; Tue, 5 M=
+ay
+ 2026 13:40:30 +0000
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20]) by SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20%3]) with mapi id 15.20.9870.023; Tue, 5 May 20=
+26
+ 13:40:30 +0000
+From: Yassine Essalih &lt;y.essalih@fr.ibm.com&gt;
+To: Vasudha Chandrasekhar &lt;vasudha@accenture.com&gt;
+Thread-Topic: =3D?Windows-1252?Q?INVITATION_PERSONNELLE:__Applications_crit=
+iques,_co=3DFBts?=3D
+ =3D?Windows-1252?Q?_et_maintenance_-_IBM_TechXchange?=3D
+Thread-Index: AQHc3JS9/vK/VCPi90qHA10Q10SEpQ=3D=3D
+Date: Tue, 5 May 2026 13:40:30 +0000
+Message-ID: &lt;69f9f34d25779_1626b07381721@melody-worker-email-render.mail=
+&gt;
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic:
+	SJ2PR15MB6443:EE_|BL1PPF1B1647C58:EE_|BL02EPF0001A0FD:EE_|EA2P114MB2196:EE=
+_
+X-MS-Office365-Filtering-Correlation-Id: 3c05a357-7356-4a81-b97b-08deaaabe6=
+11
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|366016|1800799024|190927=
+99006|69100299015|376014|38070700021|13003099007|8096899003|18002099003|560=
+12099003;
+X-Microsoft-Antispam-Message-Info-Original: P9bPrTKf+mdfKK2CLBkw7Hm+o21EB3Y=
+06wGhR6w0F4EU3uGNXzVhQ327DYMk40da/QdJjA+lV5UQdwNTfA+APgy5aeX2Hymm9xr8yCF0Bg=
+3zTX7ZIv8EnVtGQY2WpZ5lkxtILvRjiKtuS/p0auVaJdu8GamiT/GAljjD0O067/SO+mCURg3Gd=
+PwKGgeFxjGrtG88XV+mH1bPAWZM45a2ACAsT+SS2a4JMXI2tBuWMby9VpOq90yXoIFWFj2ne5Rc=
+Zk29LWprMbnud+oS3OWyFd016MvcSiHUeCeq7f6xXbDvHTySeEo1J0MGfFetYTWuuQzHpK1PeWI=
+PQAkSApyRm7e4OCBBGaFzfIkFWh/xU0qaOhV8wkbz+FjdhwZAOAIilbD+tCHsxnHYC9OSRmN6v3=
+JQzV3vOF+ODAGUoLu1KHOkG9xi7czWNvDCrenr/qIqtD2MBl44PK/y8yoTVMwfUTES82qAp7yok=
+NX+t8xXhQEq437t4jYQHkHtFMhcojlWtdmmwdyC5xdSioGZ9Sczqn4e4UOk5K7keEk7wecPlGHO=
+h8C537/VUkf/GIIuxdKnceKR8UbteLzbUPtQEGSALJOsd0fMt4jWDLgcHzjDEhR38IArFa2uPPl=
+GoIOlvIDOZrpTVfI+RQylz4p0sq5Df7MLXvhxF/KXTSKt/sh+bqS66UF9DDMXLBZBzvjnwDxkgZ=
+56R1K/rROhTzce3YaLjA=3D=3D
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:fr;SC=
+L:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR15MB6443.namprd15.prod.outlook.com;PTR:;CA=
+T:NONE;SFS:(13230040)(366016)(1800799024)(19092799006)(69100299015)(376014)=
+(38070700021)(13003099007)(8096899003)(18002099003)(56012099003);DIR:OUT;SF=
+P:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =3D?Windows-1252?Q?GRzTQmJZyIRpLL+KhF=
+398a/Jus3RQ0/GOSgeHEanehAnwh3ZZLNJ/ASa?=3D
+ =3D?Windows-1252?Q?PmNLt/hH+jUJYmjgI4W4+QHR1voFaJQhRs+XT7vSsi8ZMXraBJczgUh=
+O?=3D
+ =3D?Windows-1252?Q?lYIDCZKCfcFLiL6ZoOyjFRGG7hZqOSx0tMM+k3OWW8eoqeuh2QawJ0U=
+8?=3D
+ =3D?Windows-1252?Q?r0uFGwb7w/A/9reomFnTM237NCEX46YkquTyKIJ9u2XaiemNrnhYOP/=
+t?=3D
+ =3D?Windows-1252?Q?fZ8on188SKxNrtoVBITLLXb3pR+6eiYE2MNOsFX1b6p12Wmq8h8cMlk=
+G?=3D
+ =3D?Windows-1252?Q?Vc47hiBucchjyv9Ex86lzZ71XeFpia1FagHeRY249e7n+9rkMURZjDJ=
+Y?=3D
+ =3D?Windows-1252?Q?cK3PfHfdi8YuW5xCdtVS1Lt1iqAwOm6eE0UugqRUWCTW1PGVLYWUfVN=
+5?=3D
+ =3D?Windows-1252?Q?Md+0bZTI0sLMzf6qWKQ1Mcr8I6ypUhWjzfUE+9wqZd1VYf8S2fXcv6N=
+p?=3D
+ =3D?Windows-1252?Q?GW69sdmhVZvnQ8nbqoYfPN5CypZYLwMeaOgRhaIBlFxl9MiZTXOCu0A=
+p?=3D
+ =3D?Windows-1252?Q?xCRVYXpYed5qQDHZJ+QNQ+j+IMr0ieufpbZnTlBhZhMez5oSnu4Ms3P=
+z?=3D
+ =3D?Windows-1252?Q?oFWGLIq/2VYh7+wzjWDgxDl0RDDx7VStJnz0JCDKZJOTnEcRi9iNIzG=
+l?=3D
+ =3D?Windows-1252?Q?o0/LteZlJrLwD4grB9ADXEist8UbGk2eFFGz4dqshfROpxK3Jxe/T93=
+k?=3D
+ =3D?Windows-1252?Q?tZgIBfae8M5eXTeFE3hIDpFNChQc4+UtN7OIG7QPwTSqV40Jflatt/T=
+w?=3D
+ =3D?Windows-1252?Q?/l5mbOBwrXhPZU+ulB01j2oJVgSfaAoWYp9cRDZ5naNrH4Da0t6Amsg=
+t?=3D
+ =3D?Windows-1252?Q?sQnhtzbE/bZkAUq+B/h+DHve3UZfxJNcpitv7VoA1dF7wWIaC72vxp8=
+2?=3D
+ =3D?Windows-1252?Q?/NMweP2MskRUb6VazN55gJ6cZz1Y0k0e8jjkwvg5tIKv/SikX8onatK=
+c?=3D
+ =3D?Windows-1252?Q?hrXl22CwajsAcPtI+UU1XsYZuwYJGYNqU49DmWRS6jGYpJAqD3a092V=
+N?=3D
+ =3D?Windows-1252?Q?iVqfimoe5X7Xl0ln4TzHGSr6K1YD+wMZlh3pbzBqgQYxOU4snRhqaNl=
+r?=3D
+ =3D?Windows-1252?Q?JvUXLBMqqYikzSIQmUeJ61fbOu5nOu/uXGDatOz51PW2+3Ican8SlsJ=
+0?=3D
+ =3D?Windows-1252?Q?WJUGCihzciDsPj/apEsfTnJlLgYsR+sDRgi6mfhtzP7zwnkw5nQZAEe=
+q?=3D
+ =3D?Windows-1252?Q?ol0K1N4K0Zbda/qzJ95+Ls+oEjY6Z7BDpTQyAyqprmGpHip0BLLBEEZ=
+V?=3D
+ =3D?Windows-1252?Q?Iqoc9cekPjD4AY1cNuYbDnVTSorMA6nod8W+J3pknSxX1+42LCIvYRO=
+E?=3D
+ =3D?Windows-1252?Q?IBQbaIDP83VRj6wwp5+FBCKvalMwCU22AMRBT2T6u7Ly98Jegm14CqC=
+2?=3D
+ =3D?Windows-1252?Q?es1PZKzHIzoheRT0sKYhqkPxgXC3WcHgFFiOZCkJdROFQ9F8bRMKoO4=
+6?=3D
+ =3D?Windows-1252?Q?CLyXcXgpVgSLgHHO5K6EpC7g7DDNyLoR3Ngg8TDrW8RWKKrZp/565TY=
+n?=3D
+ =3D?Windows-1252?Q?PNcNc/jRhUdntmIOIT8ofeTQxqqUo+otegOrOb2bvziNPVv4y3ChQ8q=
+6?=3D
+ =3D?Windows-1252?Q?JTC4oGO7nK9oZ97dFBhQX06JfYs8lNdguHGiB5oKB5N3e/QxQIUVQUT=
+H?=3D
+ =3D?Windows-1252?Q?W1nmmxV9qePjA20+2jvooNPnKulIO8rJy320/+ahD9lQWpzLUkDMO2A=
+V?=3D
+ =3D?Windows-1252?Q?gCz+oM534szSMzISVN8/RTGqNKYXtFW9xWo9cYRvrizneke1GgT+Nv5=
+f?=3D
+ =3D?Windows-1252?Q?2uIkVR7Us1b+xN3QY10nK5u3uxXoEoTm5JcmA2E6IuEyPYSDlXVF/or=
+B?=3D
+ =3D?Windows-1252?Q?0qVzoWJR5ni4vbREvfzGvkIKjah+7zj66By6JBaJMNsNLK0H?=3D
+Content-Type: multipart/alternative;
+	boundary=3D&quot;_000_69f9f34d257791626b07381721melodyworkeremailrendermai=
+l_&quot;
+X-Exchange-RoutingPolicyChecked: FbwCmkFJ6MtJEtkKziJcROg5lhgmf1bWzn/ascGuOm=
+TGp4zpv71prcU39doFqhDTdgt/eHWRjSkCpCvfDk6DYtObIgZUWXbUuCC3agoGuhyrNTkDZGQjz=
+fkrgkC/G3Ja5tScq3PVHiaJjmqS2WFbvF8zbK4y12JtfK7ggbF4wz0+MYAjGoxGBSkWJuqtm6dT=
+LdZ5Do7VTUaBoNymoZ2CbExUdZXf5lEiubPLq1EmIIjsB5NSDXlzcfNwSWtZsv5ec3FRGwMkxP1=
+0xEf2NPbsDuFCzGX0cY4KnJUf4fZ4DPsiJiP844BOQRPkUHtlvjH5Z6YWjf1E0mtO8GFRhlhHYQ=
+=3D=3D
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PPF1B1647C58
+X-Proofpoint-Virus-Version: vendor=3Dbaseguard
+ engine=3DICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=3D2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=3Doutbound_notspam policy=3Doutbound score=
+=3D0
+ priorityscore=3D1501 phishscore=3D0 lowpriorityscore=3D0 clxscore=3D1011 a=
+dultscore=3D0
+ suspectscore=3D0 malwarescore=3D0 bulkscore=3D0 impostorscore=3D0 spamscor=
+e=3D0
+ classifier=3Dtypeunknown authscore=3D0 authtc=3D authcc=3D route=3Doutboun=
+d adjust=3D0
+ reason=3Dmlx scancount=3D1 engine=3D8.22.0-2604200000 definitions=3Dmain-2=
+605050130
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNTA1MDEzMCBTYWx0ZWRfX/Dbl28LyHMI=
++
+ 6E6VssrEqoBf7MaYRZ+Jem0J+hT9i8LJ3zho351m6+TyMIblUfAQBRs7akru5Yr7Q9g8DVfPjg=
+u
+ xpu1oxSdGjFHgrslfCTX4ib/uXtk4swX6nI9mSBTwU4qmh1Bk9gyMnxpQP9cQ9yysHfnMDfVBl=
+R
+ iUgiid31uOG7RPOQF3tAR0TwqGJs58IkM7Ew5SBfsHcDEqiAK/AD/5RSPXpWqpedDIj3leSy+z=
+V
+ 5mgv29BpVqh1Bc6eIKwtcoIArc/PSkN253CXdDlDbeCeM3yctbbbhwRvN/7tF8v8LQBSyIC1Pj=
+N
+ vapSfaTLb9OJOfaa4sP84kA7gguOIa/iMPTcLMycjpVSsinSfrNZP77w5bNejQJcoEWJ700SER=
+J
+ NIdbqYKYYkclhX8QXXdfE8es/Y6Z6iuBi5mK592X9zLn/+oo4382MgIEb0LCGsT4ed/AyjsNCQ=
+8
+ lEdrn6E3Gtr6FJ1AYr+Z7PdsgO5f0n0qZtN/dalng8pXMaQcbv4ovvYb7/E1q
+X-Proofpoint-ORIG-GUID: LvLq7wHwaNNEDyQ7i4GJYiit-nKRCBTh
+X-Authority-Analysis: v=3D2.4 cv=3DXvbK/1F9 c=3D1 sm=3D1 tr=3D0 ts=3D69f9f3=
+58 cx=3Dc_pps
+ a=3DhMrUjew79KTtFAAnWHvqQw=3D=3D:117 a=3Dz/mQ4Ysz8XfWz/Q5cLBRGdckG28=3D:19
+ a=3DlCpzRmAYbLLaTzLvsPZ7Mbvzbb8=3D:19 a=3DxqWC_Br6kY4A:10 a=3DNGcC8JguVDcA=
+:10
+ a=3DOkBJ0657V7UA:10 a=3DshsXICtYeJcA:10 a=3DKan8h273Bse8B8Jy5C1n:22
+ a=3Dzc60zKrWm6TrUviB0JSo:22 a=3DeqytbzSHPeKLigDbyjwk:22 a=3DVnNF1IyMAAAA:8
+ a=3Dt2hiDVMpYkTkYp1D0UIA:9 a=3DpILNOxqGKmIA:10 a=3DOyqYKwGo_jIWRt8xacQA:9
+ a=3Dl3XcbdVhNpjkjTAV:21 a=3D_W_S_7VecoQA:10 a=3Dw1xyCbxofw3iGBxhcq3J:22
+X-Proofpoint-GUID: LvLq7wHwaNNEDyQ7i4GJYiit-nKRCBTh
+X-CLX-Response: 1TFkXGxsaGREKTHoXGhEKWUQXY1xrWgVyWXl/YWgRClhYF2NJXlN+e0lyex=
+p
+ ZEQp4ThdhcEwaa0gcUkNcfREKeUwXbXBvH3hSbHljRVIRCkNIFwcTHxEKQ1kXBx4fHBEKQ0kXG=
+g
+ QaGhoRCllNF25PRkNcT1gRCl9ZFxgcHREKX00XZ2ZyEQpZSRcacRoQGncGGxwecR4ZEBp3Bhga=
+B
+ hoRClleF2xseREKSUYXS0lJT0ReX1hPQ0RJdUJFWV5PThEKSUcXeE9NEQpDThdmXGZbHV1iXUt=
+k
+ ZG9uU3sdQx5tYHNDQ14HRGF4aWh+QhEKWFwXHwQaBB4YGgUbGgQbGhoEGxkeBBkfEBseGh8aEQ=
+p
+ eWRdCZh9MUBEKTVwXGR8ZEQpMWhdpaE1pEQpNThdoEQpMRhdvb2tra2toEQpCTxdgQB5bAWtQc=
+m
+ dYGxEKQ1oXHxgEGxobBBwYBBsZEQpCXhcbEQpZRRcZEQpFSRcbEQpFZhcbEQpCXBcbEQpCSxdr=
+W
+ RhLUF9aH1htUhEKQkkXYXBMGmtIHFJDXH0RCkJFF2RFT3tfaHxtU0lTEQpCThdhcEwaa0gcUkN=
+c
+ fREKQkwXY0leU357SXJ7GlkRCkJsF2xkW0kFe0ljGnJ6EQpCQBdhTQFYSWlgTWVGRxEKQlgXY2=
+h
+ zSHtOel57E34RClpYFxkRCnlDF2NuGhJEG1piQEsSEQpZSxcbHhwfHREKcGgXYBp8QEBOR0YFf=
+V
+ gQGRoRCnBoF2ZhExgBel9mT2AcEB4SEQpwaBdjS39TGmJZR3hkfhAZGhEKcGgXZnxOXh1EfHMb=
+Y
+ XMQGRoRCnBoF2ZLQn5jZm9sHHB+EBkaEQpwaBdoHF5STF1YHURhbxAZGhEKcGgXZFlBQnB4Whw=
+B
+ ExkQGRoRCnBoF2QZYB55XkYbWXxOEBkaEQpwfRdpeHgTeGscZ0ASWBAZGhEKcH0XbRJpHR1EY3=
+x
+ ScnkQGRoRCnB9F2h9aXJ5Zmt8YBxrEBkaEQpwfRdkQW1oTkxDfFppfxAZGhEKcH0XbWt+WEN5X=
+3
+ 1SGBIQGRoRCnB/F2tbE3NZfh5iW1hBEBITEQpwXxdia15FUExYa2tkXRASExEKcF8XY0tZZ3pa=
+H
+ FtnExsQEhwRCnBsF2huWm16G1xNaEdwEBkaEQpwTBdjckxGSxN6UxhrXRAZGhEKbX4XGhEKWE0=
+X
+ SxEg
+X-CLX-Shades: Deliver
+MIME-Version: 1.0
+Subject: =3D?UTF-8?Q?[External]_INVITATION_PERSONNELLE:__Applications_criti=
+que?=3D
+ =3D?UTF-8?Q?s,_co=3DC3=3DBBts_et_maintenance_-_IBM_TechXchange?=3D
+X-ISXT: 1
+X-ISXT2: 1
+X-Proofpoint-Virus-Version: vendor=3Dbaseguard
+ engine=3DICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=3D2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-ACNDMARC: Pass
+X-ACCDMARCPASS: 1
+X-Proofpoint-Spam-Details: rule=3Dnotspam policy=3Ddefault score=3D0 priori=
+tyscore=3D0
+ impostorscore=3D0 malwarescore=3D0 adultscore=3D0 clxscore=3D1103 bulkscor=
+e=3D0
+ suspectscore=3D0 lowpriorityscore=3D0 phishscore=3D0 spamscore=3D0
+ classifier=3Dclx:Deliver authscore=3D0 authtc=3D authcc=3D route=3Dinbound=
+ adjust=3D0
+ reason=3Dmlx scancount=3D1 engine=3D8.22.0-2604200000 definitions=3Dmain-2=
+605050130
+ domainage_hfrom=3D14657
+Return-Path: y.essalih@fr.ibm.com
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: e0793d39-0939-496d-b129-198edd916feb:0
+X-MS-Exchange-SkipListedInternetSender: ip=3D[52.101.62.13];domain=3Ddm5pr2=
+1cu001.outbound.protection.outlook.com
+X-MS-Exchange-ExternalOriginalInternetSender: ip=3D[52.101.62.13];domain=3D=
+dm5pr21cu001.outbound.protection.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: BL02EPF0001A0FD.namprd0=
+3.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	5a5a3b23-801e-4510-618f-08deaaabdfff
+</pre>
+  </body>
+</html>=
+
+--09740afc-747e-4ba7-8fd4-d0f7e6df0475--
+
+--3e2a1031-7ca5-4992-aa2e-fb56a6cf1961
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns;EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM
+Received-From-MTA: dns;mx0b-001dcc01.pphosted.com
+Arrival-Date: Tue, 5 May 2026 13:40:43 +0000
+
+Final-Recipient: rfc822;vasudha@accenture.com
+Action: failed
+Status: 5.7.193
+Diagnostic-Code: smtp;550 5.7.193 UnifiedGroupAgent; Delivery failed because the sender isn't a group member or external senders aren't permitted to send to this group.
+X-Display-Name: Vasudha Chandrasekhar
+
+
+--3e2a1031-7ca5-4992-aa2e-fb56a6cf1961
+Content-Type: message/rfc822
+
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail;
+ b=mTQ+1h6MUidAIU7lFolijhvT48reFk4kM1QDsAnx+qw6baY1IRKomX/cGBdkGmmK9xCeAgGHOT2r5rQVyOIVhPHwKg3Kg1gLgEXS9TiGIIl0ThnU99naHlG7FSTp5uKJOObsqhaSnfGcGyExBHbZ7M3mXlrmwqaRie8ytJhYHnGq8M5mHBMY02B1kLqTQ/FL8Tre4WxA1r0eVEQHjWDvKGC0YpTB652u8rzkhsWdIGRJtCovgsAGftV/KrAeSQUnmTRB5fz9s0X6jBiQXQpc9cuHb7f6o4ykFWv2YAoAtBIfBk75Tuf2d3020qz1Dsk9Sddyf4S9DoTDPMiVc/cJLQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CWOQaIJWstFCOTKWc8zzxpSFkv8rb6Hlc6R3fu9a/LA=;
+ b=fisJvQ4asn8pS7/xmDqlBue6tUyZ70zXomY8ovUKRxo+KUIec9tb8M4VlA/Zfg3676/aG6pjCalOHJ3OeFT70kv1jQSpGQFib5OAZl0sfCtVvPsJyZrVjquy/TYkGTMMMDvwxrGCgbvfpIJG7NP+oKoTk0tMxjxW6ZvvNjFJs+3levLLvlIVidVbv8buplkrhGY6j3u1bYgqBHvKlkPQuAPrIj/TLRoev7x0nu8oeQdL5yM4PU0IM2HSoqFbUisQ2V2PHbK4tsZYwQ0ax0d9RI9i+C2eHrJjX7MU9Q/RZsYdmqMoR/wp2Gp9yL5Iw2Uy9vs8avhjlSRFIujivBv2Nw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=softfail (sender ip
+ is 52.101.62.13) smtp.rcpttodomain=accenture.com smtp.mailfrom=fr.ibm.com;
+ dmarc=fail (p=reject sp=none pct=100) action=none header.from=fr.ibm.com;
+ dkim=fail (signature did not verify) header.d=ibm.com; arc=fail (47)
+Received: from MN0PR02CA0023.namprd02.prod.outlook.com (2603:10b6:208:530::18)
+ by EA2P114MB2196.NAMP114.PROD.OUTLOOK.COM (2603:10b6:303:296::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.27; Tue, 5 May
+ 2026 13:40:43 +0000
+Received: from BL02EPF0001A0FD.namprd03.prod.outlook.com
+ (2603:10b6:208:530:cafe::14) by MN0PR02CA0023.outlook.office365.com
+ (2603:10b6:208:530::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.9870.27 via Frontend Transport; Tue,
+ 5 May 2026 13:40:42 +0000
+Authentication-Results: spf=softfail (sender IP is 52.101.62.13)
+ smtp.mailfrom=fr.ibm.com; dkim=fail (signature did not verify)
+ header.d=ibm.com;dmarc=fail action=none header.from=fr.ibm.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ fr.ibm.com discourages use of 52.101.62.13 as permitted sender)
+Received: from mx0b-001dcc01.pphosted.com (148.163.159.10) by
+ BL02EPF0001A0FD.mail.protection.outlook.com (10.167.242.104) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.9891.9
+ via Frontend Transport; Tue, 5 May 2026 13:40:40 +0000
+Received: from pps.filterd (m0127370.ppops.net [127.0.0.1])
+	by mx0b-001dcc01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 645D72g3962317
+	for <vasudha@accenture.com>; Tue, 5 May 2026 08:40:40 -0500
+Authentication-Results-Original: ppops.net;	spf=pass
+ smtp.mailfrom=y.essalih@fr.ibm.com;	dkim=pass header.s=pp1 header.d=ibm.com;
+	dmarc=pass header.from=fr.ibm.com
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	by mx0b-001dcc01.pphosted.com (PPS) with ESMTPS id 4dyh5d1j5s-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK)
+	for <vasudha@accenture.com>; Tue, 05 May 2026 08:40:39 -0500 (CDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 645D7QpK2292989
+	for <vasudha@accenture.com>; Tue, 5 May 2026 13:40:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+	content-type:date:from:message-id:mime-version:subject:to; s=
+	pp1; bh=BIbFltV+70HWRQCWTLNRNEs0LWYPpbjDjWWXk1rPllI=; b=mOGONty9
+	u7vP1pg5POIV9ZmmLHcGUUie3hmcexJMZiaUBauDAotXpehfZcEcbA232q8hvJ1U
+	1TD5bDV/oceQAYgYvuM0t/MyLyaW9k36MCJYzd9oo2TGEcFi30G6T/ROi2oEmyPS
+	yZnwIX4sZ0O7nXotXs10W1TT3nFy3WUxE2nLy6VdB11gIMFSwyqj3/owJdjbjUYu
+	VJyaeCDTF5ovi3yuYxuRYbTJmLBAdY52SCUgu3FECc2pn/bq0OkUlAm4n8JUELox
+	GAINvzeHGYnNUFXeWo0VMqqmHFMo8xynlYBqnX9EmY64OwCF5stQXn0L5XKpYfMZ
+	Q75VWFd5Nho2Hg==
+Received: from dm5pr21cu001.outbound.protection.outlook.com (mail-centralusazon11011013.outbound.protection.outlook.com [52.101.62.13])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4dw9v7bxcr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <vasudha@accenture.com>; Tue, 05 May 2026 13:40:38 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iCOXUhZ2Z2gTIALAeXXk6COYxCvUW0tp1bzywL6aqT+ynA1H7/r0K86MYINI2oQU7trLLKGXWKzX0ki+FhovqeGpN+m69vRMPh9MyktaQPwfldyeURD435LJV9wnewYmsqt9nBKeSlT5zUWgtMpbpNI15XO8tYHf1IR6y/eQPTKNLmG2k/vBYgfbOXfnmaB/R+gY2dZ3aMn7G77vvINyiJCzDrFIcs1sLbiz1IqK3j4GlC6QHfhyaaFmZTEGuyt8OQtQWwMp/wZHzlEb81EickEz8TAxtpKTRTFHP6+Ngl9EZG7/YZUFpmFYEf42uSWk3fCxZChPA6P6+RZFwPzDuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SAIuovkHv3TfB3gCWvfSwIzJ5CxsS7rhM/yIeDzhlHw=;
+ b=UKFzqBSqCUseeBGgcvhxccbKF1I4CgojvotcZ0UaEE7yVsl3wtmRL+dIIzy+vZT0vYZc7CPkh94MG8zBwJ9ziuRLSgNDLMpQ0DzBCkoBX3vSkwY+oJ7nEDktaRqvU51gxKd0k33g1hNBNqkkvIqvif8wAfo8FIm8UivRemgwogmkrB7qcrwA66v7T+bRvhE9W18/hdTROHFtG3uCyigff/Pqa1RK3lUNscz0gRswjRPg0eFf5/jY2D1L4vkbFC9oDhj6xWfoSPnUxSh2NcM915mT9sUoFVy2N69vwlIBg5KVcX8I39Jh3WJ5VeqEmj4vnPRYfI9iTCasGHeMjIhthw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=fr.ibm.com; dmarc=pass action=none header.from=fr.ibm.com;
+ dkim=pass header.d=fr.ibm.com; arc=none
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com (2603:10b6:a03:57a::12)
+ by BL1PPF1B1647C58.namprd15.prod.outlook.com (2603:10b6:20f:fc04::e0c) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9870.27; Tue, 5 May
+ 2026 13:40:30 +0000
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20]) by SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20%3]) with mapi id 15.20.9870.023; Tue, 5 May 2026
+ 13:40:30 +0000
+From: Yassine Essalih <y.essalih@fr.ibm.com>
+To: Vasudha Chandrasekhar <vasudha@accenture.com>
+Thread-Topic: =?Windows-1252?Q?INVITATION_PERSONNELLE:__Applications_critiques,_co=FBts?=
+ =?Windows-1252?Q?_et_maintenance_-_IBM_TechXchange?=
+Thread-Index: AQHc3JS9/vK/VCPi90qHA10Q10SEpQ==
+Date: Tue, 5 May 2026 13:40:30 +0000
+Message-ID: <69f9f34d25779_1626b07381721@melody-worker-email-render.mail>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: SJ2PR15MB6443:EE_|BL1PPF1B1647C58:EE_|BL02EPF0001A0FD:EE_|EA2P114MB2196:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3c05a357-7356-4a81-b97b-08deaaabe611
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|366016|1800799024|19092799006|69100299015|376014|38070700021|13003099007|8096899003|18002099003|56012099003;
+X-Microsoft-Antispam-Message-Info-Original: P9bPrTKf+mdfKK2CLBkw7Hm+o21EB3Y06wGhR6w0F4EU3uGNXzVhQ327DYMk40da/QdJjA+lV5UQdwNTfA+APgy5aeX2Hymm9xr8yCF0Bg3zTX7ZIv8EnVtGQY2WpZ5lkxtILvRjiKtuS/p0auVaJdu8GamiT/GAljjD0O067/SO+mCURg3GdPwKGgeFxjGrtG88XV+mH1bPAWZM45a2ACAsT+SS2a4JMXI2tBuWMby9VpOq90yXoIFWFj2ne5RcZk29LWprMbnud+oS3OWyFd016MvcSiHUeCeq7f6xXbDvHTySeEo1J0MGfFetYTWuuQzHpK1PeWIPQAkSApyRm7e4OCBBGaFzfIkFWh/xU0qaOhV8wkbz+FjdhwZAOAIilbD+tCHsxnHYC9OSRmN6v3JQzV3vOF+ODAGUoLu1KHOkG9xi7czWNvDCrenr/qIqtD2MBl44PK/y8yoTVMwfUTES82qAp7yokNX+t8xXhQEq437t4jYQHkHtFMhcojlWtdmmwdyC5xdSioGZ9Sczqn4e4UOk5K7keEk7wecPlGHOh8C537/VUkf/GIIuxdKnceKR8UbteLzbUPtQEGSALJOsd0fMt4jWDLgcHzjDEhR38IArFa2uPPlGoIOlvIDOZrpTVfI+RQylz4p0sq5Df7MLXvhxF/KXTSKt/sh+bqS66UF9DDMXLBZBzvjnwDxkgZ56R1K/rROhTzce3YaLjA==
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:fr;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR15MB6443.namprd15.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(19092799006)(69100299015)(376014)(38070700021)(13003099007)(8096899003)(18002099003)(56012099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?Windows-1252?Q?GRzTQmJZyIRpLL+KhF398a/Jus3RQ0/GOSgeHEanehAnwh3ZZLNJ/ASa?=
+ =?Windows-1252?Q?PmNLt/hH+jUJYmjgI4W4+QHR1voFaJQhRs+XT7vSsi8ZMXraBJczgUhO?=
+ =?Windows-1252?Q?lYIDCZKCfcFLiL6ZoOyjFRGG7hZqOSx0tMM+k3OWW8eoqeuh2QawJ0U8?=
+ =?Windows-1252?Q?r0uFGwb7w/A/9reomFnTM237NCEX46YkquTyKIJ9u2XaiemNrnhYOP/t?=
+ =?Windows-1252?Q?fZ8on188SKxNrtoVBITLLXb3pR+6eiYE2MNOsFX1b6p12Wmq8h8cMlkG?=
+ =?Windows-1252?Q?Vc47hiBucchjyv9Ex86lzZ71XeFpia1FagHeRY249e7n+9rkMURZjDJY?=
+ =?Windows-1252?Q?cK3PfHfdi8YuW5xCdtVS1Lt1iqAwOm6eE0UugqRUWCTW1PGVLYWUfVN5?=
+ =?Windows-1252?Q?Md+0bZTI0sLMzf6qWKQ1Mcr8I6ypUhWjzfUE+9wqZd1VYf8S2fXcv6Np?=
+ =?Windows-1252?Q?GW69sdmhVZvnQ8nbqoYfPN5CypZYLwMeaOgRhaIBlFxl9MiZTXOCu0Ap?=
+ =?Windows-1252?Q?xCRVYXpYed5qQDHZJ+QNQ+j+IMr0ieufpbZnTlBhZhMez5oSnu4Ms3Pz?=
+ =?Windows-1252?Q?oFWGLIq/2VYh7+wzjWDgxDl0RDDx7VStJnz0JCDKZJOTnEcRi9iNIzGl?=
+ =?Windows-1252?Q?o0/LteZlJrLwD4grB9ADXEist8UbGk2eFFGz4dqshfROpxK3Jxe/T93k?=
+ =?Windows-1252?Q?tZgIBfae8M5eXTeFE3hIDpFNChQc4+UtN7OIG7QPwTSqV40Jflatt/Tw?=
+ =?Windows-1252?Q?/l5mbOBwrXhPZU+ulB01j2oJVgSfaAoWYp9cRDZ5naNrH4Da0t6Amsgt?=
+ =?Windows-1252?Q?sQnhtzbE/bZkAUq+B/h+DHve3UZfxJNcpitv7VoA1dF7wWIaC72vxp82?=
+ =?Windows-1252?Q?/NMweP2MskRUb6VazN55gJ6cZz1Y0k0e8jjkwvg5tIKv/SikX8onatKc?=
+ =?Windows-1252?Q?hrXl22CwajsAcPtI+UU1XsYZuwYJGYNqU49DmWRS6jGYpJAqD3a092VN?=
+ =?Windows-1252?Q?iVqfimoe5X7Xl0ln4TzHGSr6K1YD+wMZlh3pbzBqgQYxOU4snRhqaNlr?=
+ =?Windows-1252?Q?JvUXLBMqqYikzSIQmUeJ61fbOu5nOu/uXGDatOz51PW2+3Ican8SlsJ0?=
+ =?Windows-1252?Q?WJUGCihzciDsPj/apEsfTnJlLgYsR+sDRgi6mfhtzP7zwnkw5nQZAEeq?=
+ =?Windows-1252?Q?ol0K1N4K0Zbda/qzJ95+Ls+oEjY6Z7BDpTQyAyqprmGpHip0BLLBEEZV?=
+ =?Windows-1252?Q?Iqoc9cekPjD4AY1cNuYbDnVTSorMA6nod8W+J3pknSxX1+42LCIvYROE?=
+ =?Windows-1252?Q?IBQbaIDP83VRj6wwp5+FBCKvalMwCU22AMRBT2T6u7Ly98Jegm14CqC2?=
+ =?Windows-1252?Q?es1PZKzHIzoheRT0sKYhqkPxgXC3WcHgFFiOZCkJdROFQ9F8bRMKoO46?=
+ =?Windows-1252?Q?CLyXcXgpVgSLgHHO5K6EpC7g7DDNyLoR3Ngg8TDrW8RWKKrZp/565TYn?=
+ =?Windows-1252?Q?PNcNc/jRhUdntmIOIT8ofeTQxqqUo+otegOrOb2bvziNPVv4y3ChQ8q6?=
+ =?Windows-1252?Q?JTC4oGO7nK9oZ97dFBhQX06JfYs8lNdguHGiB5oKB5N3e/QxQIUVQUTH?=
+ =?Windows-1252?Q?W1nmmxV9qePjA20+2jvooNPnKulIO8rJy320/+ahD9lQWpzLUkDMO2AV?=
+ =?Windows-1252?Q?gCz+oM534szSMzISVN8/RTGqNKYXtFW9xWo9cYRvrizneke1GgT+Nv5f?=
+ =?Windows-1252?Q?2uIkVR7Us1b+xN3QY10nK5u3uxXoEoTm5JcmA2E6IuEyPYSDlXVF/orB?=
+ =?Windows-1252?Q?0qVzoWJR5ni4vbREvfzGvkIKjah+7zj66By6JBaJMNsNLK0H?=
+Content-Type: multipart/alternative;
+	boundary="_000_69f9f34d257791626b07381721melodyworkeremailrendermail_"
+X-Exchange-RoutingPolicyChecked: FbwCmkFJ6MtJEtkKziJcROg5lhgmf1bWzn/ascGuOmTGp4zpv71prcU39doFqhDTdgt/eHWRjSkCpCvfDk6DYtObIgZUWXbUuCC3agoGuhyrNTkDZGQjzfkrgkC/G3Ja5tScq3PVHiaJjmqS2WFbvF8zbK4y12JtfK7ggbF4wz0+MYAjGoxGBSkWJuqtm6dTLdZ5Do7VTUaBoNymoZ2CbExUdZXf5lEiubPLq1EmIIjsB5NSDXlzcfNwSWtZsv5ec3FRGwMkxP10xEf2NPbsDuFCzGX0cY4KnJUf4fZ4DPsiJiP844BOQRPkUHtlvjH5Z6YWjf1E0mtO8GFRhlhHYQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PPF1B1647C58
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 phishscore=0 lowpriorityscore=0 clxscore=1011 adultscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2604200000 definitions=main-2605050130
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNTA1MDEzMCBTYWx0ZWRfX/Dbl28LyHMI+
+ 6E6VssrEqoBf7MaYRZ+Jem0J+hT9i8LJ3zho351m6+TyMIblUfAQBRs7akru5Yr7Q9g8DVfPjgu
+ xpu1oxSdGjFHgrslfCTX4ib/uXtk4swX6nI9mSBTwU4qmh1Bk9gyMnxpQP9cQ9yysHfnMDfVBlR
+ iUgiid31uOG7RPOQF3tAR0TwqGJs58IkM7Ew5SBfsHcDEqiAK/AD/5RSPXpWqpedDIj3leSy+zV
+ 5mgv29BpVqh1Bc6eIKwtcoIArc/PSkN253CXdDlDbeCeM3yctbbbhwRvN/7tF8v8LQBSyIC1PjN
+ vapSfaTLb9OJOfaa4sP84kA7gguOIa/iMPTcLMycjpVSsinSfrNZP77w5bNejQJcoEWJ700SERJ
+ NIdbqYKYYkclhX8QXXdfE8es/Y6Z6iuBi5mK592X9zLn/+oo4382MgIEb0LCGsT4ed/AyjsNCQ8
+ lEdrn6E3Gtr6FJ1AYr+Z7PdsgO5f0n0qZtN/dalng8pXMaQcbv4ovvYb7/E1q
+X-Proofpoint-ORIG-GUID: LvLq7wHwaNNEDyQ7i4GJYiit-nKRCBTh
+X-Authority-Analysis: v=2.4 cv=XvbK/1F9 c=1 sm=1 tr=0 ts=69f9f358 cx=c_pps
+ a=hMrUjew79KTtFAAnWHvqQw==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=NGcC8JguVDcA:10
+ a=OkBJ0657V7UA:10 a=shsXICtYeJcA:10 a=Kan8h273Bse8B8Jy5C1n:22
+ a=zc60zKrWm6TrUviB0JSo:22 a=eqytbzSHPeKLigDbyjwk:22 a=VnNF1IyMAAAA:8
+ a=t2hiDVMpYkTkYp1D0UIA:9 a=pILNOxqGKmIA:10 a=OyqYKwGo_jIWRt8xacQA:9
+ a=l3XcbdVhNpjkjTAV:21 a=_W_S_7VecoQA:10 a=w1xyCbxofw3iGBxhcq3J:22
+X-Proofpoint-GUID: LvLq7wHwaNNEDyQ7i4GJYiit-nKRCBTh
+X-CLX-Response: 1TFkXGxsaGREKTHoXGhEKWUQXY1xrWgVyWXl/YWgRClhYF2NJXlN+e0lyexp
+ ZEQp4ThdhcEwaa0gcUkNcfREKeUwXbXBvH3hSbHljRVIRCkNIFwcTHxEKQ1kXBx4fHBEKQ0kXGg
+ QaGhoRCllNF25PRkNcT1gRCl9ZFxgcHREKX00XZ2ZyEQpZSRcacRoQGncGGxwecR4ZEBp3BhgaB
+ hoRClleF2xseREKSUYXS0lJT0ReX1hPQ0RJdUJFWV5PThEKSUcXeE9NEQpDThdmXGZbHV1iXUtk
+ ZG9uU3sdQx5tYHNDQ14HRGF4aWh+QhEKWFwXHwQaBB4YGgUbGgQbGhoEGxkeBBkfEBseGh8aEQp
+ eWRdCZh9MUBEKTVwXGR8ZEQpMWhdpaE1pEQpNThdoEQpMRhdvb2tra2toEQpCTxdgQB5bAWtQcm
+ dYGxEKQ1oXHxgEGxobBBwYBBsZEQpCXhcbEQpZRRcZEQpFSRcbEQpFZhcbEQpCXBcbEQpCSxdrW
+ RhLUF9aH1htUhEKQkkXYXBMGmtIHFJDXH0RCkJFF2RFT3tfaHxtU0lTEQpCThdhcEwaa0gcUkNc
+ fREKQkwXY0leU357SXJ7GlkRCkJsF2xkW0kFe0ljGnJ6EQpCQBdhTQFYSWlgTWVGRxEKQlgXY2h
+ zSHtOel57E34RClpYFxkRCnlDF2NuGhJEG1piQEsSEQpZSxcbHhwfHREKcGgXYBp8QEBOR0YFfV
+ gQGRoRCnBoF2ZhExgBel9mT2AcEB4SEQpwaBdjS39TGmJZR3hkfhAZGhEKcGgXZnxOXh1EfHMbY
+ XMQGRoRCnBoF2ZLQn5jZm9sHHB+EBkaEQpwaBdoHF5STF1YHURhbxAZGhEKcGgXZFlBQnB4WhwB
+ ExkQGRoRCnBoF2QZYB55XkYbWXxOEBkaEQpwfRdpeHgTeGscZ0ASWBAZGhEKcH0XbRJpHR1EY3x
+ ScnkQGRoRCnB9F2h9aXJ5Zmt8YBxrEBkaEQpwfRdkQW1oTkxDfFppfxAZGhEKcH0XbWt+WEN5X3
+ 1SGBIQGRoRCnB/F2tbE3NZfh5iW1hBEBITEQpwXxdia15FUExYa2tkXRASExEKcF8XY0tZZ3paH
+ FtnExsQEhwRCnBsF2huWm16G1xNaEdwEBkaEQpwTBdjckxGSxN6UxhrXRAZGhEKbX4XGhEKWE0X
+ SxEg
+X-CLX-Shades: Deliver
+Subject: =?UTF-8?Q?[External]_INVITATION_PERSONNELLE:__Applications_critique?=
+ =?UTF-8?Q?s,_co=C3=BBts_et_maintenance_-_IBM_TechXchange?=
+X-ISXT: 1
+X-ISXT2: 1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=2026-05-05_02,2026-04-30_02,2025-10-01_01
+X-ACNDMARC: Pass
+X-ACCDMARCPASS: 1
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 priorityscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 clxscore=1103 bulkscore=0
+ suspectscore=0 lowpriorityscore=0 phishscore=0 spamscore=0
+ classifier=clx:Deliver authscore=0 authtc= authcc= route=inbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2604200000 definitions=main-2605050130
+ domainage_hfrom=14657
+Return-Path: y.essalih@fr.ibm.com
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: e0793d39-0939-496d-b129-198edd916feb:0
+X-MS-Exchange-SkipListedInternetSender: ip=[52.101.62.13];domain=dm5pr21cu001.outbound.protection.outlook.com
+X-MS-Exchange-ExternalOriginalInternetSender: ip=[52.101.62.13];domain=dm5pr21cu001.outbound.protection.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: BL02EPF0001A0FD.namprd03.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 5a5a3b23-801e-4510-618f-08deaaabdfff
+MIME-Version: 1.0
+
+--_000_69f9f34d257791626b07381721melodyworkeremailrendermail_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+WARNING: External email. Be vigilant with links, attachments, and requests.
+
+Bonjour,
+Vous =EAtes invit=E9s le 11 juin, chez IBM Montpellier pour un TechXchange =
+(clients et partenaires) consacr=E9 =E0 un sujet que vous vivez au quotidie=
+n chez vos clients :
+Comment ma=EEtriser la complexit=E9 croissante des SI dans l'=E8re IA et Ag=
+entique ?
+On va sortir des slides conceptuels et partager des pratiques op=E9rationne=
+lles AtScale.
+=3D=3D> Inscrivez vous ici<https://urldefense.com/v3/__https://nds.naids.ib=
+m.com/t/111766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4DTHIXS653XO4XG=
+SYTNFZRW63JPMV3GK3TUOMXXEZLHF5TGY33XF5UWE3JPMQ4DG5DBGZWWEL3DOJSWC5DFMFRWG33=
+VNZ2C64DBM5SS6Y3PNZ2GCY3UJFXGM3Y=3D/MRTDAYLGGM2GEZBSMJQWCMBVGUYTKMBTG4YDIOD=
+BGIZTGMDDGQZGEYZQMVQTINJW/www-ibm-com-events-reg-flow-ibm-d83ta6mb-createac=
+count-page-contactinfo__;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMsFwN-yAFjLsGrBjdQ=
+3fLnCHB3C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxZB7j3iY$  >
+Pourquoi cette session ? et pourquoi maintenant ?
+En une seule minute dans un SI, il se passe d=E9j=E0 beaucoup de choses: d=
+=E9ploiements, appels d=92API, alertes, logs, incidents, tickets, arbitrage=
+s en urgence.
+=C0 l=92=E9chelle de centaines d=92applications et d'agents IA, cette compl=
+exit=E9 devient un enjeu majeur de performance/r=E9silience, de co=FBt et d=
+e coordination entre =E9quipes.
+Lors de cette session, on suivra le cycle de vie complet d=92une applicatio=
+n critique, de sa conception =E0 son exploitation avanc=E9e, via un sc=E9na=
+rio concret pour montrer comment:
+=95 s=E9curiser et industrialiser les mises en production,
+=95 renforcer l=92observabilit=E9 et acc=E9l=E9rer la r=E9solution des inci=
+dents,
+=95 mieux ma=EEtriser les co=FBts et changements,
+=95 =E9tendre cette logique au monde des actifs, services et op=E9rations m=
+=E9tiers.
+
+Vous trouverez plus d=92information sur la page de l=92=E9v=E9nement<https:=
+//urldefense.com/v3/__https://nds.naids.ibm.com/t/111766/sc/47055cc2-5a22-4=
+230-bc44-bae2618c4b79/NB2HI4DTHIXS653XO4XGSYTNFZRW63JPMV3GK3TUOMXXEZLHF5TGY=
+33XF5UWE3JPIQ4DGVCBGZGUEL3MMFXGI2LOM4XXAYLHMUXWYYLOMRUW4ZY=3D/MYZDOY3GMQ3DO=
+ODEGE3DIZRYGZTDCOBVGMYTSZBQME4GMODFGE3DGYZXMQZDGZTF/www-ibm-com-events-reg-=
+flow-ibm-d83ta6mb-landing-page-landing__;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMs=
+FwN-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxgsDPY-s$  >
+Inscrivez vous ici<https://urldefense.com/v3/__https://nds.naids.ibm.com/t/=
+111766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4DTHIXS653XO4XGSYTNFZRW=
+63JPMV3GK3TUOMXXEZLHF5TGY33XF5UWE3JPMQ4DG5DBGZWWEL3DOJSWC5DFMFRWG33VNZ2C64D=
+BM5SS6Y3PNZ2GCY3UJFXGM3Y=3D/MRTDAYLGGM2GEZBSMJQWCMBVGUYTKMBTG4YDIODBGIZTGMD=
+DGQZGEYZQMVQTINJW/www-ibm-com-events-reg-flow-ibm-d83ta6mb-createaccount-pa=
+ge-contactinfo__;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMsFwN-yAFjLsGrBjdQ3fLnCHB3=
+C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxZB7j3iY$  >
+
+L=92=E9quipe TechXchange Workshop
+Yassine ESSALIH
+Automation Ecosystem
+
+
+
+Se d=E9sabonner.<https://urldefense.com/v3/__https://nds.naids.ibm.com/t/11=
+1766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4DTHIXS62LCNUXGE2L2F5BGI6=
+LWONGQ=3D=3D=3D=3D/MJRDCYRSMQ2GGM3GMI2GCYJTHA3DGZLFMU4GKNDBGA2GCOJXG43WKN3E=
+GFRGCZDC/ibm-biz-bdyvsm__;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMsFwN-yAFjLsGrBjd=
+Q3fLnCHB3C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxE7a9qMQ$  >  Si vous ne souhaitez=
+ plus recevoir d'emails de ce type de la part d'IBM =E0 l'avenir.
+Confidentialit=E9<https://urldefense.com/v3/__https://nds.naids.ibm.com/t/1=
+11766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4DTHIXS653XO4XGSYTNFZRW6=
+3JPMZZC2ZTSF5YHE2LWMFRXS=3D=3D=3D/MMZTGZBQHE2WEOBUHA4GMZDGGYZWMNZZMYZWCZTCM=
+MZGCZBQMRRTQM3DMM4TSNBV/www-ibm-com-fr-fr-privacy__;!!OrxsNty6D4my!_pgsbgm4=
+W2PXNn6QZMsFwN-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxrXdP3dU=
+$  > : D=E9couvrez comment IBM traite vos informations personnelles dans no=
+tre d=E9claration de confidentialit=E9 mise =E0 jour.
+Compagnie IBM France, Si=E8ge Social : 17 avenue de l'Europe, 92275 Bois-Co=
+lombes Cedex. 01 58 750 000
+
+Unless otherwise stated above:
+
+Compagnie IBM France
+Si=E8ge Social : 17, avenue de l'Europe, 92275 Bois-Colombes Cedex
+RCS Nanterre 552 118 465
+Forme Sociale : S.A.S.
+Capital Social : 664 614 175,50 =80
+SIRET : 552 118 465 03644 - Code NAF 6203Z
+
+--_000_69f9f34d257791626b07381721melodyworkeremailrendermail_
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="Windows-1252"
+
+<html><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+</head>
+<body>
+<div>
+<table align=3D"center" bordercolor=3D"Red" border=3D"0" cellpadding=3D"4" =
+cellspacing=3D"0"><tr><td align=3D"left" height=3D"0" width=3D"3%" bgcolor=
+=3D"d96d00"></td><td align=3D"center" height=3D"0" width=3D"75%" bgcolor=3D=
+"ffc180"><font face=3D"Calibri" color=3D"#000000"><b>WARNING:</b> External =
+email. Be vigilant with links, attachments, and requests.</font></td><td al=
+ign=3D"right" height=3D"0" width=3D"3%" bgcolor=3D"d96d00"></td></tr></tabl=
+e><br>
+</div>
+<div style=3D"font-family:sans-serif;font-size:14.666667px;">
+<div class=3D"sales_loft_wrapper" style=3D"font-family: sans-serif; font-si=
+ze: 11pt;">
+<p class=3D"MsoNormal"><span lang=3D"FR">Bonjour</span><b><span lang=3D"FR"=
+>,</span></b></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">Vous =EAtes invit=E9s le 11 juin, =
+chez IBM Montpellier pour un TechXchange (clients et partenaires) consacr=
+=E9 =E0 un sujet que vous vivez au quotidien chez vos clients :&nbsp;</span=
+></p>
+<p class=3D"MsoNormal"><strong><span lang=3D"FR">Comment ma=EEtriser la com=
+plexit=E9 croissante des SI dans l'=E8re IA et Agentique ?</span></strong><=
+/p>
+<p class=3D"MsoNormal"><span lang=3D"FR"><span lang=3D"FR">On va sortir des=
+ slides conceptuels et partager des pratiques op=E9rationnelles AtScale.&nb=
+sp;</span></span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR"><span lang=3D"FR">=3D=3D&gt; Inscr=
+ivez vous&nbsp;<a title=3D"https://www.ibm.com/events/reg/flow/ibm/d83ta6mb=
+/createaccount/page/contactInfo" href=3D"https://urldefense.com/v3/__https:=
+//nds.naids.ibm.com/t/111766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4=
+DTHIXS653XO4XGSYTNFZRW63JPMV3GK3TUOMXXEZLHF5TGY33XF5UWE3JPMQ4DG5DBGZWWEL3DO=
+JSWC5DFMFRWG33VNZ2C64DBM5SS6Y3PNZ2GCY3UJFXGM3Y=3D/MRTDAYLGGM2GEZBSMJQWCMBVG=
+UYTKMBTG4YDIODBGIZTGMDDGQZGEYZQMVQTINJW/www-ibm-com-events-reg-flow-ibm-d83=
+ta6mb-createaccount-page-contactinfo__;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMsFw=
+N-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxZB7j3iY$" target=3D"=
+_blank">ici</a></span>&nbsp;</span></p>
+<p class=3D"MsoNormal"><strong><span lang=3D"FR">Pourquoi cette session ? e=
+t pourquoi maintenant ?</span></strong></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">En une seule minute dans un SI, il=
+ se passe d=E9j=E0 beaucoup de choses: d=E9ploiements, appels d=92API, aler=
+tes, logs, incidents, tickets, arbitrages en urgence.&nbsp;</span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">=C0 l=92=E9chelle de centaines d=
+=92applications et d'agents IA, cette complexit=E9 devient un enjeu majeur =
+de performance/r=E9silience, de co=FBt et de coordination entre =E9quipes.<=
+/span><span lang=3D"FR">&nbsp;</span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">Lors de cette session, on suivra l=
+e cycle de vie complet d=92une application critique, de sa conception =E0 s=
+on exploitation avanc=E9e, via
+</span><span lang=3D"FR">un sc=E9nario concret pour montrer comment:</span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"FR">=95 s=E9curiser et industrialiser =
+les mises en production,<br>
+=95 renforcer l=92observabilit=E9 et acc=E9l=E9rer la r=E9solution des inci=
+dents,<br>
+=95 mieux ma=EEtriser les co=FBts et changements,<br>
+=95 =E9tendre cette logique au monde des actifs, services et op=E9rations m=
+=E9tiers.</span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">&nbsp;</span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">Vous trouverez plus d=92informatio=
+n sur la <a title=3D"https://www.ibm.com/events/reg/flow/ibm/D83TA6MB/landi=
+ng/page/landing" href=3D"https://urldefense.com/v3/__https://nds.naids.ibm.=
+com/t/111766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4DTHIXS653XO4XGSY=
+TNFZRW63JPMV3GK3TUOMXXEZLHF5TGY33XF5UWE3JPIQ4DGVCBGZGUEL3MMFXGI2LOM4XXAYLHM=
+UXWYYLOMRUW4ZY=3D/MYZDOY3GMQ3DOODEGE3DIZRYGZTDCOBVGMYTSZBQME4GMODFGE3DGYZXM=
+QZDGZTF/www-ibm-com-events-reg-flow-ibm-d83ta6mb-landing-page-landing__;!!O=
+rxsNty6D4my!_pgsbgm4W2PXNn6QZMsFwN-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9eu9l8H3RJ=
+oJ60D7x5zqBoxgsDPY-s$" target=3D"_blank">
+page de l=92=E9v=E9nement</a></span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">Inscrivez vous <a title=3D"https:/=
+/www.ibm.com/events/reg/flow/ibm/d83ta6mb/createaccount/page/contactInfo" h=
+ref=3D"https://urldefense.com/v3/__https://nds.naids.ibm.com/t/111766/sc/47=
+055cc2-5a22-4230-bc44-bae2618c4b79/NB2HI4DTHIXS653XO4XGSYTNFZRW63JPMV3GK3TU=
+OMXXEZLHF5TGY33XF5UWE3JPMQ4DG5DBGZWWEL3DOJSWC5DFMFRWG33VNZ2C64DBM5SS6Y3PNZ2=
+GCY3UJFXGM3Y=3D/MRTDAYLGGM2GEZBSMJQWCMBVGUYTKMBTG4YDIODBGIZTGMDDGQZGEYZQMVQ=
+TINJW/www-ibm-com-events-reg-flow-ibm-d83ta6mb-createaccount-page-contactin=
+fo__;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMsFwN-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9e=
+u9l8H3RJoJ60D7x5zqBoxZB7j3iY$" target=3D"_blank">
+ici</a></span></p>
+<p class=3D"MsoNormal"><span lang=3D"FR">&nbsp;</span></p>
+<p class=3D"MsoNormal"><b><i><span lang=3D"FR">L=92=E9quipe TechXchange Wor=
+kshop</span></i></b></p>
+</div>
+<div class=3D"sl-signature">
+<div class=3D"sales_loft_wrapper" style=3D"font-family: sans-serif; font-si=
+ze: 11pt; line-height: 16px;">
+Yassine ESSALIH</div>
+<div class=3D"sales_loft_wrapper" style=3D"font-family: sans-serif; font-si=
+ze: 11pt; line-height: 16px;">
+Automation Ecosystem</div>
+</div>
+<br>
+<br>
+<div class=3D"sl-email-footer mceNonEditable">
+<div style=3D"font-family: Calibri, Arial, Helvetica, sans-serif; font-size=
+: 11pt;">
+&nbsp;</div>
+<div style=3D"font-family: Calibri, Arial, Helvetica, sans-serif; font-size=
+: 11pt;">
+<span style=3D"font-size: 9pt;"><a href=3D"https://urldefense.com/v3/__http=
+s://nds.naids.ibm.com/t/111766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2H=
+I4DTHIXS62LCNUXGE2L2F5BGI6LWONGQ=3D=3D=3D=3D/MJRDCYRSMQ2GGM3GMI2GCYJTHA3DGZ=
+LFMU4GKNDBGA2GCOJXG43WKN3EGFRGCZDC/ibm-biz-bdyvsm__;!!OrxsNty6D4my!_pgsbgm4=
+W2PXNn6QZMsFwN-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9eu9l8H3RJoJ60D7x5zqBoxE7a9qMQ=
+$" target=3D"_blank" rel=3D"noopener">Se
+ d=E9sabonner.</a> &nbsp;Si vous ne souhaitez plus recevoir d'emails de ce =
+type de la part d'IBM =E0 l'avenir.</span><br>
+<span style=3D"font-size: 9pt;"><a href=3D"https://urldefense.com/v3/__http=
+s://nds.naids.ibm.com/t/111766/sc/47055cc2-5a22-4230-bc44-bae2618c4b79/NB2H=
+I4DTHIXS653XO4XGSYTNFZRW63JPMZZC2ZTSF5YHE2LWMFRXS=3D=3D=3D/MMZTGZBQHE2WEOBU=
+HA4GMZDGGYZWMNZZMYZWCZTCMMZGCZBQMRRTQM3DMM4TSNBV/www-ibm-com-fr-fr-privacy_=
+_;!!OrxsNty6D4my!_pgsbgm4W2PXNn6QZMsFwN-yAFjLsGrBjdQ3fLnCHB3C9qQPxMQ5r9eu9l=
+8H3RJoJ60D7x5zqBoxrXdP3dU$" target=3D"_blank" rel=3D"noopener">Confidential=
+it=E9</a>
+ : D=E9couvrez comment IBM traite vos informations personnelles dans notre =
+d=E9claration de confidentialit=E9 mise =E0 jour.</span><br>
+<span style=3D"font-size: 9pt;">Compagnie IBM France, Si=E8ge Social : 17 a=
+venue de l'Europe, 92275 Bois-Colombes Cedex. 01 58 750 000</span>
+</div>
+</div>
+</div>
+<img alt=3D"" width=3D"1" height=3D"1" src=3D"https://nds.naids.ibm.com/t/1=
+11766/open/47055cc2-5a22-4230-bc44-bae2618c4b79.gif">
+
+<div>
+Unless otherwise stated above:<br>
+<br>
+Compagnie IBM France<br>
+Si=E8ge Social : 17, avenue de l'Europe, 92275 Bois-Colombes Cedex<br>
+RCS Nanterre 552 118 465<br>
+Forme Sociale : S.A.S.<br>
+Capital Social : 664 614 175,50 =80<br>
+SIRET : 552 118 465 03644 - Code NAF 6203Z<br>
+</div></body>
+</html>
+
+--_000_69f9f34d257791626b07381721melodyworkeremailrendermail_--
+
+--3e2a1031-7ca5-4992-aa2e-fb56a6cf1961--

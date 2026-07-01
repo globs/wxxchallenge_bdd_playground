@@ -1,0 +1,453 @@
+Received: from CO1PR15MB4844.namprd15.prod.outlook.com (2603:10b6:303:ff::8)
+ by SJ2PR15MB6443.namprd15.prod.outlook.com with HTTPS; Sun, 7 Jun 2026
+ 07:07:51 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail;
+ b=qKPPEyPG3i75gAPAn9Khy22Ykex3VHaHhJbi4xUZGZkERpOLqUycFIGuUkCzlVcJgX4nzSZpZkim2Cy5ATLrUVCCrZUPlqKBx4YmiTTWaYum8aK45fzLsStf44h0QZkV5C7w3Qz2xUvN2aWMmi9CFjmtyRuKd/z5Hgkkyp+JeRKc8P458nLpIVcxPL5UmLVGijN5Q7IW7CeKOfNgz/Oq19GCZhmj6V4Jkt7OUHv+YezxMpN3nzGw5UU6MgJPEivalxdXVnYQZeGW3axv7Db2X8cdiq8pODwh8vJ9Ls/BayHr1hK1qAn0GCj163VStTD1f0CtNZYojOzhPBzjCo8AzQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cAyPheFLqkhCFOzinfWswalYiplyeSoylqW0Rn6XPMY=;
+ b=k6UuCL8k0Y44Z7Dyw7TgEkdbzFJ3NDI+qAH1qc7PVfEYMiRe+2K5MNF+RapEISJvW9rqEbiRVB9UGj2FIYYKNEt9DC3u8CTFaNrYUWSEgZW2Nx+l/bPJ1DPWUNfNYQprXnx1944AHIcmknM10yEEGoRc29bQ6kpsCiUzjzVNKnpXm7TYSd8NQJGyVXTxraQ8oHYDf7pD3nK7GY//U2VPLvL50nO+SiBojd2uFX88yCBQVntEOQnw6ash9kwL6y+YGAYff5BMT25qpOR6xNN0XYcM1Aa4dIYHtUOW1jiXwaGGR9HTcEjra13hhpqfzO3WLe7LvaLmIZq9aY3zKUOz9w==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=none (sender ip is
+ 205.220.172.48) smtp.rcpttodomain=fr.ibm.com
+ smtp.helo=mx0b-001b2d05.pphosted.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=capgemini.com; dkim=fail (signature did not
+ verify) header.d=capgemini.com; arc=fail (47)
+Received: from SN7PR04CA0094.namprd04.prod.outlook.com (2603:10b6:806:122::9)
+ by CO1PR15MB4844.namprd15.prod.outlook.com (2603:10b6:303:ff::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.92.10; Sun, 7 Jun 2026
+ 07:07:47 +0000
+Received: from SA2PEPF00001507.namprd04.prod.outlook.com
+ (2603:10b6:806:122:cafe::3) by SN7PR04CA0094.outlook.office365.com
+ (2603:10b6:806:122::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.92.11 via Frontend Transport; Sun, 7
+ Jun 2026 07:07:47 +0000
+Authentication-Results: spf=none (sender IP is 205.220.172.48)
+ smtp.helo=mx0b-001b2d05.pphosted.com; dkim=fail (signature did not verify)
+ header.d=capgemini.com;dmarc=fail action=oreject
+ header.from=capgemini.com;compauth=none reason=451
+Received-SPF: None (protection.outlook.com: mx0b-001b2d05.pphosted.com does
+ not designate permitted sender hosts)
+Received: from mx0b-001b2d05.pphosted.com (205.220.172.48) by
+ SA2PEPF00001507.mail.protection.outlook.com (10.167.242.39) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.113.7
+ via Frontend Transport; Sun, 7 Jun 2026 07:07:46 +0000
+Received: from pps.filterd (m0373562.ppops.net [127.0.0.1])
+	by mx0b-001b2d05.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6572Uoho075299
+	for <y.essalih@fr.ibm.com>; Sun, 7 Jun 2026 07:07:46 GMT
+Authentication-Results-Original: ppops.net;	spf=pass
+ smtp.mailfrom=postmaster@esa1.hc2065-58.eu.iphmx.com;	dkim=pass
+ header.s=group3 header.d=capgemini.com
+Received: from esa1.hc2065-58.eu.iphmx.com (esa1.hc2065-58.eu.iphmx.com [194.165.192.192])
+	by mx0b-001b2d05.pphosted.com (PPS) with ESMTPS id 4emqdek8e2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <y.essalih@fr.ibm.com>; Sun, 07 Jun 2026 07:07:45 +0000 (GMT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=capgemini.com; i=@capgemini.com; q=dns/txt; s=group3;
+  t=1780816065; x=1812352065;
+  h=from:to:subject:date:message-id:references:in-reply-to:
+   mime-version;
+  bh=yaM2Yce2zaB9FMB62l3Y0xLdU1YLi4+LdLeQfJbV78E=;
+  b=FpahpE4ezA7fk3Rb0O7P+kR9tAa+oH25uK6PuiRW9M3ktnabldHmGfNt
+   VOW9eygPmZFf/uwbbGIJ8iXUpfGf+xQ4iuMt0ISWj+GZpnYPOZVJbkeUN
+   NGR4IYT8S1yeNGMjUaXjppshat2sJTvAoNSZc1S2MGma6NcC6i8uPkU+Z
+   JBc5Xq/GQBsGg8BlQY7lCbZXv9Jx8M7OgPNAwIGl7O2dF8zZTXDsQ6hFV
+   3IjKPhTkk7SPd9tBwh1OeHQWFPvIAJLIevTDf2ehYwPjDoqLevyX6vwgD
+   iL6pjb5WbGjww6GECCYU469cV5Loq61TESUsoq7lWr+OW+EO1Y+CX7Pi/
+   A==;
+X-CSE-ConnectionGUID: yPgHDXfKQ5CpbLsU1o1Ndg==
+X-CSE-MsgGUID: CiROLjKmS5+dhnD+HykFew==
+X-IronPort-AV: E=Sophos;i="6.24,192,1774306800"; 
+   d="scan'208,217";a="32213487"
+Received: from spffrpar01.capgemini.com ([194.4.230.79])
+  by ob1.hc2065-58.eu.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Jun 2026 09:07:44 +0200
+X-CSE-ConnectionGUID: v91XTUMfSg2It1WAjsbtJw==
+X-CSE-MsgGUID: N+HaQhT0Q7+0GXsYyZrqBw==
+X-IronPort-AV: E=Sophos;i="6.24,192,1774306800"; 
+   d="scan'208,217";a="434278178"
+Received: from intdlp.capgemini.com (HELO gddlppraplv02p) ([10.247.137.137])
+  by IRFRPAR-C695-01-D2-incoming.capgemini.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Jun 2026 09:07:44 +0200
+Received: from GDDLPPRAPLV02P (localhost [127.0.0.1])
+	by GDDLPPRAPLV02P.localdomain (Service) with ESMTP id 0B5E02202DF
+	for <y.essalih@fr.ibm.com>; Sun,  7 Jun 2026 09:07:44 +0200 (CEST)
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013031.outbound.protection.outlook.com [52.101.83.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by GDDLPPRAPLV02P.localdomain (Service) with ESMTPS id E20472202BD
+	for <y.essalih@fr.ibm.com>; Sun,  7 Jun 2026 09:07:43 +0200 (CEST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UNG62574rWpVa7zoRCqVkOptmb+YqrUYW/VzagjZ0wCwNFaPwnBcwHNgXpO0FADA6dgOnCq6/0LX15hFmvOr/ktmM0JnRubbWxFi6ciaAxmSz7lHNAa9115WGIBOugSrTstgt2jLgisU7U9qFShAceJ2oHdG1WxVnX20gcauBbWZyIXtwGxZCOXufAvfCUZ0Ttb5qz/hKnPa5ZiBd6RTp/sR4wsEmRcdCnO5y90vJZTDEbaGDhOMnspUAAk5PnuazYFQk57Si+MfFIwzqXTbJrRay1Fw1MlHja1IJSNglsjWNKuYa5qfCnposU0KoQdP3DIz/us7xXOlr7RQc38FYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yaM2Yce2zaB9FMB62l3Y0xLdU1YLi4+LdLeQfJbV78E=;
+ b=OVUGiCckAGaEYp2MnscHtQ4ZgiLuTeS+1gRYN/EbPYDgPexNuQCag8QP/fJA5/i3eviwgQjLSs3DmWZ2OJJPKYb53NwoeDEKdRsI26um7tVmfFMVL4sRvSPDLdMmDSVzQjm13LzVzS8MkprHvl+1UuODntJcgCkVa4/Pb4KWuGdluVKT1/cupjhnIfvOPbwpXqHrlcj3Ep1WwDUaC07cQAnyCambn3Kz6b90ZAUtts+u4NoifeO4qzU0P7H2Tb/atbmIrdt0abL1AJr6TxfbuJZxnbHDG4rmWJGVCn5HLVd0d9gyTg89OUsKK6eM7VIDnI57HoT9PGSu9la6JdVGZg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=capgemini.com; dkim=pass header.d=capgemini.com;
+ arc=none
+Received: from DB9PR02MB8345.eurprd02.prod.outlook.com (2603:10a6:10:394::13)
+ by PAVPR02MB9988.eurprd02.prod.outlook.com (2603:10a6:102:31f::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.92.12; Sun, 7 Jun 2026
+ 07:07:42 +0000
+Received: from DB9PR02MB8345.eurprd02.prod.outlook.com ([::1]) by
+ DB9PR02MB8345.eurprd02.prod.outlook.com ([fe80::8b67:ae66:b343:59f9%6]) with
+ Microsoft SMTP Server id 15.21.0092.010; Sun, 7 Jun 2026 07:07:42 +0000
+From: "BALL, Caroline" <caroline.ball@capgemini.com>
+To: Yassine Essalih <y.essalih@fr.ibm.com>
+Thread-Topic: =?iso-8859-1?Q?INVITATION_PERSONNELLE:__Applications_critiques,_co=FBts_e?=
+ =?iso-8859-1?Q?t_maintenance_-_IBM_TechXchange?=
+Thread-Index: AQHc3K7y+/z64Q1KYkeoHzM0p/ZoibYy3zwMgAAAENo=
+Date: Sun, 7 Jun 2026 07:07:42 +0000
+Message-ID: <39bd1a9ada2d414e9dd973f1c1d2dbb3@DB9PR02MB8345.eurprd02.prod.outlook.com>
+References: <69fa1f469ea6b_162c8c203784d9@melody-worker-email-render.mail>
+ <SJ2PR15MB64434244C623F7230A6E0FF6D71F2@SJ2PR15MB6443.namprd15.prod.outlook.com>
+In-Reply-To: <SJ2PR15MB64434244C623F7230A6E0FF6D71F2@SJ2PR15MB6443.namprd15.prod.outlook.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: caroline.ball@capgemini.com
+X-MS-TNEF-Correlator:
+x-ms-exchange-parent-message-id: <SJ2PR15MB64434244C623F7230A6E0FF6D71F2@SJ2PR15MB6443.namprd15.prod.outlook.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-traffictypediagnostic: DB9PR02MB8345:EE_|PAVPR02MB9988:EE_|SA2PEPF00001507:EE_|CO1PR15MB4844:EE_|SJ2PR15MB6443:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1f1a64c9-4c5d-477f-1ceb-08dec4637a7d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|1800799024|376014|366016|10070799003|5133699003|22082099003|18002099003|4143699003|56012099006|12063799003|8096899003;
+X-Microsoft-Antispam-Message-Info-Original: zaJDekQEQxU4g+yp5kQHUnJaz17q83giLglvwjV9ZzKeou/pzvDUtPB3sRON4jQS4LBMce86EmUN3lIX4p6V74Wg8vdr1Rxo8DRrYELbpsYvycqv09OxO84nZBAp34qpZGMZxaJrQYWE+xaWQsz/zLyKhu6ePQSzVXpCW7tlXldRlJ6TAERfNN7oYWlONO6pQ8E3ShDwA6oZ7qw5FaAGwkywgcSbfnm4VG84zIbix7qGy53quVGKFQFp3xzexG8d5p3bbqwEOPXv4XxGYSK+2dEDRForxLKN7myPdLEHz51G3jUoikH5ZcqSiVju/rvarz782QRxzdDmrZqCLe1NFB6V90VTBpfZjJ0vuoji9kt0RWh1tCeHzNRN0MZIRaUraWjpDMidMykAbbKdXioNOIiyAmbpXTN9bsZ3AmEcJbh1+SMIYFlKK17hilkxf5oZ5FHk24BWZSZB/P0/0K4JjtqxcP73y8XlAmdUUlMgiFnQZFvhpLxOchWlS3VqzRmFXWdIs0pnHsrOTNuAdx4jFuS/e+6t+CWtVDWB2lWjV9QdVA3GHSq5qzfc4igsj6w7w8qHGNGsxIO+nNuh9cBASYODxpolzDQblBWKOFo0wIrS/f2CEiMx3yc7TL3oUgw0/braZYZmeTgTPkI0zEd4hlT1tBpEXahbTjCVVp0y3BlehyE+D4Za94PCXWSfeVUhmT+99CL12OeuBqME+ntEF1M6GczBY1oa0EQ+hgsa2tg=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DB9PR02MB8345.eurprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(10070799003)(5133699003)(22082099003)(18002099003)(4143699003)(56012099006)(12063799003)(8096899003);DIR:OUT;SFP:1101;
+Content-Type: multipart/alternative;
+	boundary="_000_39bd1a9ada2d414e9dd973f1c1d2dbb3DB9PR02MB8345eurprd02pr_"
+X-Exchange-RoutingPolicyChecked: jr3Hvg72XpB69q8apeNiit3XmLQxSrYu3kckbCULDrj4/L2oXaqMK/U3Yj+YZwpuSKsS2q6qTJLrS+cEf/mSLyzvAEina0/8QBEbJ0Ll+zaDqq/veVd7H5Ktanb8oBD5gMjRU49u8VQZaqoBgjQVwLXJ5Hvtnt6OOCLscJM9oHyWkoLxAkNGX8V/qmxOaZj4H/tG5s/fPvpvawB2xMR3leLhywU7cT53UjLdHdjFJFkWWNxySDStsEMFQqnZ/e8pvNFJ457XjOs5f5/fClKjvGZrEmoxNMwQqyvwegItEUJeOXoNNQ0eDCmJL/UomQdiPVsELeZMZgsVfEg2z36NlQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR02MB9988
+X-CLX-Shades: Deliver
+X-Proofpoint-ORIG-GUID: nVobKQS20maNiesdY8M-wJ4HfchMtGOn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNjA3MDA2NiBTYWx0ZWRfX06T4IE0yxDje
+ Hgci3CopVNhnqj33s4gRdLVgbIIyhEG8XWqtB9qGA8j2m9pGVq4Su8xH4Qt421dG01u6jSBIHtk
+ rXk3DWERPfzLIRZxXk4g6FpK/TKetE1QgB0PwycWy60Q+YzKwf6348+fze6asT/kNw+gEt7enW2
+ aVKTJX1S1c5z2vO4opa29KrNIT2o7R8HQ+ntpgPqtwh+gvsotjjvf1968eSCbhkwU/q0J9GrMT7
+ zsrnUDC1dBjMkTg5vStyQ6qdBh/ms84neieNs+m5n+5B9DfZCQTl8Vv45cj3/0X+3PKtRnJcPt5
+ ZF9iXzWN7VtGHptkQx057iMeV06HXKpTIZmhDvpVqs7Q9RLIj+PUgbdc1meoTM6crQl49bcUEeW
+ lLQNvrLIJAUxAdn/TrtX5L8lnC3vR5oiaT4e24d+zsQcUdroBM8mpMZbNEwOnvzUKW6EEbP0zKE
+ iLSrMziUTPe64HQ6H0/I34i0Pn2J8nykHR7/rUAhrSaH6To49ETJpP/b5z9cs0I9GlBHX+AqXEx
+ DjfBCwTw==
+X-Authority-Analysis: v=2.4 cv=f6x4wuyM c=1 sm=1 tr=0 ts=6a2518c1 b=1 cx=c_pps
+ a=mzjPRWuVTcAZa6BgqJPoLQ==:117 a=mzjPRWuVTcAZa6BgqJPoLQ==:17
+ a=KWvOQs04uFl5JYH95pWQHK6vTCQ=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=FelO9ux0wxsA:10
+ a=Mrz3sjv-sVQA:10 a=5_F8wv9yvz4A:10 a=Kan8h273Bse8B8Jy5C1n:22
+ a=Tf50yhtgai_kYZK-W9C0:22 a=h-DKXlNGRfCIpgHfyL0k:22 a=REDSR2xhboa7REXf2qAA:9
+ a=wPNLvfGTeEIA:10 a=PGR44B6uP00y4zRDfBYA:9 a=2KlASf_iCNdmM829:21
+ a=_W_S_7VecoQA:10 cc=bnc
+X-Proofpoint-GUID: nVobKQS20maNiesdY8M-wJ4HfchMtGOn
+X-CLX-Response: 1TFkXGxoaHxEKTHoXGBMYEQpZRBdnck4eTEx4GHlaaxEKWFgXYB9scl9jSxg
+ TRR8RCnhOF3phX19tTGMZflJEEQp5TBdlc0xbQV19RUxaTREKQ0gXBxkYEQpDWRcbHhEKQ0kXGg
+ QaGhoRCllNF25PRkNcT1gRCl9ZFxscGREKX00XZ2ZyEQpZSRcacRoQGncGGx4ZcRgcEBp3BhgaB
+ hoRClleF2xseREKSUYXQ0hHdRl1QkVZXk9OEQpJRxd4T00RCkNOF0R8RUhhe3kYGkdLZENPWU5z
+ EmcHXWAeYkxJQmdebWVEEQpYXBcfBBoEHhgaBRsaBBsaGgQbGR4EGR8QGx4aHxoRCl5ZF0J9WBt
+ JEQpNXBcbHR0RCkxaF21rXWsRCk1OF2lrEQpMRhdvQWtrbGtrEQpCTxdnWWxQEgFJHn5LUBEKQ1
+ oXGxMeBBscHwQbExgEGxMYEQpCXhcbEQpCXBcbEQpeThcbEQpCSxd6YV9fbUxjGX5SRBEKQkkXe
+ mFfX21MYxl+UkQRCkJFF2BEAUgfWGRtUm1tEQpCThd6YV9fbUxjGX5SRBEKQkwXYB9scl9jSxgT
+ RR8RCkJsF2Qab2EZa2BYXVh6EQpCQBdkZgVeSHNoa2FETREKQlgXY0leU357SXJ7GlkRCk1eFxs
+ RClpYFxkRCnlDF2RmBV5Ic2hrYURNEQpZSxcbGxsTGxEKcGgXekdASUNDaXNEQxMQGRoRCnBoF2
+ hcQxIFYVxaHm1MEB0dEQpwaBdrcl5GYh0bT2NMXxAeGhEKcGgXZGlBTmhfaHNreG8QEh8RCnBoF
+ 2ZHZFNbRGIYHx9wEBkaEQpwaBd6YX9DSGFzXxoYZxAZGhEKcGgXYWdLTXhkZEVGXG8QGRoRCnBo
+ F2NCZ29IR355ckUdEBgeEQpwbBdhGFlvZl4YGkRGGRAZGhEKcEwXemFhZRtcc0V8SXAQGRoRCnB
+ DF2gTfnB+eGdmQlATEBsfGREKbX4XGxEKWE0XSxEg
+X-Proofpoint-Banner-Trigger: inbound
+Subject: =?UTF-8?Q?[EXTERNAL]_R=C3=A9ponse_automatique=C2=A0:_INVITATION_PER?=
+ =?UTF-8?Q?SONNELLE:__Applications_critiques,_co=C3=BBts_et_maintenance_-_IBM?=
+ =?UTF-8?Q?_TechXchange?=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.125,FMLib:17.12.100.49
+ definitions=2026-06-07_01,2026-06-05_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=inbound_notspam policy=inbound score=0
+ impostorscore=0 clxscore=1005 bulkscore=0 priorityscore=292 adultscore=0
+ phishscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ classifier=clx:Deliver authscore=0 authtc= authcc=bounce route=inbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2605210000
+ definitions=main-2606070066 domainage_hfrom=11191
+Return-Path: <>
+X-MS-Exchange-Organization-ExpirationStartTime: 07 Jun 2026 07:07:46.9015
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 1f1a64c9-4c5d-477f-1ceb-08dec4637a7d
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: fcf67057-50c9-4ad4-98f3-ffca64add9e9:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: SA2PEPF00001507.namprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-Organization-AuthSource: SA2PEPF00001507.namprd04.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 697e7c35-6b99-4353-ac7c-08dec46377a3
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|704161611799003|35042699022|5009299003|82310400026|5133699003|11063799006|4143699003|8096899003|56012099006|5063699009|18003699003|12063799003|13003099007|16102099003|19002099003|22082099003;
+X-Forefront-Antispam-Report: CIP:205.220.172.48;CTRY:US;LANG:en;SCL:-1;SRV:;IPV:NLI;SFV:NSPM;H:mx0b-001b2d05.pphosted.com;PTR:mx0b-001b2d05.pphosted.com;CAT:NONE;SFS:(13230040)(704161611799003)(35042699022)(5009299003)(82310400026)(5133699003)(11063799006)(4143699003)(8096899003)(56012099006)(5063699009)(18003699003)(12063799003)(13003099007)(16102099003)(19002099003)(22082099003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2026 07:07:46.7540
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1f1a64c9-4c5d-477f-1ceb-08dec4637a7d
+X-MS-Exchange-CrossTenant-Id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
+X-MS-Exchange-CrossTenant-AuthSource: SA2PEPF00001507.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR15MB4844
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.5253970
+X-MS-Exchange-Processed-By-BccFoldering: 15.21.0092.005
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(930201)(20251009189)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?windows-1256?Q?vg7S0JxqnGJLP6zNcpTJMn+RJ0vRkUY+3O7nOsIjdsSypMZLCzo0cJsr?=
+ =?windows-1256?Q?ESxzR+W+6esF4Bdd/mzXClHL9EADv2/ibzd1GlTbrmpCFXIuiqXZGnb0?=
+ =?windows-1256?Q?/q7Q/6OyTK9dlubFa6RqyxBKzMNowJICVWfTnk3/zGcbYqNAJk53SRdL?=
+ =?windows-1256?Q?ehL9cyLGQ7zMzlpgJ6G7/WH/+3lDtIjv+hMZrb3jga0KZZ8He2N1DeQ/?=
+ =?windows-1256?Q?leppZjHWMZgV4+hLizRgaFbMQHoaaZybTFJoiqq05OoY2Rm6QhPbsmon?=
+ =?windows-1256?Q?Wuya1Pk8EJ0vuwahBp6k6avIpGIr54vhptiR2vJTXld6O/33szA9b2vC?=
+ =?windows-1256?Q?uzkwlMTqRvIyDTdn2mhy2nf08LpzMD+OL2uiouV9on4ena4ukSOslQpL?=
+ =?windows-1256?Q?7z+oEG5tzMzP0fwPoXush6If22layO2iCXZSyEvBQIMZOrERAWfrLDDN?=
+ =?windows-1256?Q?wpiPuZ5NEfIY2L5/fF02B42wSs2VXl153JSG6zcFnWEJLgcAHLKItHV6?=
+ =?windows-1256?Q?cSk9r6imi05+uY7w++KpCCFIGU3TFBt9bbUVcTUMpV5+MRGm2QvwLrnF?=
+ =?windows-1256?Q?2G6S8dq9Qbxm+gBBiKrU4Hrk+9k/WI0W8GHI0xXpaOu4KB2LM+C5CZ8+?=
+ =?windows-1256?Q?zbZKYTaZ85bztgq0pR15H6jiBtGyOgesXKyWtjyTjEO0qjnMXo+Iwfrv?=
+ =?windows-1256?Q?h9yCo3+d3QSiThgUMYxXNxuEsaU8Ok07IOl9p5h5stqGfR/DjmOvQClW?=
+ =?windows-1256?Q?5EPT6Xiq7MjgNIITy/zB52lFh0ymbcavP7M5iXUJ5AOIsEs255nm8tak?=
+ =?windows-1256?Q?DOv8blA6Qas2lVpf9tTK/8cx3QkP2Df//56Dn9qeLAAAKrIMR/b+Z6kL?=
+ =?windows-1256?Q?0eSpfcVQKLldk2iaLtB8Kgdp+upLbqEOMAc35+lnV8MCG40xhLhcp6Ju?=
+ =?windows-1256?Q?M5gvTICm48ODvUwNtEXxCJCRb68hmXidXniU+cRHvMt0X2mnrf3BOgq3?=
+ =?windows-1256?Q?gYzzgWnhxSpgs5JVGDcTNVcPJuFUDfd3QXY4WwdeocU5rjJdeyzjlsZL?=
+ =?windows-1256?Q?Ow0WBr0S+/ztfHO7d0sFMob3IzN8/5ZfIeCp/zHdPayJ6Is8u+tqHhOv?=
+ =?windows-1256?Q?kPZCkYPo41jM/90qC6AFBTfFNlrWjCCjwPq4/NlH4OrTC9FCljLklevs?=
+ =?windows-1256?Q?SYeNkTF2PyvXL7HbEbYV8Z0UNCY1hvn64MfrKXa5e/OCy1DIyVJHCo3t?=
+ =?windows-1256?Q?RhaYvAgnLQjB0zBISOIAHdiS+t0cUw+O2edXivCC1YFhfnBHiDvLelJH?=
+ =?windows-1256?Q?+kRNpiqp8Gl/mDSBkZmA6yz0F+xXXuB3g6Z29ZWt2a2DXX95gfjJJexu?=
+ =?windows-1256?Q?uyiLN9sYkgPQQrbjGVYJM0rciMk2AKH1dYdD8ddVtfJfDb8GNFFaKgb9?=
+ =?windows-1256?Q?cq62c/rngbPTBGuMbUkQUPK9MgZM0eihDv+jOKg8yAgSv0lbjK8wi7TI?=
+ =?windows-1256?Q?abpsm6aBwkctkMHhgtrt6HheNFekTUCWqrh5GYVerLIlpp2JnX10BTro?=
+ =?windows-1256?Q?6+Wy+ykvC5Px51fY+mjGixUeFWVV5W8cjtjvd5rJQ3y6LwKqNvjyB0CH?=
+ =?windows-1256?Q?/Ut14dF1OahqbaRWz9uncbnuZZ17sCxl5Ey6nsqOT8uNTm10UzZp9cdZ?=
+ =?windows-1256?Q?gaR23hFDYYzvv+GGGeYUScR1X8NVxgUxou9wBEJeeq1gUSoLt/cDMKh/?=
+ =?windows-1256?Q?83GdSFD0JxonnmC//riOWNFtqyj6ACLjfowZsNJKVHM1+zJKhlEnDZRT?=
+ =?windows-1256?Q?/s+NGAZms/seaqxFBvgC6JFGLg5oy5cmNosIMzOXxXNCJy4LkWxWarkg?=
+ =?windows-1256?Q?dz8C7/N4rbQ9/0j9o7jg6aP3Zr4mOp4BIEViCI93hckP11h7eLXCGJB0?=
+ =?windows-1256?Q?HH4zmiS10Ups24dCIm4rg1pRc5ZjaN7R/rFWY7eP8a1Ectu5I2BFA4nG?=
+ =?windows-1256?Q?/PJawHbxRvo1m+LoJGvy8cAzfrt9PxNOqGwVg+aXyKTDjUkX3cTPkssI?=
+ =?windows-1256?Q?70kZCVyZwgdwJz6R9u+brUAYdb+065tpu7ZI2W3o61KAvlL8dm8IUoB0?=
+ =?windows-1256?Q?ioNmZOVGfJ7LPayh511me9DaI8aNzhifCcc2upLl4FbqFLfFYyJorZng?=
+ =?windows-1256?Q?17mVgNWBOJ4wENjkE2C0HtmLVlQyUcd/Obs+czNg4dFietKElNTeshcz?=
+ =?windows-1256?Q?V/X8Y3AnrNS0YKY4PkYCO/EeJINk5vpX9BcNSf5GrV21+Z7wkx/eKBu4?=
+ =?windows-1256?Q?budmqvJ/zKR9yqo+uEAjGfiDfOIYnwfezgHvpC8yrzwBAPTwr9nAix/W?=
+ =?windows-1256?Q?RkWp22jmsPaVKDRSYyghNsXy77gkZqY3s8Nh7PXNNi/quXhZTkYXUjnk?=
+ =?windows-1256?Q?RcmK+dv54gTIjhailI+Z3ayThla5+gc5rQk+kQaWz5auIdxOotBKxDWb?=
+ =?windows-1256?Q?DAjatQxs23tutbDVM14RQpJiK5XNo3xyiQQ2W7FjVrpHQ7EfZPtPN+iG?=
+ =?windows-1256?Q?SKLdssDaQjvkve/NNoepYa9S4x3QX0L3VRYHNjIFKvWIcu2vrxnhxS94?=
+ =?windows-1256?Q?Fo1hQW6BTZj8CW5dFGLfHbdbRoGOFL4Cg5GaheHe8iolH2KlkMWt+uwo?=
+ =?windows-1256?Q?Q+2xNPvy4RicUJsKkO5opf56ew4Oz74rl87CA9pjQjgg3o1N+ur04Ww7?=
+ =?windows-1256?Q?lcmuZNIVnHU7/U29GVoUljbpPvYCgWQPaoD7O05Q/sEZlR+dSa6Zq5iL?=
+ =?windows-1256?Q?t67kyarNw0OH6/iVPMdBE8PLt3+MPRqGuabNwbq4XWceK9wkCMmsXmU9?=
+ =?windows-1256?Q?jDhm+TiXJvOgLc+ZGhzPzYw00/2wEltyMjldnQc7AKTKytHSgSVbsgqY?=
+ =?windows-1256?Q?Io37Kn/8nZU8/6YmqR4YY6WFHCKZBnEFWdd4lvkCcpbwEjtfQ98zu6fp?=
+ =?windows-1256?Q?jNfgKj7rKNoETV5yZMdIcuc7ZFNa0f+ILmd5jtrNRRus3IFq0mN+8ex+?=
+ =?windows-1256?Q?E3StNOb4C2sDKNK4RdrI7B+rSZQbMVuVsvgrm0DUZwpj7ZNfO1XfQCYJ?=
+ =?windows-1256?Q?Q/p3dBXOR6TSXrZ1RCR5T6IwPEDA1l8vD9mULJ+b01OY3A=3D=3D?=
+MIME-Version: 1.0
+
+--_000_39bd1a9ada2d414e9dd973f1c1d2dbb3DB9PR02MB8345eurprd02pr_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+I'm currently enjoying a holiday.
+I'll be back on Monday 15th June.
+
+Kind regards,
+Caroline
+
+
+--_000_39bd1a9ada2d414e9dd973f1c1d2dbb3DB9PR02MB8345eurprd02pr_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<!-- BaNnErBlUrFlE-BoDy-start --><!-- Preheader Text : BEGIN --><meta http-=
+equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-1"><div sty=
+le=3D"display:none !important;display:none;visibility:hidden;mso-hide:all;f=
+ont-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0;overflo=
+w:hidden;">
+I'm currently enjoying a holiday. I'll be back on Monday 15th June. Kind re=
+gards, Caroline  &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#=
+8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#820=
+5; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; =
+&#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8=
+205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205=
+; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &=
+#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#82=
+05; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205;=
+ &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#=
+8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#820=
+5; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; =
+&#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8=
+205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205=
+; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &=
+#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#82=
+05; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205; &#8205;=
+ &#8205;</div>
+<!-- Preheader Text : END -->
+
+<!-- Email Banner : BEGIN -->
+<div style=3D"display:none !important;display:none;visibility:hidden;mso-hi=
+de:all;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0=
+;overflow:hidden;">ZjQcmQRYFpfptBannerStart</div>
+
+<!--[if ((ie)|(mso))]>
+  <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"100%" st=
+yle=3D"padding: 0px 0px 10px 0px; direction: ltr" lang=3D"en"><tr><td>
+    <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"paddin=
+g: 0px 8px 6px 8px; width: 100%; border-radius:4px; border-top:4px solid #9=
+0a4ae;background-color:#d0d8dc;"><tr><td valign=3D"top">
+      <table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" style=3D"padding: 0px 8px 4px 8px; font-size: 12px; line-height: 16px">
+	<tr><td style=3D"color:#000000; font-family: 'Arial', sans-serif; font-wei=
+ght:bold; font-size:14px; line-height: 20px; direction: ltr">
+	  This Message Is From an External Sender
+	</td></tr>
+	<tr><td style=3D"color:#000000; font-weight:normal; font-family: 'Arial', =
+sans-serif; font-size:12px; direction: ltr">
+          This message came from outside your organization.
+	</td></tr>
+
+      </table>
+      <![if ie]><br clear=3D"all"><![endif]>
+      <table align=3D"right" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" style=3D"padding: 0px 0px 4px 0px; font-size: 14px; line-height: 36px"><=
+tr>
+	<td style=3D"direction: ltr">&nbsp;&nbsp;<a target=3D"_blank" href=3D"http=
+s://us-phishalarm-ewt.proofpoint.com/EWT/v1/AdhS1Rd-!-LFbE3x40iVa39_zrq4AET=
+m9oBdJaq0FDUJNxKC2H8RNawGPjOdOy1u8icQ70rUWgZugBDmNmxQmGqLzwpGpLXo3X2ihlTtAt=
+4V-j8tdWhZnAJbkPRztK0ckNw8YuYQ5Dupu$" style=3D"mso-padding-alt: 7px; paddin=
+g: 7px; border-radius: 2px; border: 1px solid #666666; "><strong style=3D"f=
+ont-weight: normal; color: #000000; text-decoration: none; font-family: 'Ar=
+ial', sans-serif; font-size: 14px;">&nbsp;&nbsp;Report&nbsp;Suspicious&nbsp=
+;&nbsp;</strong></a>&nbsp;&nbsp;&zwnj; </td>
+      </tr></table>
+    </td></tr></table>
+  </td></tr></table>
+<![endif]-->
+
+<![if !((ie)|(mso))]>
+  <div dir=3D"ltr" lang=3D"en" id=3D"pfptBannerxq55a61" style=3D"all: rever=
+t !important; display:block !important; text-align: left !important; margin=
+: 0 0 10px 0 !important; padding:7px 16px 8px 16px !important; border-radiu=
+s: 4px !important; min-width: 200px !important; background-color: #d0d8dc !=
+important; background-color: #d0d8dc; border-top: 4px solid #90a4ae !import=
+ant; border-top: 4px solid #90a4ae;">
+    <div id=3D"pfptBannerxq55a61" style=3D"all: unset !important; float:lef=
+t !important; display:block !important; margin: 1px 0 1px 0 !important; max=
+-width: 600px !important;">
+      <div id=3D"pfptBannerxq55a61" style=3D"all: unset !important; display=
+:block !important; visibility: visible !important; background-color: #d0d8d=
+c !important; color:#000000 !important; color:#000000; font-family: 'Arial'=
+, sans-serif !important; font-family: 'Arial', sans-serif; font-weight:bold=
+ !important; font-weight:bold; font-size:14px !important; line-height:1.29 =
+!important; line-height:1.29">
+	This Message Is From an External Sender
+      </div>
+      <div id=3D"pfptBannerxq55a61" style=3D"all: unset !important; display=
+:block !important; visibility: visible !important; background-color: #d0d8d=
+c !important; color:#000000 !important; color:#000000; font-weight:normal; =
+font-family: 'Arial', sans-serif !important; font-family: 'Arial', sans-ser=
+if; font-size:12px !important; line-height:1.5 !important; line-height:1.5;=
+ margin-top:2px !important;">
+This message came from outside your organization.
+      </div>
+
+    </div>
+    <div id=3D"pfptBannerxq55a61" style=3D"all: unset !important; float: ri=
+ght !important; display: block !important; display: block; margin-left: 16p=
+x !important; margin-top: 1px !important; text-align: right !important; wid=
+th: fit-content !important; font-size: 12px !important">
+<a id=3D"pfptBannerxq55a61" href=3D"https://us-phishalarm-ewt.proofpoint.co=
+m/EWT/v1/AdhS1Rd-!-LFbE3x40iVa39_zrq4AETm9oBdJaq0FDUJNxKC2H8RNawGPjOdOy1u8i=
+cQ70rUWgZugBDmNmxQmGqLzwpGpLXo3X2ihlTtAt4V-j8tdWhZnAJbkPRztK0ckNw8YuYQ5Dupu=
+$" style=3D"all: unset !important; display: inline-block !important; text-d=
+ecoration: none">
+    <div class=3D"pfptPrimaryButtonxq55a61" style=3D"display: inline-block =
+!important; display: inline-block; visibility: visible !important; opacity:=
+ 1 !important; color: #000000 !important; color: #000000; font-family: 'Ari=
+al', sans-serif !important; font-family: 'Arial', sans-serif; font-size: 14=
+px !important;  font-weight: normal !important; text-decoration: none !impo=
+rtant; border-radius: 2px !important; margin-top: 3px !important; margin-bo=
+ttom: 3px !important; margin-left: 16px !important; padding: 7.5px 16px !im=
+portant; white-space: nowrap !important; width: fit-content !important;
+	border: 1px solid #666666">
+	Report&nbsp;Suspicious
+    </div>
+</a>
+    </div>
+    <div style=3D"clear: both !important; display: block !important; visibi=
+lity: hidden !important; line-height: 0 !important; font-size: 0.01px !impo=
+rtant; height: 0px">&nbsp;</div>
+  </div>
+<![endif]>
+
+<div style=3D"display:none !important;display:none;visibility:hidden;mso-hi=
+de:all;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0=
+;overflow:hidden;">ZjQcmQRYFpfptBannerEnd</div>
+<!-- Email Banner : END -->
+
+<!-- BaNnErBlUrFlE-BoDy-end -->
+<html>
+<head><!-- BaNnErBlUrFlE-HeAdEr-start -->
+<style>
+  #pfptBannerxq55a61 { all: revert !important; display: block !important;
+    visibility: visible !important; opacity: 1 !important;
+    background-color: #d0d8dc !important;
+    max-width: none !important; max-height: none !important }
+  .pfptPrimaryButtonxq55a61:hover, .pfptPrimaryButtonxq55a61:focus {
+    background-color: #b4c1c7 !important; }
+  .pfptPrimaryButtonxq55a61:active {
+    background-color: #90a4ae !important; }
+  html:root, html:root>body { all: revert !important; display: block !impor=
+tant;
+    visibility: visible !important; opacity: 1 !important; }
+</style>
+
+<!-- BaNnErBlUrFlE-HeAdEr-end -->
+
+
+</head>
+<body>
+<div style=3D"direction:ltr; text-align:left; text-indent:0px; line-height:=
+20px; margin:0cm; font-family:&quot;Segoe UI&quot;,sans-serif; font-size:12=
+pt; color:rgb(0,0,0)">
+<span style=3D"background-color:rgb(255,255,255)">I'm currently enjoying a =
+holiday.</span></div>
+<div style=3D"direction:ltr; text-align:left; text-indent:0px; line-height:=
+20px; margin:0cm; font-family:&quot;Segoe UI&quot;,sans-serif; font-size:12=
+pt; color:rgb(0,0,0)">
+<span style=3D"background-color:rgb(255,255,255)">I'll be back on Monday 15=
+th June.&nbsp;</span></div>
+<div style=3D"direction:ltr; text-align:left; text-indent:0px; line-height:=
+20px; margin:0cm; font-family:&quot;Segoe UI&quot;,sans-serif; font-size:12=
+pt; color:rgb(0,0,0)">
+<span style=3D"background-color:rgb(255,255,255)"><br>
+</span></div>
+<div style=3D"direction:ltr; text-align:left; text-indent:0px; line-height:=
+20px; margin:0cm; font-family:&quot;Segoe UI&quot;,sans-serif; font-size:12=
+pt; color:rgb(0,0,0)">
+<span style=3D"background-color:rgb(255,255,255)">Kind regards,</span></div=
+>
+<div style=3D"direction:ltr; text-align:left; text-indent:0px; margin:0cm; =
+font-family:&quot;Segoe UI&quot;,sans-serif; font-size:12pt; color:rgb(0,0,=
+0)">
+<span style=3D"background-color:rgb(255,255,255)">Caroline</span></div>
+<div style=3D"direction:ltr; text-align:left; text-indent:0px; margin:0cm; =
+font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,=
+sans-serif; font-size:12pt; color:rgb(0,0,0)">
+<br>
+</div>
+</body>
+</html>
+
+--_000_39bd1a9ada2d414e9dd973f1c1d2dbb3DB9PR02MB8345eurprd02pr_--

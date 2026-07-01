@@ -1,0 +1,777 @@
+Received: from PH0PR15MB5296.namprd15.prod.outlook.com (2603:10b6:510:12a::6)
+ by SJ2PR15MB6443.namprd15.prod.outlook.com with HTTPS; Tue, 19 May 2026
+ 15:59:13 +0000
+Received: from CY5PR19CA0071.namprd19.prod.outlook.com (2603:10b6:930:69::17)
+ by PH0PR15MB5296.namprd15.prod.outlook.com (2603:10b6:510:12a::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.25.24; Tue, 19 May
+ 2026 15:59:05 +0000
+Received: from CH1PEPF0000AD7E.namprd04.prod.outlook.com
+ (2603:10b6:930:69:cafe::9b) by CY5PR19CA0071.outlook.office365.com
+ (2603:10b6:930:69::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.48.14 via Frontend Transport; Tue, 19
+ May 2026 15:59:05 +0000
+Authentication-Results: spf=none (sender IP is 205.220.172.48)
+ smtp.helo=mx0b-001b2d05.pphosted.com; dkim=fail (signature did not verify)
+ header.d=googlemail.com;dmarc=fail action=quarantine
+ header.from=googlemail.com;compauth=none reason=451
+Received-SPF: None (protection.outlook.com: mx0b-001b2d05.pphosted.com does
+ not designate permitted sender hosts)
+Received: from mx0b-001b2d05.pphosted.com (205.220.172.48) by
+ CH1PEPF0000AD7E.mail.protection.outlook.com (10.167.244.87) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.48.11
+ via Frontend Transport; Tue, 19 May 2026 15:59:05 +0000
+Received: from pps.filterd (m0373558.ppops.net [127.0.0.1])
+	by mx0b-001b2d05.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 64JFEvwj384711
+	for <y.essalih@fr.ibm.com>; Tue, 19 May 2026 15:59:04 GMT
+Authentication-Results-Original: ppops.net;	spf=none
+ smtp.mailfrom=postmaster@mail-dl1-f68.google.com;	dkim=pass header.s=20251104
+ header.d=googlemail.com
+Received: from mail-dl1-f68.google.com (mail-dl1-f68.google.com [74.125.82.68])
+	by mx0b-001b2d05.pphosted.com (PPS) with ESMTPS id 4e8tbbsp8p-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <y.essalih@fr.ibm.com>; Tue, 19 May 2026 15:59:04 +0000 (GMT)
+Received: by mail-dl1-f68.google.com with SMTP id a92af1059eb24-1309f4ee97fso4179112c88.1
+        for <y.essalih@fr.ibm.com>; Tue, 19 May 2026 08:59:04 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20251104; t=1779206343; x=1779811143; darn=fr.ibm.com;
+        h=in-reply-to:references:subject:from:date:message-id:auto-submitted
+         :to:from:to:cc:subject:date:message-id:reply-to;
+        bh=7ur14J6MJEncyFfCRYYoJlJf81GTzMUfDvwP0RtngEs=;
+        b=TMcMR0GZXB1G8zc1NCzntOE7r5OqJn+Y3SHHoax4fJTL0lB+eUQzZS74UoqH+XnHiw
+         6Ugy8NxGKSJ4Dt2NFGAFDGiL2kZSWN2pYglLIjKtNqj1/KLuEG3zHvjr2ovEAjeFOT3F
+         /K9/W4lMQyg/Zzf3pKVuHYK6M2pCexO+wYvVurl2ubHuPCYkYFvumcnYapYNKtu66HFf
+         E/vLliRhw6HBktze6qLmUKAZQ3FT9JYiVqQjGpRw0G/4xivWQEE7yus6tbYFKsEdSS8L
+         5DQTLY+alJ2i8E3UavJhVCfA6+nOIGRbC49Qmk0mjE5DKJmVMuHDXeQXTH45Abg2plmJ
+         GKGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1779206343; x=1779811143;
+        h=in-reply-to:references:subject:from:date:message-id:auto-submitted
+         :to:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=7ur14J6MJEncyFfCRYYoJlJf81GTzMUfDvwP0RtngEs=;
+        b=IQuExbPtRwPE4CsHL2RLIJPFou0lRZzksdlrRvL3T49Scq5t+gDDhkGKStjK7e1sMe
+         8CHSuh+tyR5QZDtIaSeDPMAX7JcgG2qFhRtqO+Pbx+i5JCYGmVu2EEf0sFHHVLnNGShw
+         pMyAPRfJ8pHWz8FM5AI6XDIHDGsJ2a1fVXNccFQj3rKWV7NK1rGSV7cNgG+7xPJnV7co
+         E4Z0SdE9/Im46HLr9GdjBXyDeYPicL5+oPrtDwsJqnlDadVikcz517fHX+pl1qnyyxj4
+         zbr4rD4gnv4+fvGB9aWbz4CSIEz2TQK8Wj4uc/qgNm6eUtxMj4LzdJC61eLQ+OpteyFb
+         SixA==
+X-Gm-Message-State: AOJu0Yz4gYbKoJZFP+Ew7quyBaRIlHqeDfHUA5MEKtHOdhfBBn7Obf7s
+	JNnBwCEEQ7LfcyGRo5D1lCORDFjiAQjZ/cel7+RGQeuYFxNko4ElKs38fjQw5wVqNJUtetOOt9N
+	sKm9rWWMXgzzBntyR6F0MgqWs3maBm9waGoyzjeNZkXwQkpSMSS+GqSewoQ==
+X-Received: by 2002:a05:7300:5726:b0:2d9:bc8d:f62a with SMTP id 5a478bee46e88-3039868cd4fmr8763951eec.16.1779206343729;
+        Tue, 19 May 2026 08:59:03 -0700 (PDT)
+Content-Type: multipart/report; boundary="00000000000019997506522dc2d0";
+	report-type=delivery-status
+To: y.essalih@fr.ibm.com
+Received: by 2002:a05:7300:5726:b0:2d9:bc8d:f62a with SMTP id
+ 5a478bee46e88-3039868cd4fmr7411786eec.16; Tue, 19 May 2026 08:59:03 -0700 (PDT)
+Auto-Submitted: auto-replied
+Message-ID: <6a0c88c7.2af68dbc.149f6d.688a.GMR@mx.google.com>
+Date: Tue, 19 May 2026 08:59:03 -0700 (PDT)
+From: Mail Delivery Subsystem <mailer-daemon@googlemail.com>
+References: <6a0c88bd56c06_164ab44356269@melody-worker-email-render.mail>
+In-Reply-To: <6a0c88bd56c06_164ab44356269@melody-worker-email-render.mail>
+X-Failed-Recipients: laurent.pecheur@hillspet.com
+X-Authority-Analysis: v=2.4 cv=SdnHsPRu c=1 sm=1 tr=0 ts=6a0c88c8 cx=c_pps
+ a=yFjsoWqxSN0szYtxd0Aw4Q==:117 a=NGcC8JguVDcA:10 a=x7bEGLp0ZPQA:10
+ a=GTaqD-o4MxUA:10 a=Z2Ca99owBiUA:10 a=Kan8h273Bse8B8Jy5C1n:22
+ a=Tf50yhtgai_kYZK-W9C0:22 a=L1cIoOLz7fVPH42XN-0E:22 a=1XWaLZrsAAAA:8
+ a=-k4udlDeAAAA:8 a=6XapiSB8zg3heILSCxMA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=MmaW9WxJZmKzXvOm:21 a=_W_S_7VecoQA:10 a=lqcHg5cX4UMA:10 a=HXjIzolwW10A:10
+ a=T6a71-JsGAwA:10 a=mK_AVkanAAAA:8 a=VnNF1IyMAAAA:8 a=iIK19yGrqT6fTItKIDYA:9
+ a=f7g3CFGLjmAxJFOoyGbZT193Uiw=:19 a=ZXulRonScM0A:10 a=zZCYzV9kfG8A:10
+ a=vDHFdOd7AAAA:8 a=J4f9vy2JAAAA:8 a=UqCG9HQmAAAA:8 a=yMhMjlubAAAA:8
+ a=54V2_7EpLcnRrJKGe6YA:9 a=_LHPXkFMpzFNxxJTERo4:22 a=UojJ3KaRjWCSw3fNhlga:22
+ a=3gWm3jAn84ENXaBijsEo:22 cc=bnc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNTE5MDE1OSBTYWx0ZWRfXxANqsY2BXKzW
+ YpJcIAo25y3Pwy6L6k6etNJqm4V48/+tCl1aGvmTzNfusXZpDKboLKWjScReOaFE/opGKFzI+YJ
+ oh4cXW4nLOgZ1FLxuJH8jscdw2kBI4wCqJw6+ncFXxpd4XSFQdyL2+5l/n5HveORTpcqRroHGdt
+ p/We9iz2uM51uT5WwQpP8wwYkGjQlp6KhnxaxnrROD8F/GzPaB5f8MPRfdyPdGa+4apM1UVmDRn
+ NI6eS7LMHAyWO08k1GheggwGw7MU/uiOkZuRV7HSSWUQVsGGrLf/Rq7cpktzSaCrLXyJV1uHuEI
+ /SIfsJhjvjuUnhKRTo7ewnT8eC//vbhZSEZ1voichk1FB1uOEPd1B6klWvmPoKzblIEdvrrsg74
+ nOMFo/rDtYRxtWWsYWJbFh/bX4jC0x9xHVghsDq0sGsWane1GhRB/3hZcIQdm6k0GOjSYT7TZwb
+ BpWQj6YdmAbQYwS6Ydum1GPIwIHE4bSS01Q4uTW+2yvc2HWw98uy7Uh97M8V6XzD9hd++nzqSxU
+ h2VE16ZGh7ZNnUeBjmbEc9ARzMiIrOgzCUUPqA/JJ4roM/Dn/f
+X-CLX-Shades: MLX
+X-Proofpoint-ORIG-GUID: h2q5TyAsaJbeA6GHK4YQ3Ibd5js1KD7x
+X-Proofpoint-GUID: h2q5TyAsaJbeA6GHK4YQ3Ibd5js1KD7x
+X-CLX-Response: 1TFkXBxsaGhkRCllEF25FXV5MfkEeH0NFEQpYWBdhYn8ZRX1nE2x6UhEKeE4
+ XYxtacGtkZXBdGloRCnlMF2YcGwFSSHJHUE17EQpDSBcHGxkTEQpDWRcHGRMYEQpDSRcaBBoaGh
+ EKWU0XZ2ZyEQpZSRcRClleF2xseREKSUYXQ0hHdRl1QkVZXk9OEQpJRxd4T00RCkNOF0IYWx9+U
+ 2tZS2BIT2scbWJhHnN7GWNITh9AWRthbh1SEQpYXBcfBBoEHhgaBRsaBBsbGgQbGR4EGR4QGx4a
+ HxoRCl5ZF0J7QxtAEQpNXBcaEQpMRhdBa2tse2sRCkJPF2hzUxgdYFpbbWUcEQpDWhcdHgQbGB8
+ EEhgEHBIRCkJeFxsRCkJcFxsRCkJLF3pnU29MBRxsRBx9EQpCSRd6Z1NvTAUcbEQcfREKQkUXbU
+ 5uT1B5Hm16UGgRCkJOF2MbWnBrZGVwXRpaEQpCTBdhYn8ZRX1nE2x6UhEKQmwXa0VzekllbkJaf
+ WARCkJAF2JbYGV4eGNpUxMbEQpCWBdjSV5TfntJcnsaWREKeUMXZk15H2BCQxNBS0cRCllLFxsb
+ GR0aEQptfhcaEQpYTRdLESA=
+X-Proofpoint-Banner-Trigger: unknownsender
+Subject: [EXTERNAL] Delivery Status Notification (Failure)
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=2026-05-19_04,2026-05-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=inbound_notspam policy=inbound score=0
+ unknownsenderscore=20 impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0
+ adultscore=0 clxscore=-1003 suspectscore=0 lowpriorityscore=0
+ priorityscore=1501 spamscore=0 classifier=typeunknown authscore=0 authtc=
+ authcc=bounce route=inbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2605130000 definitions=main-2605190159 domainage_hfrom=11370
+Return-Path: <>
+X-MS-Exchange-Organization-ExpirationStartTime: 19 May 2026 15:59:05.5631
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 4db86736-7e09-463f-98c9-08deb5bf8dcd
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: fcf67057-50c9-4ad4-98f3-ffca64add9e9:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH1PEPF0000AD7E:EE_|PH0PR15MB5296:EE_|SJ2PR15MB6443:EE_
+X-MS-Exchange-Organization-AuthSource: CH1PEPF0000AD7E.namprd04.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: 4db86736-7e09-463f-98c9-08deb5bf8dcd
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:1;ARA:13230040|704160311799003|2092899012|4092899012|3072899012|3092899012|5062899012|43022699015|13012899012|12012899012|13102899012|7149299003|82310400026|5082899009|6062899009|1930700014|7093399015|6049299003|5009299003|19002099003|11063799006|4076899003|4053099003|13003099007|8096899003|22082099003|16102099003|56012099003|4133799003|12063799003|18003699003;
+X-Forefront-Antispam-Report: CIP:205.220.172.48;CTRY:US;LANG:en;SCL:-1;SRV:;IPV:NLI;SFV:NSPM;H:mx0b-001b2d05.pphosted.com;PTR:mx0b-001b2d05.pphosted.com;CAT:NONE;SFS:(13230040)(704160311799003)(2092899012)(4092899012)(3072899012)(3092899012)(5062899012)(43022699015)(13012899012)(12012899012)(13102899012)(7149299003)(82310400026)(5082899009)(6062899009)(1930700014)(7093399015)(6049299003)(5009299003)(19002099003)(11063799006)(4076899003)(4053099003)(13003099007)(8096899003)(22082099003)(16102099003)(56012099003)(4133799003)(12063799003)(18003699003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 May 2026 15:59:05.4159
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4db86736-7e09-463f-98c9-08deb5bf8dcd
+X-MS-Exchange-CrossTenant-Id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
+X-MS-Exchange-CrossTenant-AuthSource: CH1PEPF0000AD7E.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR15MB5296
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:07.6619060
+X-MS-Exchange-Processed-By-BccFoldering: 15.21.0025.012
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944490095)(944506478)(944626604)(920097)(930201)(20251009189)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?R0s4Z2tUTjJTTGlhOE9SVnRaTmc3NjBEN1grZXpXTUxGdUJrRjdhNFJsSVZh?=
+ =?utf-8?B?YXdGRkJVOVpwTU1LVWhMVlZuODA2R3pOZ2ROUVc2QmdKN3BkRFpTWW1pVzBm?=
+ =?utf-8?B?SHQxaHZIbko0ZjVmOER6TzlSTmdIaXN3WVdadE1yK0lzS3NURnA0eW5UWTFt?=
+ =?utf-8?B?TzJJUDVHc0IwMUM5MHZIb2MyVDMwb2I0T1NNdUNMNjR1UlFPT0RFdUkwQkZG?=
+ =?utf-8?B?N2VhMEFOczVaUVZWU29rdWM0cmVZcXpCZUJ5K1VuTENWNXlDM2FwT3BvVTBn?=
+ =?utf-8?B?bG5MQlVFNDl1d25ETkFHSVJ4ZVZxbmJOUjQ0WXM4OUJ1WW5najJjNlVMMW5q?=
+ =?utf-8?B?L2dOam40ZWIzb2wwT2R0U051YmtsMGsrOU9nRlN2NThHOHBTOVdDODhUV0VW?=
+ =?utf-8?B?Q0JqQ2pxQlJFMTZxNkFydURPekVsbUlEd1dpaTNHdXAwUlY2aVpaNEUvZC84?=
+ =?utf-8?B?bUQ1djZyeS9MNDA1M2hFeVdOcUdoZ2xqRTl3UDFIZDdkSER3bHFyaEJGMUky?=
+ =?utf-8?B?QmJsNHB1U2FPVmdGb3l3TXBaK25KTDBaeXYwZXV5aFUyYktXaUx5RXBZQjRO?=
+ =?utf-8?B?NXBvb2tqS1ppRHF1eVIzSStodGVEem12MWxWMnJWc2g2QXBXU0svMlVUTWdk?=
+ =?utf-8?B?aFpsQWgwUlZGZEJvdmg2OEllVThQVzRJd1k4SmxjRERublFDU0NRb3Z6VUpr?=
+ =?utf-8?B?TlJLUGxTWVFDRTk1ODNuMFJWc1MyQjljQ1dtOWZTQjZIdXFXa3pCTFZzdTBw?=
+ =?utf-8?B?MEVvcTRWVUtVU3QxQ3daVis1YUg1QzBhOXlRbVZ2TGEvd2NDUHgyWlVYQnBv?=
+ =?utf-8?B?WEdYWUdrcXFTb2dPcllwZ2VqOHZUNFgyR3dhY1BoTENlR0pEV1QrL0Vwd1dX?=
+ =?utf-8?B?V255ZVpHalY2YUxETTJ3Sk5TcjVpR1dsRlBMS2dLOEtwVlFrL0lhUXRWTEpS?=
+ =?utf-8?B?bm50TVR6SHRIM2prWmRob3hvcXdHTzU3OTNxcnZLam5nTUZUWG1MVW13NjhZ?=
+ =?utf-8?B?VTYwOVkvV01xcnVyNzFVbFoxVDZEUlQ2Tkd6b0xhL1daZnhSbEk1dUU0eDlu?=
+ =?utf-8?B?OFB6eHZzQ3VzeGZIMU5RcHZCQWVUSG44VHkvdlB3WXB6VitvelkrN0FTRGtE?=
+ =?utf-8?B?RTNxaHM3N1F3REpwRFBuVFF1dENoRHIwVEh0Vmp3MmNJY0VWSEJJMnJPelYx?=
+ =?utf-8?B?Mk96V1YvQmppYWk2T3RobnlhUzNpamxuMkhIRWl0aWVTZmRwQUJzUHQrUVhh?=
+ =?utf-8?B?NHBqVUpqSVJRSzdVaURPaUs4QzI2SlEweUNxYk9sQnZHd0w1RWxqTG5BMmJY?=
+ =?utf-8?B?UnZmRlNhTThPTU5VSDIwRHhaM1pidnNQSUVTbHh4WHkvcmhoVVNBa0FjUDFY?=
+ =?utf-8?B?WkhQZGl2T0xnbXF0N21zRDJvTm1DckJ0aUJJM3VwVFpMTGpEa0xQZnEwRjYr?=
+ =?utf-8?B?VXU5MkRjd1JJQ2RJN0pKcnZEelJXRDZtWm9DbFBIdkNnWVJVbXlFcU5GUzNI?=
+ =?utf-8?B?ek5zL0QzYVNoM1JkWUdnaHpsTGZqUVdjWWF4cW01SjR0UkI0ZVJIcWY5d3ln?=
+ =?utf-8?B?NGc3aUZNTlZJYTE4UE1CS1d0Y1hHQU1zMkszUnNJdnJmVzdVVmVscmYramtS?=
+ =?utf-8?B?TUxHTmEzeURaampuUXQzd2diNUM1cElCRDJGSUNzSlVuYmlyN3ZCc1hvRmNo?=
+ =?utf-8?B?b3pKMUdOekFCV1FMam11NVBnc2wwYWpsUFdybUhMMUFOUW9jY0FNS2xMNW1C?=
+ =?utf-8?B?TUdtb3dEdmpTS0RtRlVaL1NreVREVDVOMHp5anpSeGZNVU1WR0ErTld2M00w?=
+ =?utf-8?B?WnA0YU5scU9uK1NlNy9iWFlwUFc1RUZtS1NGQktrWFZzRWNRZmRtSjhGZDF1?=
+ =?utf-8?B?ZnBOMXhEL0JqYWNlNUxmcmY1UmV3MWszd0w0cnh1R1RtaUNiOTRhazJyQmdM?=
+ =?utf-8?B?Z1BqeVNoblUyMXBPaFhpVEtDdE1vdHJuNXdobXAvL0d1STM1SU8zMVBMK3NJ?=
+ =?utf-8?B?bnFSRmxjTXFRTDFFckoxd0ZRbjBWa25ndVpzSDJoeWVvZUtDdG94Q3I3bDlG?=
+ =?utf-8?B?UndHMXlFa2h6eFNZOE1mMndvUVp5QU85U1JPb1lFZldLVEd2Q1czeklxWnpC?=
+ =?utf-8?B?UTdHM01WbzU4NnNicWNDaVpIby9KcUtVbzdEUjZSRDJPNnByb2t6cTc3cWdn?=
+ =?utf-8?B?VkdzLytYbEJGSi9Dd3R3ODNiaDVldWxDcWpUR0VrZyt3OEZsUlhxZk13UldF?=
+ =?utf-8?B?MmEza3ZZcDRvWkp4d2JSc2VnN1NYK2gwWC93cUhWRm9yWVFJQ2tUY2xoaXJM?=
+ =?utf-8?B?NXZzY3RncVlTSmdaa0VFR1VSSDdTOGJMdkFiTC93OVVlbGZBRHQ5TGZ4dldG?=
+ =?utf-8?B?Um1ncmlDS3lEbW9oa0tHUVhUTlVsdXhDQndSK1RuQ2YwVjN5UTFUNEFjeUI4?=
+ =?utf-8?B?N2FQditCOHJKdjlrS2ZKbWV5TFpSOGxuTXFvQW5BWUNPZXVhTDNBdC9pNlNV?=
+ =?utf-8?B?MENzc0lEQWV4UE1LV2VoN0xRQ0Ewd2NLMnNnNlFqMXE1bm1pWFpxZG9aRVl5?=
+ =?utf-8?B?MDI0ZkxsWllGbEdESlJuTDRPWHB5a09YM1AvRitQanErME41d1dXckJqdHJu?=
+ =?utf-8?B?Ri9VbThWNE5GTGloMjFiMUZhRitNdkxqVDYybHR3MmMvY3BIOXo0Y09DMHF0?=
+ =?utf-8?B?OE52cmk3ZzIzZHFQN2dQOXRGL0d0SGwzRkpZWkRnejdKZHRpbG9UYXdDcm1n?=
+ =?utf-8?B?UUJmNDA1aFdVYXFKRG1iS25mQ2FCYnpjeXJFTnNSYjJYb0d4NzYzY0UrdmtK?=
+ =?utf-8?B?VStGYW4waFJKNit5ZUxveWVqanp2MWp6UTZkQzhEQUh6QkY0Wk93NHNBak9H?=
+ =?utf-8?B?dXBQNDF6RnNiYUlYb0dTMzdaa0tHaEZEc1Z4YzEvYkhrelNTYnEvYmNzb0Nu?=
+ =?utf-8?B?N0dvTEJ4SlR4ZXYrNS96Q1lDMHBaV2ZReFIxclhQQjFHRmNicFlHNVg5MmZ6?=
+ =?utf-8?B?eW9SZHQ2ZWtLSThkQ2tBOGc1aU1sU05qVFFNeVhGeW5iRDBWdk4veHhaT1Jw?=
+ =?utf-8?B?a3BsOStLQUpsQ1hHNzE5TDB3aHNmbm05U2JZbEFpZzBVS0dxV1poSEpTYUs4?=
+ =?utf-8?B?VXVzd2lKaTZFMU1tczJBQjZqRmdGTDVheDJsV2xXSUZkUkdSRUxYelNFa1lV?=
+ =?utf-8?B?RGx4R29VcjVvK2xCL3g0MVlGQ2xoZWFHYWdQTFdZclJZMzBDN2plcGNnaXly?=
+ =?utf-8?B?WWo1V2hSZnpNUGZLWkVhRCtLZStBSXpIUnVQZTZKd3lqVHl0dWRTUGJXMkkv?=
+ =?utf-8?B?L1lVVjlJTzdwdjhsN3JkWjZWak9aT2NhR2Jzc2xsR1JPZjBiKzhYYy9jQitH?=
+ =?utf-8?B?ZFQyYU1vVnlEeFZnclVYbHpRVzBXN1BHT1JXUTNqM0RSN0h1ZkVBTXFjeGlt?=
+ =?utf-8?B?U25DWkZNZ3pyYlFTQkRHa0VuK3NPOTBSYitRMm1QRlM0bERhZHY1L3ZPeGk1?=
+ =?utf-8?B?VDlXUE5YTndrdUhIaGZrRTQvVlMvUk0rZ0dkT0RENlRYZnBreDFTa2dkUE5n?=
+ =?utf-8?B?d1c1blpGWmVGZjZLRDJNTTBmNDFRazVWenJSbGdFak1pS3NoTWc2UTVkVWN3?=
+ =?utf-8?B?QVFTQ2RKb25xMnJOejRSbi9KbmlNRnZqek5sL1R6SmxBU1UzVjBLbTZmK3J1?=
+ =?utf-8?B?SElKMCtGR3NLMlBCbHlQdjhoNmlrdHViaUI5RDRUTVA5anAvYWNEWEw3bEtZ?=
+ =?utf-8?B?UzgzY3cxelF1SnhIaUlBN1plVlJ5WDlHQ0IxdE5YeWdPOHdZc1ZRcG1zUFdo?=
+ =?utf-8?B?RWRhalg4STFjVEZhU0hQZ0NJK09zSnprWWtMcVJJM0Z4NlV1b2oxb1kyOEk3?=
+ =?utf-8?B?YkpKT2E2TjcrVFJuMm54RUNGd2VkcUdCOThmemw4R3AwR3FEQWxGYW9DRERs?=
+ =?utf-8?B?WnFUdUg5cTU0R01MVVdidnQ0MGt3ZGcyVUVSUmdITUgxVFJqMHFFazg5QjVE?=
+ =?utf-8?Q?eLZh+wWOl6uHHLq3Lx5?=
+MIME-Version: 1.0
+
+--00000000000019997506522dc2d0
+Content-Type: multipart/related; boundary="0000000000001999ab06522dc2d1"
+
+--0000000000001999ab06522dc2d1
+Content-Type: multipart/alternative; boundary="0000000000001999ad06522dc2d2"
+
+--0000000000001999ad06522dc2d2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+** Address not found **
+
+Your message wasn't delivered to laurent.pecheur@hillspet.com because the a=
+ddress couldn't be found, or is unable to receive mail.
+
+Learn more here: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__sup=
+port.google.com_mail_-3Fp-3DNoSuchUser&d=3DDwIBaQ&c=3DBSDicqBQBDjDI9RkVyTcH=
+Q&r=3DjHjmujzKiUPq1m3HR7HCqc2Si0VP1bISKgfEEOPyIFM&m=3DIEndURRhLE0-G5VcwxUib=
+fNFaPDATUPxzQUShw7Rm37oWgr9sho3Qws90cp2Ohi_&s=3DMlXjAqqjskJ6xjHlR5jnzCG4A7P=
+ZEgQxJmcuHbhkhEY&e=3D=20
+
+The response was:
+
+The email account that you tried to reach does not exist. Please try double=
+-checking the recipient's email address for typos or unnecessary spaces. Fo=
+r more information, go to https://urldefense.proofpoint.com/v2/url?u=3Dhttp=
+s-3A__support.google.com_mail_-3Fp-3DNoSuchUser&d=3DDwIBaQ&c=3DBSDicqBQBDjD=
+I9RkVyTcHQ&r=3DjHjmujzKiUPq1m3HR7HCqc2Si0VP1bISKgfEEOPyIFM&m=3DIEndURRhLE0-=
+G5VcwxUibfNFaPDATUPxzQUShw7Rm37oWgr9sho3Qws90cp2Ohi_&s=3DMlXjAqqjskJ6xjHlR5=
+jnzCG4A7PZEgQxJmcuHbhkhEY&e=3D=20
+
+--0000000000001999ad06522dc2d2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!-- BaNnErBlUrFlE-BoDy-start --><!-- Preheader Text : BEGIN --><meta http-=
+equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><div style=3D=
+"display:none !important;display:none;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0;overflow:hid=
+den;">
+Address not found Your message wasn't delivered to laurent.=E2=80=8Apecheur=
+@=E2=80=8Ahillspet.=E2=80=8Acom because the address couldn't be found, or i=
+s unable to receive mail. LEARN MORE The response was: The email account th=
+at you tried to reach does not exist. Please</div>
+<!-- Preheader Text : END -->
+
+<!-- Email Banner : BEGIN -->
+<div style=3D"display:none !important;display:none;visibility:hidden;mso-hi=
+de:all;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0=
+;overflow:hidden;">ZjQcmQRYFpfptBannerStart</div>
+
+<!--[if ((ie)|(mso))]>
+  <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"100%" st=
+yle=3D"padding: 0px 0px 10px 0px; direction: ltr" lang=3D"en"><tr><td>
+    <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"paddin=
+g: 0px 8px 6px 8px; width: 100%; border-radius:4px; border-top:4px solid #9=
+0a4ae;background-color:#d0d8dc;"><tr><td valign=3D"top">
+      <table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" style=3D"padding: 0px 8px 4px 8px; font-size: 12px; line-height: 16px">
+	<tr><td style=3D"color:#000000; font-family: 'Arial', sans-serif; font-wei=
+ght:bold; font-size:14px; line-height: 20px; direction: ltr">
+	  This Message Is From an Untrusted Sender
+	</td></tr>
+	<tr><td style=3D"color:#000000; font-weight:normal; font-family: 'Arial', =
+sans-serif; font-size:12px; direction: ltr">
+          You have not previously corresponded with this sender.
+	</td></tr>
+
+      </table>
+      <![if ie]><br clear=3D"all"><![endif]>
+      <table align=3D"right" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" style=3D"padding: 0px 0px 4px 0px; font-size: 14px; line-height: 36px"><=
+tr>
+	<td style=3D"direction: ltr">&nbsp;&nbsp;<a target=3D"_blank" href=3D"http=
+s://us-phishalarm-ewt.proofpoint.com/EWT/v1/AdhS1Rd-!99FbuHY4Mw5xlRa5xM5AUD=
+XwNuFXafLE4YZ_GAV98kLGIHmqzRSUdk6jZkjLyjS25nw-RUJ85kCaOLmr4Cr8Z5PCv8E0slpXU=
+iQ$" style=3D"mso-padding-alt: 7px; padding: 7px; border-radius: 2px; borde=
+r: 1px solid #666666; "><strong style=3D"font-weight: normal; color: #00000=
+0; text-decoration: none; font-family: 'Arial', sans-serif; font-size: 14px=
+;">&nbsp;&nbsp;Report&nbsp;Suspicious&nbsp;&nbsp;</strong></a>&nbsp;&nbsp;&=
+zwnj; </td>
+      </tr></table>
+    </td></tr></table>
+  </td></tr></table>
+<![endif]-->
+
+<![if !((ie)|(mso))]>
+  <div dir=3D"ltr" lang=3D"en" id=3D"pfptBanner994vcey" style=3D"all: rever=
+t !important; display:block !important; text-align: left !important; margin=
+: 0 0 10px 0 !important; padding:7px 16px 8px 16px !important; border-radiu=
+s: 4px !important; min-width: 200px !important; background-color: #d0d8dc !=
+important; background-color: #d0d8dc; border-top: 4px solid #90a4ae !import=
+ant; border-top: 4px solid #90a4ae;">
+    <div id=3D"pfptBanner994vcey" style=3D"all: unset !important; float:lef=
+t !important; display:block !important; margin: 1px 0 1px 0 !important; max=
+-width: 600px !important;">
+      <div id=3D"pfptBanner994vcey" style=3D"all: unset !important; display=
+:block !important; visibility: visible !important; background-color: #d0d8d=
+c !important; color:#000000 !important; color:#000000; font-family: 'Arial'=
+, sans-serif !important; font-family: 'Arial', sans-serif; font-weight:bold=
+ !important; font-weight:bold; font-size:14px !important; line-height:1.29 =
+!important; line-height:1.29">
+	This Message Is From an Untrusted Sender
+      </div>
+      <div id=3D"pfptBanner994vcey" style=3D"all: unset !important; display=
+:block !important; visibility: visible !important; background-color: #d0d8d=
+c !important; color:#000000 !important; color:#000000; font-weight:normal; =
+font-family: 'Arial', sans-serif !important; font-family: 'Arial', sans-ser=
+if; font-size:12px !important; line-height:1.5 !important; line-height:1.5;=
+ margin-top:2px !important;">
+You have not previously corresponded with this sender.
+      </div>
+
+    </div>
+    <div id=3D"pfptBanner994vcey" style=3D"all: unset !important; float: ri=
+ght !important; display: block !important; display: block; margin-left: 16p=
+x !important; margin-top: 1px !important; text-align: right !important; wid=
+th: fit-content !important; font-size: 12px !important">
+<a id=3D"pfptBanner994vcey" href=3D"https://us-phishalarm-ewt.proofpoint.co=
+m/EWT/v1/AdhS1Rd-!99FbuHY4Mw5xlRa5xM5AUDXwNuFXafLE4YZ_GAV98kLGIHmqzRSUdk6jZ=
+kjLyjS25nw-RUJ85kCaOLmr4Cr8Z5PCv8E0slpXUiQ$" style=3D"all: unset !important=
+; display: inline-block !important; text-decoration: none">
+    <div class=3D"pfptPrimaryButton994vcey" style=3D"display: inline-block =
+!important; display: inline-block; visibility: visible !important; opacity:=
+ 1 !important; color: #000000 !important; color: #000000; font-family: 'Ari=
+al', sans-serif !important; font-family: 'Arial', sans-serif; font-size: 14=
+px !important;  font-weight: normal !important; text-decoration: none !impo=
+rtant; border-radius: 2px !important; margin-top: 3px !important; margin-bo=
+ttom: 3px !important; margin-left: 16px !important; padding: 7.5px 16px !im=
+portant; white-space: nowrap !important; width: fit-content !important;
+	border: 1px solid #666666">
+	Report&nbsp;Suspicious
+    </div>
+</a>
+    </div>
+    <div style=3D"clear: both !important; display: block !important; visibi=
+lity: hidden !important; line-height: 0 !important; font-size: 0.01px !impo=
+rtant; height: 0px">&nbsp;</div>
+  </div>
+<![endif]>
+
+<div style=3D"display:none !important;display:none;visibility:hidden;mso-hi=
+de:all;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;opacity:0=
+;overflow:hidden;">ZjQcmQRYFpfptBannerEnd</div>
+<!-- Email Banner : END -->
+
+<!-- BaNnErBlUrFlE-BoDy-end -->
+<html>
+<head><!-- BaNnErBlUrFlE-HeAdEr-start -->
+<style>
+  #pfptBanner994vcey { all: revert !important; display: block !important;
+    visibility: visible !important; opacity: 1 !important;
+    background-color: #d0d8dc !important;
+    max-width: none !important; max-height: none !important }
+  .pfptPrimaryButton994vcey:hover, .pfptPrimaryButton994vcey:focus {
+    background-color: #b4c1c7 !important; }
+  .pfptPrimaryButton994vcey:active {
+    background-color: #90a4ae !important; }
+  html:root, html:root>body { all: revert !important; display: block !impor=
+tant;
+    visibility: visible !important; opacity: 1 !important; }
+</style>
+
+<!-- BaNnErBlUrFlE-HeAdEr-end -->
+
+<style>
+* {
+font-family:Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"email-wrapper" style=3D=
+"padding-top:32px;background-color:#ffffff;"><tbody>
+<tr><td>
+<table cellpadding=3D"0" cellspacing=3D"0"><tbody>
+<tr><td style=3D"max-width:560px;padding:24px 24px 32px;background-color:#f=
+afafa;border:1px solid #e0e0e0;border-radius:2px">
+<img style=3D"padding:0 24px 16px 0;float:left" width=3D"72" height=3D"72" =
+alt=3D"Error Icon" src=3D"cid:icon.png">
+<table style=3D"min-width:272px;padding-top:8px"><tbody>
+<tr><td><h2 style=3D"font-size:20px;color:#212121;font-weight:bold;margin:0=
+">
+Address not found
+</h2></td></tr>
+<tr><td style=3D"padding-top:20px;color:#757575;font-size:16px;font-weight:=
+normal;text-align:left">
+Your message wasn't delivered to <a style=3D"color:#212121;text-decoration:=
+none"><b>laurent.pecheur@hillspet.com</b></a> because the address couldn't =
+be found, or is unable to receive mail.
+</td></tr>
+<tr><td style=3D"padding-top:24px;color:#4285F4;font-size:14px;font-weight:=
+bold;text-align:left">
+<a style=3D"text-decoration:none" href=3D"https://urldefense.proofpoint.com=
+/v2/url?u=3Dhttps-3A__support.google.com_mail_-3Fp-3DNoSuchUser&amp;d=3DDwM=
+BaQ&amp;c=3DBSDicqBQBDjDI9RkVyTcHQ&amp;r=3DjHjmujzKiUPq1m3HR7HCqc2Si0VP1bIS=
+KgfEEOPyIFM&amp;m=3DIEndURRhLE0-G5VcwxUibfNFaPDATUPxzQUShw7Rm37oWgr9sho3Qws=
+90cp2Ohi_&amp;s=3DMlXjAqqjskJ6xjHlR5jnzCG4A7PZEgQxJmcuHbhkhEY&amp;e=3D">LEA=
+RN MORE</a>
+</td></tr>
+</tbody></table>
+</td></tr>
+</tbody></table>
+</td></tr>
+<tr style=3D"border:none;background-color:#fff;font-size:12.8px;width:90%">
+<td align=3D"left" style=3D"padding:48px 10px">
+The response was:<br>
+<p style=3D"font-family:monospace">
+The email account that you tried to reach does not exist. Please try double=
+-checking the recipient's email address for typos or unnecessary spaces. Fo=
+r more information, go to <a href=3D"https://urldefense.proofpoint.com/v2/u=
+rl?u=3Dhttps-3A__support.google.com_mail_-3Fp-3DNoSuchUser&amp;d=3DDwQBaQ&a=
+mp;c=3DBSDicqBQBDjDI9RkVyTcHQ&amp;r=3DjHjmujzKiUPq1m3HR7HCqc2Si0VP1bISKgfEE=
+OPyIFM&amp;m=3DIEndURRhLE0-G5VcwxUibfNFaPDATUPxzQUShw7Rm37oWgr9sho3Qws90cp2=
+Ohi_&amp;s=3DMlXjAqqjskJ6xjHlR5jnzCG4A7PZEgQxJmcuHbhkhEY&amp;e=3D">https://=
+support.google.com/mail/?p=3DNoSuchUser</a>
+</p>
+</td>
+</tr>
+</tbody></table>
+</body>
+</html>
+
+--0000000000001999ad06522dc2d2--
+
+--0000000000001999ab06522dc2d1
+Content-Type: image/png; name="icon.png"
+Content-Disposition: attachment; filename="icon.png"
+Content-Transfer-Encoding: base64
+Content-ID: <icon.png>
+
+iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAACXBIWXMAABYlAAAWJQFJUiTwAAAA
+GXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAABTdJREFUeNrsnD9sFEcUh5+PRMqZ
+yA0SPhAUQAQFUkyTgiBASARo6QApqVIkfdxGFJFSgGhJAUIiBaQB0ZIOKVCkwUgURjIg2fxL4kS+
+YDvkbC/388bi8N16Z4/d7J/5PsniuD3fyePP772ZeTsDQRAYQL/UGAJAIEAgQCBAIAAEAgQCBAIE
+AkAgyJT3Mv+Eq7vYK8mTE+MDRCAghQECAeRQA5V2ZOpmg5vDx3NPzRbmGRMEcmTrEbNNB8zWfRD+
+f/Efs2e3zCZvMjaksBg27TfbcuSNPEKP9ZyuAQKtHX2O9ncNgWC57umMPKvRNb0GEKgnLoUyxTQC
+rcns0/6uIRAs8/hGf9cQCJZpTpjdO2f25/03z+mxntM1eLtsZAgiUtX4JcaBCAQIBAgECARQ8CJa
+G5jab4J4pm4WZmO3OALVh802fIwcLkyPkcKAGggAgQCBAIEAgQCBABAIEAjKA/1AnahhbO5FdOOY
+VsrrDbPBYcYKgf5D2wLaV3p+22xh1u17tO3S+DTcvxvagUDeivPgx/a/95J/73w7Sj26Hn4pKo2M
+ehuV/KyBJM6d0f7k6RKx/R63vvL2tmf/ItDdM2ZTP6f7nkp9Y2fDx1v9akmpIU+KSCLVUghUQfSL
+zVKeTklbLxGoctw/nzC5rw8L5KRNbkpnKq6pgSqEClzNnFzY+XnYWrt6VpVk1vbwWvg+RKCKMOUw
+Q1LEOXA+/MX3mpJvGDHb265xtnzmFoUK1HaKQGlMtePYM+q2KKjXuaS1NJYIEKgI8jhEgqHt4cqy
+Ky53j3hyHz2bqSLp2o2LbJ7MxKovkGqXteoWpaOk96O9/yF/dF7NwlS36AuIQIBA5celQK4PIxBE
+4LLzrtoLgaALdSy6CJRkWQCBPGLsTHznomZ9nszUECgJ2ml3WWHe+QVFNPSQx6UdZNtxr9pbEShN
+eTTz8mQXHoHSlke7+Z+c9m6VGoHSkEfs/trLW3wQKApN1V3lGfnGu2Z6BFoLtYCs3GWBPAiUCLVh
+/HoaeRCoT9R873KLM/IgUBfapnCpe5AHgXry4pf412ihEHkQqCdxd5VqrcezhUIESsJMTJ+Pdthp
+Z0WgyNlXXPHc2Mc4IVAELl2Gnh8mhUDvCkfbIVAkcbf/aOoO3fMKhqAD3frTa4quwpn0hUDOkQhI
+YYBAgECAQAAU0QlYObl+5Ug8NcprZkZxjUCxRPVA6zmtEXHCBykskrhjgHXN09PoEcgFl4M4H11j
+nBAoApcj6ZoPGScEAgTKApcDoTw5sgWB+sGlz1n90IBAPdE6j1o21PfcC11jLagL1oFWRyGlKU3p
+OxcSJQ7NZAjkhHp/uG2HFAYIBAgECASAQIBAgECAQAAIBOkxEARBtp9wdVfAMOfIifEBIhCQwgCB
+ABAI0oV2jhxZ+nfBatuPZfgBCy0Eqqo8c01b+uu51XZvzOgDWoHNTGR+pCwpLEd5svuAZXlO2uEr
+PyEQ8hRWHgRCHmqg0sjTnLalv6crJQ8C/U8stqNO0I4+VZOHFIY8COS1PGL2ybd5yUMKK7s8zYmL
+dujyd3n+nESgcsvzZd4/KwIhDwIhT35QA6UyE1qyxZnfvJMHgdKS549JC1qvvJOHFIY8CFR5eV5O
+XimqPAhUdHnmfx+zgxdOFXkoqIGKKs/cswnb/8Oeog8HEai48nxUhiFBIORBIOShBioskkbySCLk
+IQIhDwIhj28p7FApR6b1qlEbHGpkO/rr6215vi/zH1r2x7tApSGFAQIBAgECAQIBIBAgECAQIBBA
+LK8FGADCTxYrr+EVJgAAAABJRU5ErkJggg==
+--0000000000001999ab06522dc2d1--
+
+--00000000000019997506522dc2d0
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; googlemail.com
+Received-From-MTA: dns; y.essalih@fr.ibm.com
+Arrival-Date: Tue, 19 May 2026 08:59:02 -0700 (PDT)
+X-Original-Message-ID: <6a0c88bd56c06_164ab44356269@melody-worker-email-render.mail>
+
+Final-Recipient: rfc822; laurent.pecheur@hillspet.com
+Action: failed
+Status: 5.1.3
+Diagnostic-Code: smtp; The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces. For more information, go to https://support.google.com/mail/?p=NoSuchUser
+Last-Attempt-Date: Tue, 19 May 2026 08:59:03 -0700 (PDT)
+
+--00000000000019997506522dc2d0
+Content-Type: message/global-headers
+Content-Transfer-Encoding: quoted-printable
+
+X-Received: by 2002:a05:7300:5726:b0:2d9:bc8d:f62a with SMTP id 5a478bee46e=
+88-3039868cd4fmr8763932eec.16.1779206342794;
+        Tue, 19 May 2026 08:59:02 -0700 (PDT)
+ARC-Seal: i=3D2; a=3Drsa-sha256; t=3D1779206342; cv=3Dfail;
+        d=3Dgoogle.com; s=3Darc-20240605;
+        b=3DGrHMIyBonZHXG96a1pfzQ8Ra/aJd5344OSTMNivvhg31f6WOI4ezT9AuxEllRcD=
+a9n
+         7VYELz1xrsNzBTGw/mswHjJg2q7VPNyhd+8bWhkg1PNUu16sE6ytPHxPhgQ3N5L0hs=
+sq
+         ViWr7m6m7+amoe371gbYIaBZEXBHja6NbJ2lU1ktOu8JyIVo85a8RAdqcAkEsoIORb=
+4i
+         4d3Be9NHxAnCnFAqiVcXse+DByo5/bI3vhiWjUv6T5weKPwuNF9xIRI+8KWk9KAFIQ=
+CO
+         uiby69xfTs+2Qdm5gmoxJBB7DCBT+Z/YAd10/gdOQWC3l+Ouw5Jdg/OehWtXLgHe6t=
+uf
+         C1zg=3D=3D
+ARC-Message-Signature: i=3D2; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dgoog=
+le.com; s=3Darc-20240605;
+        h=3Dmime-version:content-language:accept-language:message-id:date
+         :thread-index:thread-topic:subject:to:from:dkim-signature;
+        bh=3D/qO0gc+hFX6236u2NFnLSfiEb5OK8c9NajTmW3r866k=3D;
+        fh=3DkFnmX3U5s1ZfkspWp7r78fU/NSFxS6+9e669gm5JVSo=3D;
+        b=3DBiEY0iYbo0ijkn7GftcQRCh2rPMBCPReZkmkRXXbBbVAg9uUF+6WgiM142kdpNG=
+mqe
+         aDe5wa/VO7tRB+F0dQZQx1WsJHKsv/RP2H7NLwQ7JcwOHEkxzqIuqGKgC/OolgSb8T=
+YA
+         mG+K5kIYUNXrEo0gaWOV4ss/a8SjYEBaLqkqRXZh7MQJKY2BDWfBFtqEHuO6p4sQ8F=
+Z4
+         F73E5mRax5mxSZDby//2fSmOW8OUPP82/kDckzmTUmrMqsoSdvdBEtTnM2n1AJMs6Y=
+KN
+         eDwC+B9kQCbCSV/dLtMEc93F0R5d4aC0JSbs9NVTYmAdkaNaJRHRntohtPIRbV30su=
+sq
+         ZQKg=3D=3D;
+        dara=3Dgoogle.com
+ARC-Authentication-Results: i=3D2; mx.google.com;
+       dkim=3Dpass header.i=3D@ibm.com header.s=3Dpp1 header.b=3DaCstAB2x;
+       arc=3Dfail (body hash mismatch);
+       spf=3Dpass (google.com: domain of y.essalih@fr.ibm.com designates 14=
+8.163.156.1 as permitted sender) smtp.mailfrom=3Dy.essalih@fr.ibm.com;
+       dmarc=3Dpass (p=3DREJECT sp=3DNONE dis=3DNONE) header.from=3Dibm.com
+Return-Path: <y.essalih@fr.ibm.com>
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com. [148=
+.163.156.1])
+        by mx.google.com with ESMTPS id 5a478bee46e88-30297db5a6esi62229474=
+eec.42.2026.05.19.08.59.02
+        for <laurent.pecheur@hillspet.com>
+        (version=3DTLS1_3 cipher=3DTLS_AES_256_GCM_SHA384 bits=3D256/256);
+        Tue, 19 May 2026 08:59:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of y.essalih@fr.ibm.com designates 1=
+48.163.156.1 as permitted sender) client-ip=3D148.163.156.1;
+Authentication-Results: mx.google.com;
+       dkim=3Dpass header.i=3D@ibm.com header.s=3Dpp1 header.b=3DaCstAB2x;
+       arc=3Dfail (body hash mismatch);
+       spf=3Dpass (google.com: domain of y.essalih@fr.ibm.com designates 14=
+8.163.156.1 as permitted sender) smtp.mailfrom=3Dy.essalih@fr.ibm.com;
+       dmarc=3Dpass (p=3DREJECT sp=3DNONE dis=3DNONE) header.from=3Dibm.com
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 64JBL869=
+3505643
+	for <laurent.pecheur@hillspet.com>; Tue, 19 May 2026 15:59:02 GMT
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dibm.com; h=
+=3D
+	content-type:date:from:message-id:mime-version:subject:to; s=3D
+	pp1; bh=3D/qO0gc+hFX6236u2NFnLSfiEb5OK8c9NajTmW3r866k=3D; b=3DaCstAB2x
+	UV01GxWtC4pX5VL81Yfhf9wPFHLPRD0qseQVdgJcvMNtPda/yz387vARopqqHj0c
+	3XljcToFtiZpa1j43zXhqxOzuXNxzjdEG+CJvqSCvCGsZIUrJfM5oDreTyneirZy
+	SlLcGQVbvAktzKVpPlngvtosGZbW6eQERuqefDVdpdJEmKWit6Min2vpydCX0ith
+	sDWlaKA7njKTroaNSf57KW17h3gBFLk6R95cRUDJpUwEkCbe4dyOON8jFKgMwzpZ
+	GfBrQZh/kb+FSzyRwdQLCELNFFck5NfvT90mwTsgxqPg9aLyQ1fLcyelwtiY6DWw
+	IgKI5+t7EkbTxg=3D=3D
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcent=
+ralusazon11010007.outbound.protection.outlook.com [52.101.193.7])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4e6h8mnvbc-1
+	(version=3DTLSv1.3 cipher=3DTLS_AES_256_GCM_SHA384 bits=3D256 verify=3DNOT=
+)
+	for <laurent.pecheur@hillspet.com>; Tue, 19 May 2026 15:59:01 +0000 (GMT)
+ARC-Seal: i=3D1; a=3Drsa-sha256; s=3Darcselector10001; d=3Dmicrosoft.com; c=
+v=3Dnone;
+ b=3DWnusVt3/Bjk+EJS1aT1aV/fi+dC55xoIiXYWFVkfGWoeU3UARiLXzIGxZFU12z6YgQ7SKO=
+ACOuFDUOsPf0hRsJSyDwlQdmBbA2Ef57PMi8crr2uDyFMmibOnLZMYJ+glrVfs5DO7KFLMa4F04=
+LWtFiLugeicRwntj/7JUEzlzmJs0vuYL0llGhiCbe3uZqYGvSMNMJZfJ0nIpk0rax+5KIR/NTGU=
+ilqg+3srHN2sX7+4vRwgLk1ZAqxq6A2F3foMY5pC4Kvkgq23B99yNWnIBFHZeNwdTSHXV8qcUBR=
+c2Djmv6FhLS1zgvsJG7D5MDrdIixcMkLsQ5LHIgr2bCzFQg=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DtxZz32Iq4ec3zo+G0dfDsgLOxoy8iWIglkRVUZTWM+U=3D;
+ b=3DAnhhY/qbAM3KK4sMjSSK0XjaW0d1VAnKfEzE+/lYTwJb8Od+BfrgOj6Jf/+IzPJR4UP5nz=
+/lDf+O2jQ2UNNPE8fImSSEOZnP2ZurT4TC9BPdUO8eC3ifpitguzIJdhhiEAy047l+v2KhdFevW=
+WJ4AD8gt/JA9k9z1Ka46k0PzCmFDgWaU3N3AUpXZi/OjcI4dgEQbtIwcq2jyzj5EskS0gNIbFFL=
+Sxf0vxdQuBMNJ+5reGeYuYiCE6HZJiuKoX99STYxCQ4vqeDUp0vC1ul8HqPx0A2IUpggbEdfV8d=
+5x9Frn63b6tpi2q0pf8Lxua+E5GXXMWCul2RwUP4KLNIJwQ=3D=3D
+ARC-Authentication-Results: i=3D1; mx.microsoft.com 1; spf=3Dpass
+ smtp.mailfrom=3Dfr.ibm.com; dmarc=3Dpass action=3Dnone header.from=3Dfr.ib=
+m.com;
+ dkim=3Dpass header.d=3Dfr.ibm.com; arc=3Dnone
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com (2603:10b6:a03:57a::=
+12)
+ by SJ0PR15MB4630.namprd15.prod.outlook.com (2603:10b6:a03:37b::9) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9913.12; Tue, 19 =
+May
+ 2026 15:58:54 +0000
+Received: from SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20]) by SJ2PR15MB6443.namprd15.prod.outlook.com
+ ([fe80::7572:3d15:d346:5b20%4]) with mapi id 15.21.0025.020; Tue, 19 May 2=
+026
+ 15:58:54 +0000
+From: Yassine Essalih <y.essalih@fr.ibm.com>
+To: Laurent Pecheur <laurent.pecheur@hillspet.com>
+Subject:
+ =3D?Windows-1252?Q?INVITATION_PERSONNELLE:__Applications_critiques,_co=3DF=
+Bts?=3D
+ =3D?Windows-1252?Q?_et_maintenance_-_IBM_TechXchange?=3D
+Thread-Topic:
+ =3D?Windows-1252?Q?INVITATION_PERSONNELLE:__Applications_critiques,_co=3DF=
+Bts?=3D
+ =3D?Windows-1252?Q?_et_maintenance_-_IBM_TechXchange?=3D
+Thread-Index: AQHc56hk0YcCGah+002KFKyXiiN9yQ=3D=3D
+Date: Tue, 19 May 2026 15:58:54 +0000
+Message-ID: <6a0c88bd56c06_164ab44356269@melody-worker-email-render.mail>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ2PR15MB6443:EE_|SJ0PR15MB4630:EE_
+x-ms-office365-filtering-correlation-id: b1e3acdc-57b8-4043-d8e7-08deb5bf87=
+0f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|69100299015|19092799006|366016|376014|380707=
+00021|8096899003|13003099007|56012099003|18002099003|11063799006;
+x-microsoft-antispam-message-info:
+ 8qcqwbFMOsQNc6/D8mok43bnIsPBhTF+Mb1zFLwfOAoTrOEWUrMiyv7wGPynnQoaAT5Z2nrMci=
+j9as1cqgKB/JxluRR4bJp4g+cJWEbCVSzTDWqgd5DXozwG4xci+8I3tJjzVbMEdFMirB7UTz3rh=
+h4pOdnOXPhRFpQispPtHcpH6nUUdCunSvZmJfl0nXY1X+UHhZeSWJVtEP2poSIbUs43n7E6dRKO=
+/kRnuPDwVj9mvWvbn5KQPJmi/aTY0MwnCmRTExWGCxCAZVDepubzrYNqyQLLkSKzJ6k2OOEO0IU=
+bIMul9zFX+cE+iVQhHgb7q+WYf6A3Pd8kED+I/2d/lWiZp/SHeI+AsB0msf+hNBMVGBw8yT0CVC=
+oCEaHtVvCsi2L0W0azhuPAxYJMrlM0oMzkOKwcpeDm4zRxNUGTe2gn+hoIwqq6U04GiBM5dsvhW=
+dLjZtnD6mPLZ0V+FmaTgtlxzLO+EqpASKN1HscOg0LxRZfKkoc04fIV+wyAKD8msijK8Pcjkhfg=
+/eROw6nEW8T6R7zW4LdMX32+mw/B5clRcFukRUop1M1suhh03gIjLhTSMgQLG9uGSjBHIpyzrNZ=
+MLF7ojeYG9c87tRWmOyTL/XcIDehDUu4utUmzQ4/fVg9vZilWSnZuEbkQWUeadeUaIEPPRvpXRu=
+T0d/ptJ6/iUjWIM+mQxCQ2roKd3vg9Ll7BCXhYHWhAQ+KAOhm0J+CqUF09tphByFmChtA6XhAG9=
+vJFc8f9Ep04b4cZHKnL
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:fr;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR15MB6=
+443.namprd15.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(6910=
+0299015)(19092799006)(366016)(376014)(38070700021)(8096899003)(13003099007)=
+(56012099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =3D?Windows-1252?Q?0tCOM6bMLlOI83oGwBGYHjrkyw0J4c4ox7vBNiPUogDK1k7GDkmpyBo=
+3?=3D
+ =3D?Windows-1252?Q?5AgIok1X+mjQC09mylzWzxFd02nWUfGOpelOESNurg4lps9ip2sTHLF=
+e?=3D
+ =3D?Windows-1252?Q?xfeJOnT9jp1zz2ArGKq6t36T2UUw2rBTgqfxGBl1Zarl5EMsfdRMyjl=
+R?=3D
+ =3D?Windows-1252?Q?+CwlSDMJydDkHDO8F78TrzLGXrqglVJgCRAAAE1uA2L9KL0hc2un9S7=
+K?=3D
+ =3D?Windows-1252?Q?DuEEe2z0vGHAs1MmDZb7+9o+Gqwh2bktmBBVKjDIGZcpLDldMPa4wxD=
+s?=3D
+ =3D?Windows-1252?Q?sUc/WRUUf43rzYnNKMvBpANhtzA3LqB37gmdHdG1oID2DudJRWR2Y5p=
+Y?=3D
+ =3D?Windows-1252?Q?SM89zyNHEAUD+S9fqOFVl8/I3MoPD4Dq+ig1SyqZpMRT51kdbHECiPD=
+5?=3D
+ =3D?Windows-1252?Q?9seQNX+mxqUgvgwmjpxVJex5qN+/+8+kOSnU/vIdebBw2ueFTjg+QFN=
+g?=3D
+ =3D?Windows-1252?Q?GQ2Fxg5y8binHUF+k91rD2F61biz18aQkLdtMld5Gf8BlUlPB2HJZkd=
+U?=3D
+ =3D?Windows-1252?Q?ehgHs7pfEdHxhSms4thwqy5/LEFcQoRJ9v59DtopcEfAhS/WH7Rzsqm=
+g?=3D
+ =3D?Windows-1252?Q?Ys6kzF1iUC2sYVhK/pKT9n3voQHVA1PDqrBE8KMug0jjm1c9khVfs7G=
+3?=3D
+ =3D?Windows-1252?Q?Y+gA3eFTRQsFRSZGjq3cD6GRJHgvmP1XF/wQxaIL4zDxB7VAz5bwKVd=
+w?=3D
+ =3D?Windows-1252?Q?Uu+fQAFM8o4vLtpwx312BaRXUSny8/b2VVbYeJaYxsEkom/pNHiHIyw=
+b?=3D
+ =3D?Windows-1252?Q?rVZVdtSLNc+H4V2QKR5hZKozhvSE5NBI19WoEua0ATyd9zLzcoCP3o5=
+4?=3D
+ =3D?Windows-1252?Q?O5SMdV8UutJuaeUaHS3JY9dep87L+q9AK1pHr8WELNVnxW+N3AeSoqy=
+2?=3D
+ =3D?Windows-1252?Q?prZAKApp+ONAGjAY+PCHOHKoGsjQq81hCtUx17SoPR7gtfDwlrXzaGJ=
+k?=3D
+ =3D?Windows-1252?Q?25cbIEOtfzvTf2zSm1veVL2sYvK/7ExCI8LBg3CwuuSLfGKVrVq9oYk=
+7?=3D
+ =3D?Windows-1252?Q?LqNNFgPZ+oVY34cc3p+Oyv1FY+2mQsyJH4THY3LAki+RlXSUiUJJbsQ=
+p?=3D
+ =3D?Windows-1252?Q?AkJsFWLdjY0duDRJk897tWe2JYJD9qBFR06X+Sjb66qcO8TAFIHbRm/=
+e?=3D
+ =3D?Windows-1252?Q?8D0iUM6+20gJukazpTfsO81Ka9x30qtyw8sEOscc2o0NN5omruo166q=
+n?=3D
+ =3D?Windows-1252?Q?VTQw0bIK8N4GBtnGCScOK12Ci6tAxkraHfR17ICZxXOW2UfHYf3nuR3=
+a?=3D
+ =3D?Windows-1252?Q?56EC9cGSNW2+/UdH9/pgbyyhSnIDBEnJfmHXwEuuY0saHgoGlRuSYnZ=
+9?=3D
+ =3D?Windows-1252?Q?+eAcLmDhwilD2dkZj/bSFtHwDZjEim2ZnINxukf3OBnRxHBKPCZSNH/=
+4?=3D
+ =3D?Windows-1252?Q?mFZ2EjkyQ0+Ux1Nrooa8yXW8NR+hcWrNAt3jucU+rec7U/TayAuct+C=
+q?=3D
+ =3D?Windows-1252?Q?lJNqxALQB7CtQUDYrkiQmIU0GmbkJ4BPbSjWlTtZOsYkaLE2EQP9/QK=
+L?=3D
+ =3D?Windows-1252?Q?1Kh4Ob6jWzo70iETAabQMxQxI4flemNgN/vmmdDwAnDOYPAv0oKB/kr=
+8?=3D
+ =3D?Windows-1252?Q?7NWSHI22UBWUxl17sjtYE13BsSntfLlE4JNSsQSPav+LgNS+X4jmdqo=
+q?=3D
+ =3D?Windows-1252?Q?IOyd/SHCVcfsLASasJUnHbav+ZS8jJNf3hCb5Nw4/Xwc/5qrMGFVFzC=
+q?=3D
+ =3D?Windows-1252?Q?b7XVqf0zGhfMoG36opvBK82EmGR0ofol/zi4pfvPusJihT7N7G4Jg3d=
+l?=3D
+ =3D?Windows-1252?Q?B4hEQw0eSDIFLEhGEz1eEzofndUMdVOvHr+qFVztojexNrc2jTFBKXA=
+S?=3D
+ =3D?Windows-1252?Q?4bxGemK2G2xsiVVOX9zkdBQGTZ7Lfo0YvGZ2go5XdfhJ4lY1?=3D
+Content-Type: multipart/alternative;
+	boundary=3D"_000_6a0c88bd56c06164ab44356269melodyworkeremailrendermail_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	DBARws8UjuGwgKG12o/w3znr9t2sjbQ+yiSVZ8FSYWcenBpOD3YJrJDYOjHFZHYKu8FD9r5dY7=
+Fk9eeBrta6q1Fy6vds+7mMUmks+1X9ocoZB45Yobu4FezEauHXi0fJW3OuoC140ptB6H3ZzcaKw=
+ozxpfRVS7SK/fIk8gUJm8tv8itOJ+r1t9REEtszmuie/M8uYlTdhUUC+L6uITuVHBONaQ2mwtLF=
+swDPTYtI1QbDUx4LjWGqar05yBrXWDPKuTAHLsGdMDBrZcnVZn0vC7Xacn9SgGyOvlLDNAqkM4i=
+SRh/ESZQ44ND1/RTd2Mn66mEcRfT260daH7kfg9PdTg=3D=3D
+X-OriginatorOrg: fr.ibm.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR15MB6443.namprd15.prod.outlook.c=
+om
+X-MS-Exchange-CrossTenant-Network-Message-Id: b1e3acdc-57b8-4043-d8e7-08deb=
+5bf870f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 May 2026 15:58:54.2251
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: B59ORUzcRmDU+zL+O+4qc5LtDuomJr=
+Qmkmnxig9F30OXG1s4GFtlaDMkbL220OcXiqRuOnezAVVWN2w/GV59Vw=3D=3D
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR15MB4630
+X-Proofpoint-GUID: IhUf_gIBUE3fYCyx0ZWDkJlRZ1RWNQXI
+X-Authority-Analysis: v=3D2.4 cv=3DGYMnWwXL c=3D1 sm=3D1 tr=3D0 ts=3D6a0c88=
+c6 cx=3Dc_pps
+ a=3D4LksaTFCu4UF49iUfNHgJg=3D=3D:117 a=3Dz/mQ4Ysz8XfWz/Q5cLBRGdckG28=3D:19
+ a=3DlCpzRmAYbLLaTzLvsPZ7Mbvzbb8=3D:19 a=3DxqWC_Br6kY4A:10 a=3DNGcC8JguVDcA=
+:10
+ a=3DOkBJ0657V7UA:10 a=3DVkNPw1HP01LnGYTKEx00:22 a=3DRnoormkPH1_aCDwRdu11:2=
+2
+ a=3DuAbxVGIbfxUO_5tXvNgY:22 a=3DVnNF1IyMAAAA:8 a=3DtLjJisYBVqE1wTvxj5gA:9
+ a=3DpILNOxqGKmIA:10 a=3DOyqYKwGo_jIWRt8xacQA:9 a=3DSiZ56fQkqrutWQfK:21
+ a=3D_W_S_7VecoQA:10
+X-Proofpoint-ORIG-GUID: IhUf_gIBUE3fYCyx0ZWDkJlRZ1RWNQXI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwNTE5MDE1NSBTYWx0ZWRfX+0OPKi0hTWx=
+7
+ e5NdKUuxm8pvuJzcxbGpVk0XaGMSeRAU/PWENovcTVYwSZ1k1bxiYm+bIujPvdgRjf6Cbmh4SH=
+h
+ RfgPKrHl5AHEkQysj4qRHBdW5Gb4b5JT9j0RF7L1A1ii9edHKUKTa2kiEPF0sokFX04tMP1LAL=
++
+ jmbxf808yEWndEXvwEvrbrdinmn/uYwUK3/NZhp1kFX/yBcdwOqPz4BsoPigL0nWYRfX5XnoQv=
+n
+ vImI+2FfmIFe8Iq8cILkBvE+sp+XXe7SkHaxMqF6bFsrXdMMqSdtOFQdarPgQmSBv3xWgirgfZ=
+U
+ UDQWWVraYUnDRc53LO40SsAUc/nTQxszsx7cxjGXjttTthFvM/Dq5INNmhN+TTGTRfjjywrjj8=
+w
+ DtCM7iNKOxj9sQ/a1IITjGRK1gfmOFu4Yx7ylBpZfgk/kPhqbBMD5RuofJo2Xx8VFdy7qFOKsC=
+S
+ wRpc6mnSBTwiDhx3h1A=3D=3D
+X-Proofpoint-Virus-Version: vendor=3Dbaseguard
+ engine=3DICAP:2.0.293,Aquarius:18.0.1143,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=3D2026-05-19_04,2026-05-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=3Doutbound_notspam policy=3Doutbound score=
+=3D0
+ phishscore=3D0 malwarescore=3D0 lowpriorityscore=3D0 priorityscore=3D1501 =
+bulkscore=3D0
+ adultscore=3D0 suspectscore=3D0 spamscore=3D0 clxscore=3D1011 impostorscor=
+e=3D0
+ classifier=3Dtypeunknown authscore=3D0 authtc=3D authcc=3D route=3Doutboun=
+d adjust=3D0
+ reason=3Dmlx scancount=3D1 engine=3D8.22.0-2605130000 definitions=3Dmain-2=
+605190155
+
+
+--00000000000019997506522dc2d0--

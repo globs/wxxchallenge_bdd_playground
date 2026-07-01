@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # Microsoft Graph API Mock (Outlook Server)
+  # ============================================
+  outlookserver:
+    build:
+      context: ..
+      dockerfile: deployment/dockerfile
+      target: outlookserver
+    container_name: ibm-bob-outlookserver
+    image: ibm-bob-outlookserver:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monter les données des emails pour permettre les mises à jour
+      - ../services/outlookserver/data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - ibm-bob-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    labels:
+      - "com.ibm.bob.service=outlookserver"
+      - "com.ibm.bob.description=Microsoft Graph API Mock"
+
+  # ============================================
+  # Salesforce API Mock (ISC)
+  # ============================================
+  isc:
+    build:
+      context: ..
+      dockerfile: deployment/dockerfile
+      target: isc
+    container_name: ibm-bob-isc
+    image: ibm-bob-isc:latest
+    ports:
+      - "8001:8001"
+    volumes:
+      # Monter le répertoire data pour persister la base DuckDB
+      - isc-data:/app/data
+      # Monter les emails en lecture seule pour le seeding
+      - ../services/outlookserver/data:/app/email_data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - ibm-bob-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "com.ibm.bob.service=isc"
+      - "com.ibm.bob.description=Salesforce API Mock"
+    depends_on:
+      outlookserver:
+        condition: service_healthy
+
+  # ============================================
+  # Salesloft API Mock
+  # ============================================
+  salesloft:
+    build:
+      context: ..
+      dockerfile: deployment/dockerfile
+      target: salesloft
+    container_name: ibm-bob-salesloft
+    image: ibm-bob-salesloft:latest
+    ports:
+      - "8002:8002"
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - ibm-bob-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    labels:
+      - "com.ibm.bob.service=salesloft"
+      - "com.ibm.bob.description=Salesloft API Mock - IBM Data & AI Products"
+
+# ============================================
+# Volumes
+# ============================================
+volumes:
+  isc-data:
+    driver: local
+    name: ibm-bob-isc-data
+    labels:
+      - "com.ibm.bob.volume=isc-data"
+      - "com.ibm.bob.description=DuckDB database for Salesforce contacts"
+
+# ============================================
+# Networks
+# ============================================
+networks:
+  ibm-bob-network:
+    driver: bridge
+    name: ibm-bob-network
+    labels:
+      - "com.ibm.bob.network=main"
+      - "com.ibm.bob.description=Network for IBM Bob mock services"
+
+# Made with Bob

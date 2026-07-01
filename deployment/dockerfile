@@ -1,0 +1,114 @@
+# Dockerfile multi-stage pour les services mock IBM Bob
+# Supporte: outlookserver (Microsoft Graph API) et isc (Salesforce API)
+
+FROM python:3.12-slim as base
+
+# Variables d'environnement
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Installer les dépendances système
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Créer un utilisateur non-root
+RUN useradd -m -u 1000 appuser
+
+WORKDIR /app
+
+# ============================================
+# Stage pour Outlook Server (Microsoft Graph API)
+# ============================================
+FROM base as outlookserver
+
+# Copier les requirements
+COPY services/outlookserver/requirements.txt /app/requirements.txt
+
+# Installer les dépendances Python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copier le code source
+COPY services/outlookserver/src /app/src
+COPY services/outlookserver/data /app/data
+
+# Changer les permissions
+RUN chown -R appuser:appuser /app
+
+USER appuser
+
+# Exposer le port
+EXPOSE 8000
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Commande de démarrage
+CMD ["uvicorn", "src.mock_graph_api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# ============================================
+# Stage pour ISC (Salesforce API)
+# ============================================
+FROM base as isc
+
+# Copier les requirements
+COPY services/isc/requirements.txt /app/requirements.txt
+
+# Installer les dépendances Python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copier le code source
+COPY services/isc/src /app/src
+
+# Créer le répertoire data pour DuckDB
+RUN mkdir -p /app/data && chown -R appuser:appuser /app
+
+# Copier les données des emails depuis outlookserver pour le seeding
+COPY services/outlookserver/data /app/email_data
+
+USER appuser
+
+# Exposer le port
+EXPOSE 8001
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8001/health || exit 1
+
+# Commande de démarrage
+CMD ["uvicorn", "src.mock_salesforce_api:app", "--host", "0.0.0.0", "--port", "8001"]
+
+# ============================================
+# Stage pour Salesloft (Salesloft API)
+# ============================================
+FROM base as salesloft
+
+# Copier les requirements
+COPY services/salesloft/requirements.txt /app/requirements.txt
+
+# Installer les dépendances Python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copier le code source
+COPY services/salesloft/src /app/src
+
+# Changer les permissions
+RUN chown -R appuser:appuser /app
+
+USER appuser
+
+# Exposer le port
+EXPOSE 8002
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8002/health || exit 1
+
+# Commande de démarrage
+CMD ["uvicorn", "src.mock_salesloft_api:app", "--host", "0.0.0.0", "--port", "8002"]
+
+# Made with Bob
